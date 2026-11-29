@@ -663,6 +663,36 @@ RULES["HodgeConjecture.Realization.Betti.ProjectiveLineFiniteSupportGysin"] = RU
 ]
 
 
+
+# Supported pullback is defined before any point Gysin or scheme realization.
+RULES["HodgeConjecture.Realization.Betti.SingularSupportsPullback"] = (
+    *RULES["HodgeConjecture.Realization.Betti.SingularDoubleCover"],
+    "HodgeConjecture.Realization.Betti.Examples.ComplexPointThom",
+    "HodgeConjecture.Realization.Betti.Examples.ComplexSquareThom",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineSupportedPoint",
+    "HodgeConjecture.Realization.Betti.ProjectiveLinePointGysin",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineFinitePointGysin",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineInfinityGysin",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineFiniteSupportGysin",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineSquareGysin",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineSquareFiberGysin",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineGysinCycleClass",
+)
+for _square_fiber_native_leaf in (
+    "HodgeConjecture.Realization.Betti.Examples.ProjectiveLineSquareFiber",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineAffinePointTransport",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineSquareFiberPullback",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineInfinityRamification",
+    "HodgeConjecture.Realization.Betti.ProjectiveLineSquareFiberGysin",
+):
+    RULES[_square_fiber_native_leaf] = RULES[
+        "HodgeConjecture.Realization.Betti.ProjectiveLineSquarePullback"
+    ]
+RULES["HodgeConjecture.Realization.Chow.ProjectiveLineSquareFiber"] = RULES[
+    "HodgeConjecture.Realization.Chow.SplitDoubleCover"
+]
+
+
 def without_comments(source):
     """Remove line comments and nested Lean block comments before reading imports."""
     result = []

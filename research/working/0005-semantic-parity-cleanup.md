@@ -6662,3 +6662,39 @@ local links and whitespace pass. The 121-page manuscript has
 163 unique labels and 186 resolved references and passes changed-page
 render review. Full scope, evidence and artifact hashes are in 0068. Only
 legacy notices remain; clean-clone and human release sign-offs are separate.
+
+## Actual supported square-fiber pullback (2026-11-29)
+
+| Object | Mathematical representation | Lean owner/API | Scope |
+| --- | --- | --- | --- |
+| Original supported pullback | actual relative precomposition for inverse-image supports, compatible with extension and finite assembly | `SingularSupportsPullback.pullbackComplex_val`, `pullback_comp`, `extension_naturality`, `pullback_assemble_map` | FORMAL generic actual maps; no geometry, Gysin or Chow defines them |
+| Full native point fiber | exact square preimages, repeated root removed at zero, original infinity singleton | `ProjectiveLineSquareFiber.mem_fiber_iff`, `fiber_preimage`, `fiber_card_finite`, `fiber_card_zero`, `fiber_card_infinity` | FORMAL every original complex-valued target point |
+| Supported regular symmetry | actual deck map over the square, actual singleton Thom transport and finite decomposition | `pulledThom_deck_invariant`, `deck_supportedGysin`, `unramified_weights_equal`, `regular_rigidity` in `ProjectiveLineSquareFiberPullback` | FORMAL equality of coefficients before total degree; singleton-only injective forgetting |
+| Wrong weight rejection | concentrated (2,0) contribution has right absolute mass but fails actual supported deck invariance | `ProjectiveLineSquareFiberPullback.concentrated_two_not_deck_invariant` | FORMAL nonbranch two-point fiber; total degree alone does not determine supported pullback |
+| Actual infinity branch | original reciprocal-chart square, relative cochain diagram, original excision and local Thom multiplication by two | `ProjectiveLineInfinityRamification.chartMap_naturality`, `relativePullback_chart`, `supportedPull_square` | FORMAL independent local calculation; no absolute P¹ degree shortcut |
+| Every supported fiber column | source weights two at zero/infinity, one elsewhere; actual weighted native H⁰ and supported Gysin | `ProjectiveLineSquareFiberGysin.supported_pullback_unit`, `supported_pullback`, `supported_pullback_coordinates` | FORMAL every target singleton H⁰ class; mass two and support cardinality distinguished |
+| Original scheme fiber | all actual source scheme points, residue degrees one, positive local lengths exhausting rank two | `ProjectiveLineSquareFiberChow.schemeFiberEquiv`, `fiberMultiplicitySum`, `finiteFiberMultiplicity_center` | FORMAL actual original square map; branch local lengths two, all other closed-point lengths one |
+| Original raw/graded/Chow pullback | same actual point supports and local lengths before and after original grading and quotient | `finiteFiberPullback_point`, `gradedFiniteFiberPullback_point`, `actualPull_pointClass` in `ProjectiveLineSquareFiberChow` | FORMAL original composite source grading and ordinary rational quotient |
+| Every scheme preimage retained | actual closed-point equivalence reindexes the full native fiber onto the full scheme fiber | `ProjectiveLineSquareFiberCycle.nativeFiberEquiv`, `localWeight_eq_multiplicity`, `nativeLocalCoefficient_eq_multiplicity`, `supported_cycleClass_comparison` | FORMAL native coefficients match independent scheme lengths at the same points |
+| Same full-target certificate | actual weighted source representative, original square maps/global rank, original native zero-supported push | `ProjectiveLineSquareFiberComparison.supported_fiber_comparison`, `upstairs_columns`, `accepted`, `normalized_cycles` | FORMAL every point fiber; normalized original push recovers the same target point class |
+
+The manuscript proposition `prop:p1-square-fiber-pullback` and
+[0069](0069-projective-line-square-fiber-pullback.md) record the same scope.
+Generic nonlinear atlas-transition naturality, higher codimension, other
+varieties and general proper/branched native trace remain open. This is a
+geometric comparison for the established P¹ case, without a new
+Hodge-conjecture case or cryptographic backend.
+
+Validation on 2026-11-29: 36 controls, 120 distinct enforced
+standard-three axiom audits, all 175 import guards, six native exclusion
+closures, independent scheme-length and final aggregate exclusions, and
+all 35 required dependency checks pass. All three realization exports and
+the 5,466-job public build pass. The root inventory passes
+2,574 checks and 574 examples, with 1,858 nonempty standard-three
+reports and one axiom-free report. All 794 active sources pass proof-gap
+scanning; pins, links and whitespace pass. The 123-page manuscript has
+165 unique labels and 188 resolved references and passes rendered review.
+Full proof-route scope and artifact hashes are recorded in
+[0069](0069-projective-line-square-fiber-pullback.md). The averaging-projector
+remark is explicitly a mathematical deduction without a separate named Lean
+theorem. Clean-clone and human release sign-offs remain separate.

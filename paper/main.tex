@@ -82,7 +82,7 @@
 
 \title{Galois Correspondences and the Hodge Conjecture}
 \author{Chloe van der Vlugt}
-\date{November 27, 2026}
+\date{November 29, 2026}
 
 \begin{document}
 
@@ -113,10 +113,11 @@ Chow, Betti, and Hodge comparisons and the marked correspondence action.
 For the actual projective line, an independently specified degree-two Hodge
 model has an explicit witness in the original rational zero-cycle Chow group,
 and its canonical
-singular-to-holomorphic comparison is verified in degree two. At the
-distinguished zero point, an actual Thom--excision Gysin map agrees with the
-degree-normalized Chow class of that point, and the full degree-normalized
-Chow map factors through this Gysin. For the scheme
+singular-to-holomorphic comparison is verified in degree two. Point and
+finite-support Gysin maps compare the original weighted Chow cycles with
+supported and absolute cohomology. For the actual square cover, supported
+pullback coefficients agree with the original scheme-fiber lengths: two at
+zero and infinity, and one at each regular preimage. For the scheme
 product of two projective lines, the zero-coordinate fibers are integral
 copies of the projective line and two projection-pullback singular
 degree-two classes form a rational basis. The fibers define actual
@@ -1192,6 +1193,24 @@ payload with denominator one and modulus three give the accepted
 aggregate by Theorem~\ref{thm:geometric-cover-aggregate}.
 \end{proof}
 
+
+\begin{remark}[Kernel and uniform complement]
+For \(n=|S|>0\), the preceding formula also gives the averaging projector
+\[
+ E_S(h)=\frac{m_S(h)}{n}\one_S,\qquad E_S^2=E_S,
+ \qquad H^0(S;\Q)=\ker(m_S)\oplus\Q\one_S.
+\]
+Indeed, \(m_S(\one_S)=n\), so every \(h\) uniquely splits into
+\(h-E_S(h)\) and \(E_S(h)\). Under the actual supported Gysin
+isomorphism, the balanced summand is precisely the kernel of support
+forgetting, while the uniform summand maps isomorphically onto
+\(H^2(P;\Q)\). This kernel measures the information lost by that
+particular map; it is not identified with an obstruction to algebraicity.
+The displayed projector and direct-sum formulation are mathematical
+consequences of Proposition~\ref{prop:p1-finite-support-gysin}; they are
+not yet separate named Lean declarations.
+\end{remark}
+
 Empty support and zero-total-coordinate inputs have zero absolute
 class and do not supply the required full-target column. In
 particular, nonzero balanced supported data cannot be promoted using
@@ -1203,6 +1222,120 @@ proved nonzero-scale independence in the selected original point
 charts. Nonlinear or general atlas-overlap naturality, a general
 proper cohomological trace, higher-codimension extensions and new
 Hodge-conjecture cases remain separate.
+
+\clearpage
+
+\subsection{Actual supported square fibers and local scheme weights}
+\label{subsec:p1-square-fiber-pullback}
+
+Retain the original square map \(f:P\to P\) and every original
+point Thom map. For a target point \(p\), let
+\[
+ F_p=f^{-1}\{p\},\qquad
+ \mu(x)=\begin{cases}2,&x=0\text{ or }x=\infty,\\
+                     1,&\text{otherwise}.
+       \end{cases}
+\]
+The native finite set \(F_p\) is proved to be exactly this inverse
+image: it is \(\{0\}\) at zero, \(\{\infty\}\) at infinity,
+and \(\{\sqrt a,-\sqrt a\}\) over a nonzero finite coordinate
+\(a\). Original relative cochain precomposition defines
+\[
+ f_p^{\mathrm{sup},*}:H^2_{\{p\}}(P;\Q)
+        \longrightarrow H^2_{F_p}(P;\Q).
+\]
+Its composition, support-extension and finite-assembly laws are proved
+for these actual maps of pairs. Let \(w_p\in H^0(F_p;\Q)\) have
+actual point coefficients \(c_x(w_p)=\mu(x)\).
+
+\begin{proposition}[Every supported square-fiber column]
+\label{prop:p1-square-fiber-pullback}
+For every original complex-valued target point \(p\),
+\[
+ f_p^{\mathrm{sup},*}\bigl(\gamma_p^{\mathrm{sup}}(\one_p)\bigr)
+       =\gamma_{F_p}^{\mathrm{sup}}(w_p),
+ \qquad \sum_{x\in F_p}\mu(x)=2.
+\]
+More generally, replace \(\one_p\) by \(h\in H^0(\{p\};\Q)\)
+and \(w_p\) by \(c_p(h)w_p\). Thus the local coefficients are
+two on each branch singleton and \((1,1)\) on every regular fiber.
+
+Let \(x_q\) be the actual scheme image of a native point \(q\).
+The closed-point equivalence identifies \(F_p\) with all scheme
+points above \(x_p\). At each of these same points, \(\mu(q)\)
+equals the original local scheme-fiber length. In the original raw
+cycle group and then its original composite source grading, flat
+pullback retains exactly the representative
+\[
+ Z_p=\sum_{q\in F_p}\mu(q)C_{x_q}.
+\]
+Consequently the original ordinary Chow pullback satisfies
+\[
+ f_{\CH}^*[x_p]=q_{\CH}(Z_p),\qquad
+ \operatorname{cl}\bigl(q_{\CH}(Z_p)\bigr)
+  =\operatorname{forget}_{F_p}
+      f_p^{\mathrm{sup},*}\bigl(\gamma_p^{\mathrm{sup}}(\one_p)\bigr).
+\]
+This actual weighted fiber supplies an accepted certificate for the
+same full Hodge target, and normalized original pushforward recovers
+the same target class:
+\[
+ \tfrac12 f_*^{\CH}\bigl(q_{\CH}(Z_p)\bigr)=[x_p].
+\]
+\end{proposition}
+\begin{proof}
+The actual affine deck map \(d(z)=-z\), fixing infinity, satisfies
+\(f\circ d=f\). Original relative cochain composition therefore
+makes the supported pulled-back Thom unit deck invariant. Actual
+singleton affine pullback preserves its positive Thom unit; original
+pullback/extension naturality permutes the singleton summands in
+finite-support Gysin. This transport uses injective support forgetting
+only for singleton supports, whose complements are contractible.
+
+On a regular fiber the deck map exchanges its two points. The native
+supported decomposition therefore forces its two coefficients to
+agree. Only now use the independently local-derived absolute degree
+two: their sum is two, so each is one. A concentrated coefficient
+vector \((2,0)\) has the same absolute total but fails actual deck
+invariance, as separately checked. No injectivity of forgetting a
+two-point support is assumed.
+
+At zero, the original finite-chart local square Thom calculation gives
+weight two. At infinity, the original reciprocal scheme chart gives
+its own commutative square with \(\zeta\mapsto\zeta^2\).
+The original relative cochain square, chart restriction and excision
+carry local Thom multiplication by two to infinity-supported
+cohomology, independently of any absolute projective-line degree
+calculation. Singleton forgetting and its actual support equality
+compare this local calculation with the common point interface.
+Linearity gives the formula for every singleton \(H^0\) class.
+
+Independently on the scheme side, every point over the closed target
+is closed and its residue degree is one. The original positive local
+lengths sum to the actual finite-flat rank two. A nonzero affine point
+and its distinct negated partner are both in the same fiber, forcing
+both lengths to one; the existing scheme branch lengths are two.
+The algebraically closed-field closed-point equivalence reindexes all
+scheme preimages by all native points in \(F_p\). The two independent
+weight calculations thus agree at the same points. Original raw
+finite-fiber pullback, its proved grading and the original rational
+quotient give the displayed cycle formula and comparison.
+
+Use this actual source representative as the upstairs cycle. Its
+supported comparison gives the column for the unchanged full Hodge
+model and basis. The earlier zero-supported native trace, original
+Chow pushforward and global rank two retain the same transfer law.
+The original Chow push--pull identity gives the normalized class
+above. The same identity rank-one arithmetic payload gives acceptance
+by Theorem~\ref{thm:geometric-cover-aggregate}.
+\end{proof}
+
+Global rank, distinct-support cardinality and local fiber length are
+separate quantities throughout. This computes actual point-fiber
+pullback and its geometric comparison for the existing P¹ case.
+General nonlinear atlas-transition naturality, higher codimension,
+other varieties and a general proper or branched native trace remain
+separate; no new Hodge-conjecture case is claimed.
 
 \clearpage
 
@@ -7497,6 +7630,50 @@ Original weighted cycles and accepted averages &
 {\footnotesize\leanpath{ProjectiveLineFiniteSupportComparison.empty_does_not_supply_target}};\newline
 {\scriptsize\leanpath{ProjectiveLineFiniteSupportComparison.zero_mass_does_not_supply_target}}\newline
 {\footnotesize\leanpath{Realization/DeRham/ProjectiveLineFiniteSupportComparison.lean}}\\
+Original supported pullback and finite-assembly naturality &
+\leanpath{SingularSupportsPullback.pullbackComplex_val};\newline
+\leanpath{SingularSupportsPullback.extension_naturality};\newline
+\leanpath{SingularSupportsPullback.pullback_assemble_map}\newline
+\leanpath{Realization/Betti/SingularSupportsPullback.lean}\\
+Actual full point fibers and original deck map &
+\leanpath{ProjectiveLineSquareFiber.mem_fiber_iff};\newline
+\leanpath{ProjectiveLineSquareFiber.fiber_preimage};\newline
+\leanpath{ProjectiveLineSquareFiber.deck_square}\newline
+\leanpath{Realization/Betti/Examples/ProjectiveLineSquareFiber.lean}\\
+Singleton Thom transport and supported regular symmetry &
+{\footnotesize\leanpath{ProjectiveLineAffinePointTransport.singletonPullOfImage_unit}};\newline
+\leanpath{ProjectiveLineSquareFiberPullback.unramified_weights_equal};\newline
+\leanpath{ProjectiveLineSquareFiberPullback.regular_rigidity}\newline
+\leanpath{Realization/Betti/ProjectiveLineSquareFiberPullback.lean}\\
+Wrong concentrated regular weight rejected with support &
+{\scriptsize\leanpath{ProjectiveLineSquareFiberPullback.concentrated_two_not_deck_invariant}}\newline
+\leanpath{Realization/Betti/ProjectiveLineSquareFiberPullback.lean}\\
+Independent reciprocal-chart branch calculation &
+\leanpath{ProjectiveLineInfinityRamification.chartMap_naturality};\newline
+\leanpath{ProjectiveLineInfinityRamification.relativePullback_chart};\newline
+\leanpath{ProjectiveLineInfinityRamification.supportedPull_square}\newline
+\leanpath{Realization/Betti/ProjectiveLineInfinityRamification.lean}\\
+Every actual supported fiber and all singleton inputs &
+\leanpath{ProjectiveLineSquareFiberGysin.supported_pullback_unit};\newline
+\leanpath{ProjectiveLineSquareFiberGysin.supported_pullback};\newline
+{\footnotesize\leanpath{ProjectiveLineSquareFiberGysin.supported_pullback_coordinates}}\newline
+\leanpath{Realization/Betti/ProjectiveLineSquareFiberGysin.lean}\\
+Original scheme local lengths and raw/graded pullback &
+\leanpath{ProjectiveLineSquareFiberChow.finiteFiberMultiplicity_center};\newline
+\leanpath{ProjectiveLineSquareFiberChow.finiteFiberPullback_point};\newline
+{\footnotesize\leanpath{ProjectiveLineSquareFiberChow.gradedFiniteFiberPullback_point}}\newline
+\leanpath{Realization/Chow/ProjectiveLineSquareFiber.lean}\\
+Every scheme preimage retained and native weights matched &
+\leanpath{ProjectiveLineSquareFiberCycle.nativeFiberEquiv};\newline
+{\scriptsize\leanpath{ProjectiveLineSquareFiberCycle.nativeLocalCoefficient_eq_multiplicity}};\newline
+{\scriptsize\leanpath{ProjectiveLineSquareFiberCycle.actualPull_supported_cycleClass_comparison}}\newline
+\leanpath{Realization/DeRham/ProjectiveLineSquareFiberCycle.lean}\\
+Actual fiber certificate and same recovered point class &
+{\footnotesize\leanpath{ProjectiveLineSquareFiberComparison.supported_fiber_comparison}};\newline
+\leanpath{ProjectiveLineSquareFiberComparison.upstairs_columns};\newline
+\leanpath{ProjectiveLineSquareFiberComparison.accepted};\newline
+\leanpath{ProjectiveLineSquareFiberComparison.normalized_cycles}\newline
+{\footnotesize\leanpath{Realization/DeRham/ProjectiveLineSquareFiberComparison.lean}}\\
 Original-cover finite harmonic comparison &
 \leanpath{CircleCoverHarmonicComparison.quotientCircleEquiv};
 \leanpath{ProjectiveLineCoverHarmonicComparison.witness_original_boundaries}\newline

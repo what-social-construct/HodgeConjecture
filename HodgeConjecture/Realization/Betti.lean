@@ -10,6 +10,7 @@ public import HodgeConjecture.Realization.Betti.ProjectiveLineSquareRamification
 public import HodgeConjecture.Realization.Betti.ProjectiveLineFinitePointGysin
 public import HodgeConjecture.Realization.Betti.ProjectiveLineInfinityGysin
 public import HodgeConjecture.Realization.Betti.ProjectiveLineFiniteSupportGysin
+public import HodgeConjecture.Realization.Betti.ProjectiveLineSquareFiberGysin
 public import HodgeConjecture.Realization.Betti.SchemeSingularSheaves
 public import HodgeConjecture.Realization.Betti.CoefficientChange
 public import HodgeConjecture.Realization.Betti.SingularCoefficientCohomology
@@ -103,7 +104,15 @@ Actual relative cochains and open-cover excision now construct the oriented
 zero-point Gysin map through local Thom class and forgetting support. Its
 unit equals the positive P¹ generator and the zero-point ordinary cycle class;
 the ordinary degree map factors through this distinguished-point Gysin.
-Other points, chart independence and general Gysin comparison remain open.
+Actual finite and reciprocal normal charts now construct the same positive
+Gysin normalization at every complex-valued P¹ point, independently of unit
+scale. Original relative decomposition gives finite-support Gysin as an
+isomorphism; forgetting sums local coefficients and is not injective on
+two-point supports. Actual supported square pullback has weight two at zero
+and infinity and weight one at both regular preimages. Original deck symmetry
+determines the regular coefficients before total degree is used; infinity
+has its own local reciprocal-chart calculation. General nonlinear chart
+naturality, higher codimension and proper trace remain open.
 An independently defined type-(1,1) decomposition on the genuine tensor
 target has canonical rational conjugation, directness and an opposed
 filtration. Its agreement with the actual scheme degree filtration is

@@ -15,6 +15,7 @@ public import HodgeConjecture.Realization.Chow.FiniteFlatTransfer
 public import HodgeConjecture.Realization.Chow.SplitDoubleCover
 public import HodgeConjecture.Realization.Chow.ProjectiveLineSquare
 public import HodgeConjecture.Realization.Chow.ProjectiveLineSquareRamification
+public import HodgeConjecture.Realization.Chow.ProjectiveLineSquareFiber
 public import HodgeConjecture.Realization.Chow.ProjectiveLineFinitePoint
 public import HodgeConjecture.Realization.Chow.UpstairsGeneration
 public import HodgeConjecture.Realization.Chow.HarmonicWitness
@@ -117,4 +118,10 @@ ambient Chow group. Its comparison and vanishing criterion are proved from
 explicit cohomological exactness and fundamental-class comparisons. The
 geometric supported-cohomology basis and construction of a support for each
 Hodge class remain open; the extraction introduces no new object types.
+
+For the original P¹ square map, all actual scheme points in a closed-point
+fiber retain their original local lengths. The branch lengths are two, and
+positive lengths at distinct regular partners exhaust rank two, giving one
+at each. Original raw finite-fiber pullback, composite source grading and
+ordinary rational Chow pullback retain the same weighted point representative.
 -/

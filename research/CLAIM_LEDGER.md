@@ -1,6 +1,7 @@
 # Claim ledger
 
-Last audited: 2026-11-27 (finite-support decomposition and geometric Gysin,
+Last audited: 2026-11-29 (actual supported square fibers and scheme multiplicities,
+finite-support decomposition and geometric Gysin,
 infinity Gysin and every complex-valued point,
 finite-point Gysin and affine-coordinate independence,
 local relative Thom/Gysin ramification and zero-point aggregate,
@@ -24,6 +25,27 @@ Status vocabulary:
   library exports and manuscript claims.
 
 The current target-first sketch is [TARGET_BRIDGE.md](TARGET_BRIDGE.md).
+
+## Actual supported square-fiber comparison (2026-11-29)
+
+Status: `FORMAL` for original relative pullback on every actual P¹ square-map
+point fiber. Local coefficients are two at zero and infinity and one at
+each regular preimage. Original deck symmetry and actual singleton Thom
+transport establish equality of regular coefficients before total degree
+fixes them. A concentrated (2,0) class fails this supported symmetry.
+Infinity's local coefficient follows independently from its actual
+reciprocal-chart square and local Thom calculation.
+
+`FORMAL` comparison identifies all native fiber points with all original
+scheme fiber points and matches native coefficients to actual local scheme
+lengths. Original raw finite-fiber pullback, original source grading and
+original ordinary Chow pullback retain these exact weighted representatives.
+Actual weighted fibers supply accepted certificates for the unchanged full
+Hodge target, recovering the same target point class after normalized
+original pushforward. Global cover rank remains two; the earlier native
+zero-supported push is retained. Nonlinear atlas naturality, higher
+codimension, other varieties and general proper trace remain open.
+See [0069](working/0069-projective-line-square-fiber-pullback.md).
 
 ## Finite-support decomposition and geometric Gysin (2026-11-27)
 

@@ -41,6 +41,10 @@ No new case of the Hodge conjecture is claimed.
 - Rational and complex singular-cochain sheaves, open-cover comparisons,
   flasque resolutions, and comparison with derived constant-sheaf cohomology
   under the stated topology hypotheses.
+- The [actual square-fiber comparison](research/working/0069-projective-line-square-fiber-pullback.md)
+  computes supported weights two at zero/infinity and one at both regular
+  preimages. They match original scheme local lengths and ordinary pullback;
+  actual weighted fibers supply certificates for the unchanged full target.
 - The [finite-support Gysin construction](research/working/0068-projective-line-finite-support-gysin.md)
   gives an actual supported isomorphism by original relative decomposition.
   Forgetting sums local coefficients and has a nonzero balanced kernel for

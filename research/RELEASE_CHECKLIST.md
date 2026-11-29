@@ -651,3 +651,73 @@ clean-clone and human release sign-offs remain separate.
 This proves finite-support additivity and the original weighted-cycle comparison;
 nonlinear atlas naturality, higher codimension and general proper trace remain
 separate. See [0068](working/0068-projective-line-finite-support-gysin.md).
+
+## Actual supported square-fiber validation (2026-11-29)
+
+Validation on 2026-11-29: `make check-p1-square-fiber` passes
+36 concrete controls, 120 distinct enforced standard-three axiom audits and
+all 175 import guards. Controls retain actual inverse-image supports,
+original relative pullback/extension/finite assembly, singleton Thom
+transport and the genuine deck permutation. Every regular coefficient is
+one; branch coefficients are two. The concentrated (2,0) class has the
+correct absolute total but fails actual supported deck invariance and
+cannot be the actual supported square pullback. No claim that standalone
+rank arithmetic rejects such an arbitrary cycle column is made.
+
+Six native proof closures pass exclusion gates. Generic pullback/assembly
+excludes geometry, cycles and local Gysin origins. Pre-total symmetry,
+rigidity and the concentrated-class rejection exclude the four specified
+degree-calculation origins, the three old absolute-square results and
+actual geometric rank/fiber-degree symbols. Infinity's local calculation
+excludes the old zero-ramification route and retains its own actual
+reciprocal-chart, original cochain, excision and local Thom dependencies.
+The independent scheme-length proof excludes Betti/de Rham origins and
+retains positive local lengths and the original rank sum. The pointwise
+native/scheme coefficient comparison has its own required-input audit.
+The final full-target endpoint excludes all five earlier aggregate
+fixtures and all three old absolute-square results, including private and
+generated declarations. All 35 required dependency checks across these
+closures pass, including the original raw/graded pullback, actual closed-point
+equivalence, complete fiber reindexing, original inverse grading comparison
+and ordinary rational quotient. These are checks of the current formal
+proof route, rather than minimal mathematical assumptions.
+
+The visibility gate checks all 424 project private-body imports and
+6,240 upstream metadata nodes, reading
+442 additional exported headers for omitted private imports.
+Missing bodies and upstream return edges into the project fail the audit.
+No heartbeat cap was raised to discharge the new mathematical proofs;
+opaque equalities avoid unnecessary normalization of scheme/cycle data.
+
+All three realization exports pass serialized integration builds. The full
+public-library build passes 5,466 jobs. The root inventory passes
+2,574 declaration checks and 574 examples, with
+1,858 nonempty standard-three axiom reports and
+1 axiom-free report. All 794 active library/root/Solution sources pass
+proof-gap scanning; the intentional Challenge statement placeholders remain
+separate. Dependency/source pins, changed-document links and whitespace pass.
+The manuscript has 165 unique labels and 188 resolved references.
+Its canonical 123-page PDF rebuilds without overfull boxes, undefined
+references or LaTeX errors. The abstract, averaging remark, new proposition,
+proof/scope and declaration crosswalk pass rendered visual review. Only
+legacy wider-library Lean notices and one existing bibliography underfull
+notice remain. This is cached working-tree validation; clean-clone and human
+release sign-offs remain separate.
+
+The supplied review remains pinned to November 27's published `1dd1b27`.
+Its no-fresh-build qualification is preserved. The averaging projector and
+balanced/uniform direct sum are now stated and proved as elementary
+manuscript deductions, explicitly without separate named Lean declarations.
+The actual weighted fiber certificate retains the same full Hodge model,
+basis, source grading, finite maps and earlier zero-supported native push.
+Normalized original pushforward recovers the same target point class.
+General nonlinear atlas naturality, higher codimension, other varieties and
+general proper/branched native trace remain open; no new Hodge-conjecture
+case or cryptographic backend is claimed.
+
+Canonical source SHA-256:
+`90dce41c8cbdda167e3eed32dce865c69a40330ea7124b0448364b1d9b23b387`.
+Canonical PDF SHA-256:
+`4dacae0c292d8b5d4f147f65621f977e1129f57be90012c86bab811a887123d4`.
+
+See [0069](working/0069-projective-line-square-fiber-pullback.md).

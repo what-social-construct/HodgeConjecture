@@ -19,6 +19,7 @@ public import HodgeConjecture.Realization.DeRham.ProjectiveLineRamificationCompa
 public import HodgeConjecture.Realization.DeRham.ProjectiveLineFinitePointComparison
 public import HodgeConjecture.Realization.DeRham.ProjectiveLinePointGysinComparison
 public import HodgeConjecture.Realization.DeRham.ProjectiveLineFiniteSupportComparison
+public import HodgeConjecture.Realization.DeRham.ProjectiveLineSquareFiberComparison
 public import HodgeConjecture.Realization.DeRham.HolomorphicPoincare
 public import HodgeConjecture.Realization.DeRham.HolomorphicKaehler
 public import HodgeConjecture.Realization.DeRham.SchemeHolomorphicForms
@@ -83,6 +84,13 @@ The original P¹ point space is now identified with the canonical scheme
 complex-point space. The actual homeomorphism pullbacks carry this same
 period comparison, derived filtration, pure structure and ordinary Chow
 square to the canonical singular Betti target.
+For the original connected square cover, every native point fiber is now
+identified with every actual scheme-point fiber. Original supported pullback
+coefficients match the independent local scheme lengths: two at zero and
+infinity and one at each regular preimage. The actual weighted source cycle
+supplies a certificate for the unchanged full P¹ Hodge target; normalized
+original pushforward recovers the same target point class. The earlier
+zero-supported native trace is retained; general proper trace remains open.
 
 On complex coordinate spaces, the actual holomorphic sheaf complex now
 uses native complex-smooth alternating-form sections and exterior

@@ -6,6 +6,7 @@ repository. Existing build artifacts are reused.
 
 | Work area | Build | Build, examples and axiom checks |
 | --- | --- | --- |
+| Actual supported square fibers and original scheme multiplicities | `make build-p1-square-fiber` | `make check-p1-square-fiber` |
 | Finite-support relative decomposition, geometric Gysin and original weighted cycles | `make build-p1-finite-support-gysin` | `make check-p1-finite-support-gysin` |
 | Infinity Gysin, native reciprocal orientation and every-point original-cycle certificates | `make build-p1-infinity-gysin` | `make check-p1-infinity-gysin` |
 | Gysin at every finite P¹ point, affine-coordinate independence and certificate family | `make build-p1-finite-point-gysin` | `make check-p1-finite-point-gysin` |

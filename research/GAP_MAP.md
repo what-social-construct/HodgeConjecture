@@ -1,6 +1,18 @@
 # Current gap map
 
-Last reviewed: 2026-11-27 (finite-support decomposition and Gysin; earlier checkpoint records retain their original validation scope).
+Last reviewed: 2026-11-29 (actual square-fiber supported pullback and scheme weights; earlier checkpoint records retain their original validation scope).
+
+The [actual square-fiber comparison](working/0069-projective-line-square-fiber-pullback.md)
+computes original supported pullback with coefficient two at zero and infinity
+and coefficient one at both points of every regular fiber. Actual deck
+symmetry forces regular coefficients to agree before total degree is used;
+the reciprocal chart separately certifies the infinity branch. All native
+fiber points are identified with all original scheme fiber points, and the
+native weights match the original local lengths and raw/graded/Chow pullback.
+The actual weighted fiber supplies the unchanged full-target certificate;
+normalized original pushforward recovers the same target point class. The
+earlier zero-supported native trace is retained. Nonlinear atlas naturality,
+higher codimension and general proper trace remain open.
 
 The [finite-support construction](working/0068-projective-line-finite-support-gysin.md)
 now proves canonical relative decomposition for finite supports in every degree

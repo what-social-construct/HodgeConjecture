@@ -8,6 +8,18 @@ Dated build observations and older API spellings below retain their historical
 scope; the [Lean 4.35 record](working/0020-lean-4-35-migration.md) gives the
 current toolchain and migration checks.
 
+The [actual square-fiber comparison](working/0069-projective-line-square-fiber-pullback.md)
+computes original supported pullback with coefficient two at zero and infinity
+and coefficient one at both points of every regular fiber. Actual deck
+symmetry forces regular coefficients to agree before total degree is used;
+the reciprocal chart separately certifies the infinity branch. All native
+fiber points are identified with all original scheme fiber points, and the
+native weights match the original local lengths and raw/graded/Chow pullback.
+The actual weighted fiber supplies the unchanged full-target certificate;
+normalized original pushforward recovers the same target point class. The
+earlier zero-supported native trace is retained. Nonlinear atlas naturality,
+higher codimension and general proper trace remain open.
+
 The [finite-support construction](working/0068-projective-line-finite-support-gysin.md)
 now proves canonical relative decomposition for finite supports in every degree
 on T₁ spaces. Actual singleton restrictions and the original point Thom maps
@@ -31,8 +43,7 @@ point dichotomy supplies geometric Gysin at every complex-valued point; its
 same original scheme image supplies the ordinary point class. Certificates
 retain the full original target and global square-cover rank, recovering the
 same original class at every point. Nonlinear atlas/overlap naturality,
-finite-support additivity, higher codimension and general proper trace remain
-open; the existing zero-supported push is retained.
+higher codimension and general proper trace remain open; the existing zero-supported push is retained.
 
 The [finite-point checkpoint](working/0066-projective-line-finite-point-gysin.md)
 adds `Topology.OnePointHomotopy`, `Geometry.ProjectiveLineAffineChart`,

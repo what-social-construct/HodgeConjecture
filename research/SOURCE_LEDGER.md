@@ -17,10 +17,10 @@ instance supplies them. Their conditional consumers are distinct from the
 still-open source-to-geometric instantiations and the application-specific
 graph/action and coverage problems; see `working/0016-source-input-packages.md`.
 
-Last source/interface review: 2026-11-27 (original relative cochain gluing,
-finite support assembly and ordinary weighted point cycles).
-Latest formal checkpoint: 2026-11-27 (finite-support Gysin, nonmonic
-forgetting and nonempty support-average certificates;
+Last source/interface review: 2026-11-29 (actual relative pullback, reciprocal
+local ramification and closed-point/scheme-fiber reindexing).
+Latest formal checkpoint: 2026-11-29 (every actual square fiber, native
+supported coefficients and original scheme multiplicities;
 earlier checkpoints retain their scope).
 Earlier source records retain their original
 validation scope.
@@ -3104,3 +3104,38 @@ ordinary Chow-class vanishing is not inferred from the latter. The nonempty
 unit average uses the actual support cardinality. The separate cover degree
 remains original global rank two, with the earlier zero-supported native push.
 General nonlinear chart naturality and proper trace remain separate.
+
+## Actual square fibers and local weights (2026-11-29)
+
+The [0069 comparison](working/0069-projective-line-square-fiber-pullback.md)
+uses original relative cochain precomposition, actual affine deck maps and
+the existing local complex square Thom theorem. Infinity has its own actual
+reciprocal chart diagram. Regular supported coefficients are fixed by deck
+symmetry plus the independently local-derived total degree, not by assuming
+faithful forgetting on two-point supports.
+
+The ordinary leaf uses actual positive fiber lengths, residue degrees and
+the original finite-flat rank sum. Mathlib's
+`AlgebraicGeometry.pointEquivClosedPoint` identifies complex-valued points
+with all closed scheme points under exactly its algebraically closed-field
+and locally finite-type hypotheses. Original finite fibers over these
+targets are closed, so this equivalence accounts for every scheme preimage.
+No copied external module, dependency pin, source axiom or new license input
+is introduced. The original raw cycle, grading and rational quotient remain.
+
+## Pinned review and the averaging-projector deduction (2026-11-29)
+
+The supplied review is pinned to published commit `1dd1b2790bd0530d1a32cab417674dc6551fa984`
+of November 27. Its 785-source static scan and 168 import guards describe
+that checkpoint; the review explicitly reports no fresh Lean build. Fresh
+validation of the in-progress 0069 fiber comparison is recorded separately.
+
+For nonempty finite support S, the already proved total-coordinate formula
+implies E(h)=mass(h)/|S| times the actual constant unit, E²=E, and the
+balanced-kernel/uniform direct sum. The manuscript now records this elementary
+deduction and its short proof, explicitly distinguishing it from separate
+named Lean declarations. The kernel measures loss under support forgetting;
+it is not asserted to be an obstruction to algebraicity. The abstract now
+includes every-point and finite-support Gysin and the bounded square-fiber
+comparison. The existing classical P¹/product cases remain distinct from
+the open general cycle-generation problem.
