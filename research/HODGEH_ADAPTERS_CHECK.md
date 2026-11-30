@@ -22,19 +22,31 @@ dependency against the package's frozen manifest, and rejects tracked repository
 changes. It records source and artifact hashes and the verification commit.
 
 The 28 GRH modules in the actual import closure of `Hodge.Site`,
-`Etale.RelativeChains`, and `Hodge.DiagonalClass` compile one at a time. The six
-copied generic modules then compile serially, followed by the `HodgeHAdapters`
-library target and `HodgeHAdapters.Verification`. A final direct Lean run replays
-the verification probe so its output is captured even if compilation was cached.
+`Etale.RelativeChains`, and `Hodge.DiagonalClass` are checked one at a time by
+Lake. CI may reuse GRH build artifacts under an exact cache key containing the
+runner OS and architecture and the Lean, GRH, and Mathlib pins. Artifacts are
+restored only after the pinned dependency sources have been verified. The cache
+is eligible for saving after all 28 upstream targets succeed, including when a
+later adapter check fails; adapter artifacts are not cached by this mechanism.
 No Galois collision specialization is built, and no upstream `HodgeH` or symbol
 definition is substituted. Source and proof-checking settings remain unchanged.
+
+The six copied generic modules are checked serially. An adapter failure is
+recorded while independent targets continue: `NormalizedSymbol` is still checked
+after an `AffineEvaluation` failure if `Evaluation` succeeded, while
+`RelativeEvaluation` is skipped when its affine dependency failed. The first
+adapter error determines the failed overall result after available targets have
+been checked. Setup and upstream failures stop the check immediately. Only when
+all adapters succeed does the checker build the `HodgeHAdapters` library and
+`HodgeHAdapters.Verification`, then run the verification probe directly to capture
+its output even if compilation was cached.
 
 The probe checks exported names under `HodgeConjecture.HodgeAdapters`, proves the
 surjective coordinate-map support-forgetting square, and rejects axioms outside
 `propext`, `Classical.choice`, and `Quot.sound` for eleven distinct declarations.
-The checker also requires all eleven expected success messages. Its final
+The checker requires all eleven expected success messages; these audits are not
+reported as completed if an adapter failed. Before reporting success, the final
 integrity check repeats the dependency, committed-artifact, and provenance checks.
-A failed command stops the check and is retained as the first error.
 
 To reproduce after installing elan, run from this verification checkout with a
 fresh work path:
@@ -43,10 +55,11 @@ fresh work path:
 LEAN_NUM_THREADS=2 python3 scripts/check_hodgeh_adapters.py \
   --checkout "$PWD" \
   --work-dir /tmp/hodgeh-adapter-provenance \
-  --log-dir /tmp/hodgeh-check-logs
+  --log-dir /tmp/hodgeh-check-logs \
+  --grh-cache-dir /tmp/hodgeh-grh-build-cache
 ```
 
 The workflow uses a standard `ubuntu-24.04` runner, a read-only token, no secrets,
-and the pinned official checkout/upload-artifact actions. Logs, pins, hashes,
-regeneration status, and the final axiom output are uploaded for seven days even
+and pinned official checkout, cache, and upload-artifact actions. Logs, pins,
+hashes, regeneration status, and any axiom output are uploaded for seven days even
 when a command fails. It performs no repository or branch writes.

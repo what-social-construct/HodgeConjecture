@@ -22,7 +22,7 @@ package dependency cycle.
 | --- | --- | --- |
 | Affine evaluation | `affineHodgeZeroEquiv`, `evaluate_affine`, `affineHodgeZeroEquiv_natural` | For a field `k` and a formally unramified `k`-algebra `A`, ordinary evaluation identifies `HodgeH (freeAb.obj (reprBy A)) 0` additively with `A`. Evaluation at every algebra point agrees with evaluation of the resulting regular function. Naturality compares formally unramified source and target algebras. |
 | Forgetting support | `relativeHodgeZeroEquivKer`, `representedRelativeHodgeZeroEquivKer`, `representedRelativeHodgeZeroEquivKer_val` | For a represented omitted subfunctor, with a compatible representation square for `q : A ⟶ D` and both algebras formally unramified, support forgetting is the inclusion of the additive kernel of `q` into `A`. The statement applies in particular to a supplied clopen complement. |
-| Empty Grothendieck symbol | `evaluateRelative_symbolClass_zero` | Over a field of characteristic zero, the actual upstream degree-zero `symbolClass` evaluates to `1` at every ordinary algebra point of affine zero-space. |
+| Empty Grothendieck symbol | `evaluateRelative_symbolClass_zero` | Over any field, the actual upstream degree-zero `symbolClass` evaluates to `1` at every ordinary algebra point of affine zero-space. |
 
 The first result is an additive equivalence; no multiplication on the Ext
 object is introduced here. The evaluation theorem allows arbitrary target
@@ -37,8 +37,10 @@ algebra map by itself does not supply a clopen complement.
 
 `evaluateRelative_eq_one_of_localSymbol` and
 `evaluateRelative_diagonal_eq_one` compute the value of a supplied normalized
-local or diagonal symbol. Upstream `New.Variety.exists_diagonal_class` retains
-its atlas hypotheses. These adapters do not construct atlas data or prove
+local or diagonal symbol. The diagonal condition and upstream
+`New.Variety.exists_diagonal_class` retain their characteristic-zero and atlas
+hypotheses; the empty-symbol and supplied local-symbol computations require
+only a field. These adapters do not construct atlas data or prove
 that arbitrary formally unramified functors have such an atlas. Collision
 and field-pair specialization remains in Galois.
 

@@ -66,9 +66,9 @@
     "HodgeHAdapters/NormalizedSymbol.lean": {
       "sourcePath": "research/HodgeDiagonal/HodgeDiagonal/NormalizedSymbol.lean",
       "pinnedSourceSha256": "38ddc2a8d85ec1602b68993ec2a95222388d6c82885864f4479fe7d31aa44627",
-      "workingSourceSha256": "38ddc2a8d85ec1602b68993ec2a95222388d6c82885864f4479fe7d31aa44627",
-      "exportSha256": "fa61bcc4616648cd0f478164868b0b91e79a8dcdd03d624a637f09e107d240b9",
-      "sourceChangedFromPin": false
+      "workingSourceSha256": "89753c7ab8e99c804e05f449b02ccafe84a9771ce01aea2b4463ac5895f6d8fc",
+      "exportSha256": "44bcbf07c41750fef2fe3e518f1889e52a3f3e457df11770b095be2a207a0b20",
+      "sourceChangedFromPin": true
     }
   },
   "verificationSourceSha256": "c5994d365b65c1f297f14e92d71bee723bf8b3a3b59fe1aa1d83b37ec4e6b24e",
@@ -77,7 +77,7 @@
     "HodgeHAdapters/AffineEvaluation.lean": "e59d436160458673d302473cea3d0a0999913f8a38f59897e542fc199e0c1192",
     "HodgeHAdapters/EmptySymbol.lean": "e4bbd2c328f0a2981c52d9bfabd306399997863c89f87b3233665a2cfd9c7dd9",
     "HodgeHAdapters/Evaluation.lean": "582167baf3790cbd556cd7e854f810df210058b6719f5cd7f0da3c42710d83d8",
-    "HodgeHAdapters/NormalizedSymbol.lean": "fa61bcc4616648cd0f478164868b0b91e79a8dcdd03d624a637f09e107d240b9",
+    "HodgeHAdapters/NormalizedSymbol.lean": "44bcbf07c41750fef2fe3e518f1889e52a3f3e457df11770b095be2a207a0b20",
     "HodgeHAdapters/RelativeEvaluation.lean": "e05c2ec8936ffb943f589e97682eb95b1d019b3f1109656e7bd748705ab03edd",
     "HodgeHAdapters/SquareZeroPoints.lean": "7ed9a61aab54eb85e28efed3369cf11909376448a91debe067b58b50127859b0",
     "HodgeHAdapters/Verification.lean": "be7485dc159f0dc4575b568c60b99d2457bd4f0a837d607ed18fc4349dcc6663",
@@ -85,7 +85,7 @@
     "lakefile.toml": "67c6a3825e39172a579e33a7d9b9dc34275c278ff5f2d4cf2259152648dd5907",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "scripts/verification-template.lean": "c5994d365b65c1f297f14e92d71bee723bf8b3a3b59fe1aa1d83b37ec4e6b24e",
-    "source-patches.diff": "4bc69c4560d261d1660784eeef53c775560ecfa8e805dfb2a8e4ea960921cd62"
+    "source-patches.diff": "df9182081600433e9e85bbd6edacdad9086510a901c78a6e2424be0b9b503113"
   },
   "verificationNote": "This generator does not run Lean. See the separate checked build record."
 }
