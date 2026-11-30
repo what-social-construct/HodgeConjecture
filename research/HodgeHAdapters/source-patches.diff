@@ -57,8 +57,8 @@
 +        (exists_jouanolouRel_of_unimodular (k := k) (d := 0)) ≫
 +        detCocycle (𝟙 (HodgeTest.sqZeroExt ⋙ affineSpace k 0))
 +          (volumeForm (k := k) (d := 0)) := by
-+  simpa only [← Ext.addEquiv₀_symm_apply, AddEquiv.apply_symm_apply] using
-+    congrArg Ext.addEquiv₀ (symbolClass_zero_eq_mk₀ (k := k))
++  rw [symbolClass_zero_eq_mk₀, ← Ext.addEquiv₀_symm_apply]
++  exact (Ext.addEquiv₀).apply_symm_apply _
 +
 +private theorem fromRel_apply_generator
 +    {C : Type 1} [Category C] {V L : C ⥤ Type 1}
@@ -100,7 +100,7 @@
  /-- The empty Grothendieck symbol has scalar one at every ordinary algebra point. -/
  theorem evaluateRelative_symbolClass_zero (p : (affineSpace k 0).obj B) :
      evaluateRelative (symbolClass (k := k) (d := 0)) p = 1 := by
-@@ -39,13 +102,9 @@
+@@ -39,16 +102,14 @@
    let x := (affineSpace k 0).map (ordinaryInclusion B) p
    have hpt : (relFreeAb unimodular).map (ordinaryInclusion B) (relFreeAb.mk unimodular p) =
        relFreeAb.mk unimodular x := by rfl
@@ -115,9 +115,16 @@
 +    ((relFreeAb unimodular).map (ordinaryInclusion B) (relFreeAb.mk unimodular p))) = 1
 +  rw [hpt, symbolClass_zero_addEquiv_generator]
    simp only [detCochain, volumeForm, freeAb.desc_of, ordinaryScalar]
-   change ExteriorAlgebra.algebraMapInv
-     (Matrix.det _ • (exteriorPower.ιMulti B 0 _ : ExteriorAlgebra B (Fin 0 → B))) = 1
-@@ -60,11 +119,14 @@
+-  change ExteriorAlgebra.algebraMapInv
+-    (Matrix.det _ • (exteriorPower.ιMulti B 0 _ : ExteriorAlgebra B (Fin 0 → B))) = 1
++  change (ExteriorAlgebra.algebraMapInv (R := B) (M := Fin 0 → B))
++    (Matrix.det (_ : Matrix (Fin 0) (Fin 0) B) •
++      (exteriorPower.ιMulti B 0 (M := Fin 0 → B)
++        (_ : Fin 0 → (Fin 0 → B))).val) = 1
+   rw [emptySymbol_coefficient, map_one]
+ 
+ /-- The chartwise multiplicity-one symbol in relative degree zero evaluates to one. -/
+@@ -60,11 +121,14 @@
    rw [one_smul] at h
    have he := congrArg (fun ξ ↦ evaluateRelative ξ (⟨𝟙 B⟩ : (reprBy B).obj B)) h
    rw [evaluateRelative_map, evaluateRelative_map, evaluateRelative_symbolClass_zero] at he

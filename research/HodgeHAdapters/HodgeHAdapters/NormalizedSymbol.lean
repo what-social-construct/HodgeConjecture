@@ -55,8 +55,8 @@ private theorem symbolClass_zero_addEquiv :
         (exists_jouanolouRel_of_unimodular (k := k) (d := 0)) ≫
         detCocycle (𝟙 (HodgeTest.sqZeroExt ⋙ affineSpace k 0))
           (volumeForm (k := k) (d := 0)) := by
-  simpa only [← Ext.addEquiv₀_symm_apply, AddEquiv.apply_symm_apply] using
-    congrArg Ext.addEquiv₀ (symbolClass_zero_eq_mk₀ (k := k))
+  rw [symbolClass_zero_eq_mk₀, ← Ext.addEquiv₀_symm_apply]
+  exact (Ext.addEquiv₀).apply_symm_apply _
 
 private theorem fromRel_apply_generator
     {C : Type 1} [Category C] {V L : C ⥤ Type 1}
@@ -106,8 +106,10 @@ theorem evaluateRelative_symbolClass_zero (p : (affineSpace k 0).obj B) :
     ((relFreeAb unimodular).map (ordinaryInclusion B) (relFreeAb.mk unimodular p))) = 1
   rw [hpt, symbolClass_zero_addEquiv_generator]
   simp only [detCochain, volumeForm, freeAb.desc_of, ordinaryScalar]
-  change ExteriorAlgebra.algebraMapInv
-    (Matrix.det _ • (exteriorPower.ιMulti B 0 _ : ExteriorAlgebra B (Fin 0 → B))) = 1
+  change (ExteriorAlgebra.algebraMapInv (R := B) (M := Fin 0 → B))
+    (Matrix.det (_ : Matrix (Fin 0) (Fin 0) B) •
+      (exteriorPower.ιMulti B 0 (M := Fin 0 → B)
+        (_ : Fin 0 → (Fin 0 → B))).val) = 1
   rw [emptySymbol_coefficient, map_one]
 
 /-- The chartwise multiplicity-one symbol in relative degree zero evaluates to one. -/
