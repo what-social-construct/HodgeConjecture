@@ -72,8 +72,8 @@ and audits eleven distinct declarations. Each audit rejects any axiom
 outside `propext`, `Classical.choice`, and `Quot.sound`. The audit includes
 the three requested results and their naturality or support-forgetting
 identities. `provenance.json` records source and artifact hashes; compiler
-results and the checked publication commit belong in the separate build
-record.
+results and the checked publication commit appear in [BUILD_RECORD.md](BUILD_RECORD.md)
+and the machine-readable [verification report](verification-report.json).
 
 ## Refreshing from the handoff
 

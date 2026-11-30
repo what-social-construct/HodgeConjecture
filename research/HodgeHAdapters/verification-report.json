@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "verifiedCommit": "83cc782df431af0b0e2ea95c817d3076ebfc7ae0",
+  "runUrl": "https://github.com/what-social-construct/HodgeConjecture/actions/runs/46499204935",
+  "package": "research/HodgeHAdapters",
+  "regeneration": "byte-identical",
+  "pins": {
+    "GaloisBaseline": "2563b3854cf5b97b69be9619be5431564057ded1",
+    "GRH": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "GRHSubdirectory": "grh",
+    "Mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "Lean": "leanprover/lean4:v4.35.0"
+  },
+  "permittedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiomAudits": [
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.affineTestPoint_bijective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.affineHodgeZeroEquiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.evaluate_affine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.affineHodgeZeroEquiv_natural",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.relativeHodgeZeroEquivKer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.relativeHodgeZeroEquivKer_val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.representedRelativeHodgeZeroEquivKer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.representedRelativeHodgeZeroEquivKer_val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.evaluateRelative_symbolClass_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeConjecture.HodgeAdapters.evaluateRelative_diagonal_eq_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HodgeHAdapters.Verification.surjective_represented_complement_forget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "packageSha256": {
+    "HodgeHAdapters.lean": "10adadd9fe3faba35574eb9555379b214b89e5047a37dae89f6248cef9253a83",
+    "HodgeHAdapters/AffineEvaluation.lean": "e59d436160458673d302473cea3d0a0999913f8a38f59897e542fc199e0c1192",
+    "HodgeHAdapters/EmptySymbol.lean": "e4bbd2c328f0a2981c52d9bfabd306399997863c89f87b3233665a2cfd9c7dd9",
+    "HodgeHAdapters/Evaluation.lean": "582167baf3790cbd556cd7e854f810df210058b6719f5cd7f0da3c42710d83d8",
+    "HodgeHAdapters/NormalizedSymbol.lean": "a5934dcadcd09a5a9e9cbb2b12624fd49f7ef9f6642c1a7f44220c7aac4baba5",
+    "HodgeHAdapters/RelativeEvaluation.lean": "e05c2ec8936ffb943f589e97682eb95b1d019b3f1109656e7bd748705ab03edd",
+    "HodgeHAdapters/SquareZeroPoints.lean": "7ed9a61aab54eb85e28efed3369cf11909376448a91debe067b58b50127859b0",
+    "HodgeHAdapters/Verification.lean": "be7485dc159f0dc4575b568c60b99d2457bd4f0a837d607ed18fc4349dcc6663",
+    "lake-manifest.json": "c0d96577216cdb9b27b520ac9c3c3a6dc43aa7bf2b6801c1f6698dba5a9e7c28",
+    "lakefile.toml": "67c6a3825e39172a579e33a7d9b9dc34275c278ff5f2d4cf2259152648dd5907",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "provenance.json": "3bf5d9c59a56bd438a3a78400d0dc2f0ea38708adcd3c5f20f99d25f39d12a91",
+    "scripts/verification-template.lean": "c5994d365b65c1f297f14e92d71bee723bf8b3a3b59fe1aa1d83b37ec4e6b24e",
+    "source-patches.diff": "1ccb252004f43afffff1ced211502056b60e3ff8847f1031d7f0fc796ce56e08"
+  },
+  "generatorSha256": "3ede9673dc517ed8315d2fd22a91e13b06154f0b1309e1a1ae93426690c1950a",
+  "grhBuildOrder": [
+    "Lib.Speed",
+    "Lib.Base",
+    "Lib.General.Algebra.AbsIntegrallyClosed",
+    "Lib.Cohomology.Etale.Basic",
+    "Lib.General.Algebra.LongExactSequences",
+    "Lib.Cohomology.Etale.BijectiveComparisons",
+    "Lib.Cohomology.Hodge.CupProduct",
+    "Lib.Cohomology.Etale.DenseSubfunctors",
+    "Lib.General.Geometry.EtaleCharts",
+    "Lib.Cohomology.Hodge.Site",
+    "Lib.Cohomology.Etale.RelativeChains",
+    "Lib.Cohomology.Etale.FilteredLimits",
+    "Lib.ClassField.Places.GaloisDefs",
+    "Lib.ClassField.GaloisCohomology.ContinuousCocycles",
+    "Lib.ClassField.Places.ProfiniteGalois",
+    "Lib.General.Algebra.AdicCompletion",
+    "Lib.PadicHodge.PeriodRings.AxTheorem",
+    "Lib.PadicHodge.PeriodRings.Ainf",
+    "Lib.PadicComparison.Descent.TestCategory",
+    "Lib.General.Algebra.CohomologyBaseChange",
+    "Lib.PadicComparison.Descent.TestCovers",
+    "Lib.General.Algebra.PerfectAlgebras",
+    "Lib.PadicComparison.Descent.AlmostDescent",
+    "Lib.Cohomology.Hodge.DepthVanishing",
+    "Lib.General.Groups.CongruenceSubgroups",
+    "Lib.PadicComparison.HodgeTate.ExtCocycles",
+    "Lib.Cohomology.Hodge.GrothendieckSymbol",
+    "Lib.Cohomology.Hodge.DiagonalClass"
+  ],
+  "grhSourceSha256": {
+    "GRH/grh/src/Lib/Base.lean": "67dc54c173a623b0da15dd44a780f01dc8e16660eb6f9e6c8b749ba67501c1af",
+    "GRH/grh/src/Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean": "3b971becf93024152492c6e09e9295533554e7be2bca9cab4a7b98ecc9c2302d",
+    "GRH/grh/src/Lib/ClassField/Places/GaloisDefs.lean": "dfb24c1ca396759d855dfd375ab5457c3ce872c688667eaac6e795ba386f76b1",
+    "GRH/grh/src/Lib/ClassField/Places/ProfiniteGalois.lean": "b35e6ecad6dc030ad803d2ee3d8bf115a05cca6bbc5b7db77cfa1da13458fcec",
+    "GRH/grh/src/Lib/Cohomology/Etale/Basic.lean": "df0141da240e3698d36d5d0ddefe663d1c4755c05ab6a04118f31c6b339519bd",
+    "GRH/grh/src/Lib/Cohomology/Etale/BijectiveComparisons.lean": "29ba4ecb90271ac30ddb0900ef5720affa3cfad039af7df1a9bd25147557f7cb",
+    "GRH/grh/src/Lib/Cohomology/Etale/DenseSubfunctors.lean": "36f714c0977117b4891bb939bc0cc3aa1dafa93c6cbbfa3e15e1314e0fca5f61",
+    "GRH/grh/src/Lib/Cohomology/Etale/FilteredLimits.lean": "7b9d86ff5f5609b32ce086b84da6d6b8a087b9ff742c1cbc99af5fb0a38084c4",
+    "GRH/grh/src/Lib/Cohomology/Etale/RelativeChains.lean": "a312de6103602e8e8e58fb84e4f9407ea0b1afd81178c46c2b3245e9c26dc94f",
+    "GRH/grh/src/Lib/Cohomology/Hodge/CupProduct.lean": "821b01f377938e9af60c51ee9d5eef19da1677b40de4ba0cb344949cd6ca60b5",
+    "GRH/grh/src/Lib/Cohomology/Hodge/DepthVanishing.lean": "627a35192b9adf777ba0e41ae0ffe22aeec6498d443f6e658ba3d037a442e47f",
+    "GRH/grh/src/Lib/Cohomology/Hodge/DiagonalClass.lean": "b45364d4d05875e3cd8934dde1ad5996a2413076e3f2c08675742962cee208aa",
+    "GRH/grh/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean": "c147770a4d8be9e766a2b83a1e0635465cc9a2b32fa2a13f0206d31ff243df5a",
+    "GRH/grh/src/Lib/Cohomology/Hodge/Site.lean": "a0ab063c1ce02098f598aafd3f6e7cebaef8ae0c736e455c005e8d6ee1e12aa5",
+    "GRH/grh/src/Lib/General/Algebra/AbsIntegrallyClosed.lean": "3679bd30b97e3b6c7bb5f5ac10988b4a306d6838afdae61fce521e8402d6e0cc",
+    "GRH/grh/src/Lib/General/Algebra/AdicCompletion.lean": "92648250d9d14af3974bc070ac387e81938c0f803ed22ae21bdd83f3e2d60c6f",
+    "GRH/grh/src/Lib/General/Algebra/CohomologyBaseChange.lean": "cf6645fe4acf2dd38d84d1a3a2a035e99502b05330abd79caa8c6b0d226491ec",
+    "GRH/grh/src/Lib/General/Algebra/LongExactSequences.lean": "1ee37d1a8560caf492daf84d026cd45e5f5bd63a881c36a721c9c22f0cab4795",
+    "GRH/grh/src/Lib/General/Algebra/PerfectAlgebras.lean": "0bf8fde7e5e66ac8a238c0ee03990eae7767e8c7e5b9cfe6646dfc49a6d22273",
+    "GRH/grh/src/Lib/General/Geometry/EtaleCharts.lean": "42479c2442d2cd1a49df31cf11a67119568eaf1f65f40e8c3893c6d356dc3465",
+    "GRH/grh/src/Lib/General/Groups/CongruenceSubgroups.lean": "010006b9ea78ca6b0e1ca257c5528807f53840fee562e37f5a0764fa9ba50c61",
+    "GRH/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean": "065bb1614d839e99d071522270728c68cf6199839fc70bc6b337cc3643df35bf",
+    "GRH/grh/src/Lib/PadicComparison/Descent/TestCategory.lean": "0699e4b00ec7b3e9c38007e5016a0d26d548edd649ea33823eac8766dafe5fa6",
+    "GRH/grh/src/Lib/PadicComparison/Descent/TestCovers.lean": "5bb22f493bc23c8522d7f7d6735e8d10a7f523bc1bd2b721467ab82bf9c63938",
+    "GRH/grh/src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean": "7c16741118077b35794d49e1b4b067424a31f87cb06250f8e632634b2e4b7cdf",
+    "GRH/grh/src/Lib/PadicHodge/PeriodRings/Ainf.lean": "c9042618f01c5dc3decf2e80a480f196131c4033c45fc8f7eb1d9b083259d17a",
+    "GRH/grh/src/Lib/PadicHodge/PeriodRings/AxTheorem.lean": "5448392d1325d53ae21ce860b27fc9cc9859ed1bda81efd21c10fc64d2197e01",
+    "GRH/grh/src/Lib/Speed.lean": "868e46d19e31bcdeb2c88c93225cbd3c85596c3885238d4a0740ced9ed4b1534"
+  }
+}
