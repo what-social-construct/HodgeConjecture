@@ -65,7 +65,8 @@ def affineHodgeZeroEquiv : HodgeH (freeAb.obj (reprBy C)) 0 ≃+ C :=
   AddEquiv.ofBijective
     (AddMonoidHom.mk' (fun ξ ↦ evaluate ξ (⟨𝟙 C⟩ : (reprBy C).obj C)) (by
       intro ξ η
-      simp [evaluate, evaluateElement, ordinaryScalar, map_add]))
+      simp [evaluate, evaluateElement, ordinaryScalar, map_add]
+      exact map_add ExteriorAlgebra.algebraMapInv _ _))
     (by
       change Bijective fun ξ : HodgeH (freeAb.obj (reprBy C)) 0 ↦
         ordinaryScalar C ((Ext.addEquiv₀ ξ).app (ordinaryTest C)

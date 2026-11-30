@@ -31,12 +31,28 @@ jobs:
           curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore exact-pin GRH build artifacts
+        id: grh_cache_restore
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/hodgeh-grh-build-cache
+          key: hodgeh-grh-v1-${{ runner.os }}-${{ runner.arch }}-lean-4.35.0-grh-72fead102f663d5c7a407964a13dc0cf9d977207-mathlib-56a005855ea17e0b0958f73ec801ae140b0a1679
       - name: Regenerate exports and check the actual HodgeH adapters
+        id: check
         run: >-
           python3 scripts/check_hodgeh_adapters.py
           --checkout "$GITHUB_WORKSPACE"
           --work-dir "$RUNNER_TEMP/hodgeh-adapter-provenance"
           --log-dir "$RUNNER_TEMP/hodgeh-check-logs"
+          --grh-cache-dir "$RUNNER_TEMP/hodgeh-grh-build-cache"
+      - name: Save completed exact-pin GRH build artifacts
+        if: always() && steps.check.outputs.grh-cache-ready == 'true' && steps.grh_cache_restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/hodgeh-grh-build-cache
+          key: ${{ steps.grh_cache_restore.outputs.cache-primary-key }}
       - name: Retain pins, provenance comparison, build logs, and axiom report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

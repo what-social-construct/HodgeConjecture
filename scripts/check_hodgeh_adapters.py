@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import threading
@@ -156,11 +157,13 @@ def audited_names(output: str) -> list[str]:
 
 
 class Checker:
-    def __init__(self, checkout: Path, work_dir: Path, log_dir: Path):
+    def __init__(self, checkout: Path, work_dir: Path, log_dir: Path,
+                 grh_cache_dir: Path | None = None):
         self.checkout = checkout
         self.package = checkout / PACKAGE
         self.work_dir = work_dir
         self.log_dir = log_dir
+        self.grh_cache_dir = grh_cache_dir
         self.log_dir.mkdir(parents=True, exist_ok=True)
         self.summary: dict = {
             "status": "running", "verification_commit": os.environ.get("GITHUB_SHA"),
@@ -218,6 +221,41 @@ class Checker:
     def lake(self, label: str, *args: str) -> Path:
         # Running from the independent package selects its own lean-toolchain.
         return self.run(label, ["lake", "-d", str(self.package), *args], self.package)
+
+    def build_adapters(self) -> None:
+        dependencies = {
+            "HodgeHAdapters.Evaluation": ("HodgeHAdapters.EmptySymbol",),
+            "HodgeHAdapters.AffineEvaluation": (
+                "HodgeHAdapters.Evaluation", "HodgeHAdapters.SquareZeroPoints"),
+            "HodgeHAdapters.RelativeEvaluation": ("HodgeHAdapters.AffineEvaluation",),
+            "HodgeHAdapters.NormalizedSymbol": ("HodgeHAdapters.Evaluation",),
+        }
+        unavailable: set[str] = set()
+        first_failure: subprocess.CalledProcessError | None = None
+        self.summary.update(adapter_failures=[], adapter_skipped=[])
+        for module in GENERIC_TARGETS:
+            missing = [name for name in dependencies.get(module, ()) if name in unavailable]
+            if missing:
+                unavailable.add(module)
+                self.summary["adapter_skipped"].append({"module": module, "dependencies": missing})
+                self.save()
+                print(f"SKIP {module}: unavailable dependencies {missing}", flush=True)
+                continue
+            try:
+                self.lake("adapter-" + module, "build", module)
+            except subprocess.CalledProcessError as error:
+                unavailable.add(module)
+                if first_failure is None:
+                    first_failure = error
+                self.summary["adapter_failures"].append({
+                    "module": module, "returncode": error.returncode,
+                    "command": error.cmd, "log": self.summary["steps"][-1]["log"],
+                })
+                self.save()
+        if first_failure is not None:
+            # NormalizedSymbol is independent of AffineEvaluation/RelativeEvaluation.
+            # Finish available adapter targets, retain the first error, and skip the audit.
+            raise first_failure
 
     def check_clean(self, repository: Path, expected: str | None = None) -> str:
         actual = capture(["git", "rev-parse", "HEAD"], repository)
@@ -321,11 +359,25 @@ class Checker:
         self.save()
         print("PACKAGE SOURCE HASHES " + json.dumps(self.summary["package_sha256"], sort_keys=True), flush=True)
         print("GRH SOURCE HASHES " + json.dumps(hashes, sort_keys=True), flush=True)
+        grh_build = grh / pinned["GRH"]["subDir"] / ".lake/build"
+        if self.grh_cache_dir is not None and self.grh_cache_dir.is_dir():
+            # Restore only after Lake has cloned and verified the pinned source tree.
+            shutil.copytree(self.grh_cache_dir, grh_build, dirs_exist_ok=True)
+            self.summary["grh_cache_restored"] = True
+            self.save()
         # Complete each expensive full-Mathlib import before starting another.
         for module in order:
             self.lake("grh-" + module, "build", module)
-        for module in GENERIC_TARGETS:
-            self.lake("adapter-" + module, "build", module)
+        if self.grh_cache_dir is not None:
+            self.check_clean(grh, GRH_REV)
+            shutil.copytree(grh_build, self.grh_cache_dir, dirs_exist_ok=True)
+            self.summary["grh_cache_ready"] = True
+            self.save()
+            output_path = os.environ.get("GITHUB_OUTPUT")
+            if output_path:
+                with Path(output_path).open("a") as output:
+                    output.write("grh-cache-ready=true\n")
+        self.build_adapters()
         self.lake("package", "build", "HodgeHAdapters")
         self.lake("verification-module", "build", "HodgeHAdapters.Verification")
         probe_log = self.lake("handoff-probe", "env", "lean", "HodgeHAdapters/Verification.lean")
@@ -343,8 +395,11 @@ def main() -> int:
     parser.add_argument("--checkout", type=Path, default=Path.cwd())
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--log-dir", type=Path, required=True)
+    parser.add_argument("--grh-cache-dir", type=Path,
+                        help="Optional staging directory containing only GRH build artifacts")
     args = parser.parse_args()
-    checker = Checker(args.checkout.resolve(), args.work_dir.resolve(), args.log_dir.resolve())
+    checker = Checker(args.checkout.resolve(), args.work_dir.resolve(), args.log_dir.resolve(),
+                      args.grh_cache_dir.resolve() if args.grh_cache_dir else None)
     os.environ.setdefault("LEAN_NUM_THREADS", "2")
     try:
         checker.check()
