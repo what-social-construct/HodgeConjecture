@@ -1,0 +1,47 @@
+name: Check pinned HodgeH degree-zero adapters
+
+on:
+  push:
+    branches: [codex/hodgeh-degree-zero-adapters]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hodgeh-adapters-check-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reclaim space from unused runner SDKs
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+      - name: Install elan without selecting a default toolchain
+        shell: bash
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate exports and check the actual HodgeH adapters
+        run: >-
+          python3 scripts/check_hodgeh_adapters.py
+          --checkout "$GITHUB_WORKSPACE"
+          --work-dir "$RUNNER_TEMP/hodgeh-adapter-provenance"
+          --log-dir "$RUNNER_TEMP/hodgeh-check-logs"
+      - name: Retain pins, provenance comparison, build logs, and axiom report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hodgeh-degree-zero-verification-${{ github.run_id }}
+          path: ${{ runner.temp }}/hodgeh-check-logs
+          if-no-files-found: warn
+          retention-days: 7

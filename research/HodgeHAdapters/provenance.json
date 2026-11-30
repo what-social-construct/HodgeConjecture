@@ -1,0 +1,91 @@
+{
+  "sourceRepository": "https://github.com/what-social-construct/galois-obstruction-theory",
+  "sourceCommit": "2563b3854cf5b97b69be9619be5431564057ded1",
+  "sourceNamespace": "HodgeConjecture.HodgeDiagonal",
+  "exportNamespace": "HodgeConjecture.HodgeAdapters",
+  "modulePrefix": "HodgeHAdapters",
+  "generatorSha256": "3ede9673dc517ed8315d2fd22a91e13b06154f0b1309e1a1ae93426690c1950a",
+  "transformations": {
+    "imports": {
+      "GaloisObstructionTheory.Hodge.Realization.Hodge.EmptySymbol": "HodgeHAdapters.EmptySymbol",
+      "GaloisObstructionTheory.Hodge.Realization.Hodge.SquareZeroPoints": "HodgeHAdapters.SquareZeroPoints",
+      "HodgeDiagonal.Evaluation": "HodgeHAdapters.Evaluation",
+      "HodgeDiagonal.AffineEvaluation": "HodgeHAdapters.AffineEvaluation",
+      "HodgeDiagonal.RelativeEvaluation": "HodgeHAdapters.RelativeEvaluation",
+      "HodgeDiagonal.NormalizedSymbol": "HodgeHAdapters.NormalizedSymbol"
+    },
+    "namespace": {
+      "HodgeConjecture.HodgeDiagonal": "HodgeConjecture.HodgeAdapters"
+    },
+    "verificationNamespace": {
+      "HodgeHandoffVerification": "HodgeHAdapters.Verification"
+    }
+  },
+  "dependencyPins": {
+    "GRH": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "Lean": "leanprover/lean4:v4.35.0"
+  },
+  "sourceManifestSha256": "030dd319012b53d3991dfb9ec6332ebd8a2fed0701f25ce0cb7c73de780eec76",
+  "files": {
+    "HodgeHAdapters/SquareZeroPoints.lean": {
+      "sourcePath": "GaloisObstructionTheory/Hodge/Realization/Hodge/SquareZeroPoints.lean",
+      "pinnedSourceSha256": "8d2982fc3b5476f172d79ba879c3782aed04178d1ad150276cb216851bad1e09",
+      "workingSourceSha256": "8d2982fc3b5476f172d79ba879c3782aed04178d1ad150276cb216851bad1e09",
+      "exportSha256": "7ed9a61aab54eb85e28efed3369cf11909376448a91debe067b58b50127859b0",
+      "sourceChangedFromPin": false
+    },
+    "HodgeHAdapters/EmptySymbol.lean": {
+      "sourcePath": "GaloisObstructionTheory/Hodge/Realization/Hodge/EmptySymbol.lean",
+      "pinnedSourceSha256": "658148798df29f52a4bcbe68f758f5df4a024416e41eba7dea45d5aa5966dc13",
+      "workingSourceSha256": "658148798df29f52a4bcbe68f758f5df4a024416e41eba7dea45d5aa5966dc13",
+      "exportSha256": "e4bbd2c328f0a2981c52d9bfabd306399997863c89f87b3233665a2cfd9c7dd9",
+      "sourceChangedFromPin": false
+    },
+    "HodgeHAdapters/Evaluation.lean": {
+      "sourcePath": "research/HodgeDiagonal/HodgeDiagonal/Evaluation.lean",
+      "pinnedSourceSha256": "cec318ba8d0a3a62692597f4931c2e5783d2a7bdf55aa2393b57e80813fc122e",
+      "workingSourceSha256": "f025199febf1aad9a35f701f7fad94db84c4f9a9d6a0b4ab3ed912fa1151dbc0",
+      "exportSha256": "582167baf3790cbd556cd7e854f810df210058b6719f5cd7f0da3c42710d83d8",
+      "sourceChangedFromPin": true
+    },
+    "HodgeHAdapters/AffineEvaluation.lean": {
+      "sourcePath": "research/HodgeDiagonal/HodgeDiagonal/AffineEvaluation.lean",
+      "pinnedSourceSha256": "ca54a99100f3c72b3a7ef13f4c6e96680d8d7c3a5da5eb0a2ff458b5c6dcd871",
+      "workingSourceSha256": "ca54a99100f3c72b3a7ef13f4c6e96680d8d7c3a5da5eb0a2ff458b5c6dcd871",
+      "exportSha256": "4f58d1f85a5e35aa896d1793f32f2e4b5ec7fe624487c857b197d850100470aa",
+      "sourceChangedFromPin": false
+    },
+    "HodgeHAdapters/RelativeEvaluation.lean": {
+      "sourcePath": "research/HodgeDiagonal/HodgeDiagonal/RelativeEvaluation.lean",
+      "pinnedSourceSha256": "bb4531cc173dec8bd68e0715e7ebe4b65381e1ba9a928354c7ee9b3dd8143860",
+      "workingSourceSha256": "bb4531cc173dec8bd68e0715e7ebe4b65381e1ba9a928354c7ee9b3dd8143860",
+      "exportSha256": "e05c2ec8936ffb943f589e97682eb95b1d019b3f1109656e7bd748705ab03edd",
+      "sourceChangedFromPin": false
+    },
+    "HodgeHAdapters/NormalizedSymbol.lean": {
+      "sourcePath": "research/HodgeDiagonal/HodgeDiagonal/NormalizedSymbol.lean",
+      "pinnedSourceSha256": "38ddc2a8d85ec1602b68993ec2a95222388d6c82885864f4479fe7d31aa44627",
+      "workingSourceSha256": "38ddc2a8d85ec1602b68993ec2a95222388d6c82885864f4479fe7d31aa44627",
+      "exportSha256": "fa61bcc4616648cd0f478164868b0b91e79a8dcdd03d624a637f09e107d240b9",
+      "sourceChangedFromPin": false
+    }
+  },
+  "verificationSourceSha256": "c5994d365b65c1f297f14e92d71bee723bf8b3a3b59fe1aa1d83b37ec4e6b24e",
+  "generatedArtifactsSha256": {
+    "HodgeHAdapters.lean": "10adadd9fe3faba35574eb9555379b214b89e5047a37dae89f6248cef9253a83",
+    "HodgeHAdapters/AffineEvaluation.lean": "4f58d1f85a5e35aa896d1793f32f2e4b5ec7fe624487c857b197d850100470aa",
+    "HodgeHAdapters/EmptySymbol.lean": "e4bbd2c328f0a2981c52d9bfabd306399997863c89f87b3233665a2cfd9c7dd9",
+    "HodgeHAdapters/Evaluation.lean": "582167baf3790cbd556cd7e854f810df210058b6719f5cd7f0da3c42710d83d8",
+    "HodgeHAdapters/NormalizedSymbol.lean": "fa61bcc4616648cd0f478164868b0b91e79a8dcdd03d624a637f09e107d240b9",
+    "HodgeHAdapters/RelativeEvaluation.lean": "e05c2ec8936ffb943f589e97682eb95b1d019b3f1109656e7bd748705ab03edd",
+    "HodgeHAdapters/SquareZeroPoints.lean": "7ed9a61aab54eb85e28efed3369cf11909376448a91debe067b58b50127859b0",
+    "HodgeHAdapters/Verification.lean": "be7485dc159f0dc4575b568c60b99d2457bd4f0a837d607ed18fc4349dcc6663",
+    "lake-manifest.json": "c0d96577216cdb9b27b520ac9c3c3a6dc43aa7bf2b6801c1f6698dba5a9e7c28",
+    "lakefile.toml": "67c6a3825e39172a579e33a7d9b9dc34275c278ff5f2d4cf2259152648dd5907",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "scripts/verification-template.lean": "c5994d365b65c1f297f14e92d71bee723bf8b3a3b59fe1aa1d83b37ec4e6b24e",
+    "source-patches.diff": "79bbe87080c25234e95f4088dae52ffe730566734a8e7621c75a79f1f3885602"
+  },
+  "verificationNote": "This generator does not run Lean. See the separate checked build record."
+}

@@ -1,0 +1,9 @@
+--- a/research/HodgeDiagonal/HodgeDiagonal/Evaluation.lean
++++ b/research/HodgeDiagonal/HodgeDiagonal/Evaluation.lean
+@@ -1,5 +1,6 @@
+ import GaloisObstructionTheory.Hodge.Realization.Hodge.EmptySymbol
+ import Lib.Cohomology.Hodge.Site
++import Lib.Cohomology.Etale.RelativeChains
+ 
+ /-!
+ # Evaluation of degree-zero Hodge classes on ordinary algebra points
