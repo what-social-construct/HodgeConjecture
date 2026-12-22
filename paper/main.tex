@@ -110,7 +110,9 @@ correspondences, with normalization and inertia controlling the boundary
 extension problem. Lean~4 verifies the algebraic reductions and the
 extension and realization implications under their displayed hypotheses.
 For complementary clopen subschemes we prove the graded Chow splitting
-and its Betti analogue, which together glue given component cycle maps.
+and its Betti analogue. An ambient cycle map restricts naturally to
+every open precisely when each integral generator has a Betti class
+supported on its own carrier.
 For finite split schemes, we construct the degree-zero
 Chow, Betti, and Hodge comparisons and the marked correspondence action.
 For the actual projective line, an independently specified degree-two Hodge
@@ -716,6 +718,77 @@ construction still requires the component maps. For any linear map
 \(L\) out of the rational Chow group, even without a target splitting,
 one has \(L(P_Uz)+L(P_Vz)=L(z)\).
 
+\begin{theorem}[Support and restriction of an ambient realization]
+\label{thm:open-cycle-class}
+Let \(Y\) be a Noetherian scheme over \(\mathbf C\) with dimension
+function \(\delta\). Fix \(k\in\mathbf Z\), \(m\geq 0\) and a rational
+linear map
+\[
+ L:\CH_k^\delta(Y;\Q)\longrightarrow H_B^m(Y,\Q).
+\]
+Write \(Z(\mathbf C)\) for the points of \(Y(\mathbf C)\) over the
+closed support of \(Z\). The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For every integral closed subscheme \(Z\subseteq Y\) of
+degree \(k\), \(L[Z]\) is the image of a class in
+\[
+ H^m\bigl(Y(\mathbf C),Y(\mathbf C)\setminus Z(\mathbf C);\Q\bigr).
+\]
+\item For every open immersion \(j:W\hookrightarrow Y\) there is
+a unique rational linear map
+\(L_W:\CH_k^{\delta\circ j}(W;\Q)\to H_B^m(W,\Q)\) such that
+\[
+ L_W(j^*z)=j^*L(z)\qquad\text{for every }z\in\CH_k^\delta(Y;\Q).
+\]
+\end{enumerate}
+The induced maps again satisfy \textup{(i)} and are compatible with
+successive open restrictions. Under \textup{(i)}, a rational linear
+map \(a\) of the same type as \(L_W\) satisfies the square if and only if
+\[
+ a[D]=j^*L[\overline D]
+\]
+for every integral closed \(D\subseteq W\) of degree \(k\), where
+\(\overline D\) is the reduced closure of its image in \(Y\).
+\end{theorem}
+
+\begin{proof}
+Suppose \textup{(i)} holds. For \(Z\) disjoint from \(W\), pullback
+of a relative lift has empty support and hence vanishes. Forgetting
+support commutes with pullback, so \(j^*L[Z]=0\).
+By Proposition~\ref{prop:chow-localization} such classes generate the
+kernel of Chow restriction. Therefore \(j^*L\) factors uniquely through
+the surjective map \(j^*\) on Chow groups.
+
+The class of \(\overline D\) restricts to \([D]\) in the same degree.
+This proves the stated formula for \(L_W\), which determines the map
+since the integral generators span the rational quotient. Pulling a
+relative lift for \(\overline D\) back to \(W\) gives a lift supported
+on \(D(\mathbf C)\). This proves \textup{(i)} on \(W\). For a further
+open immersion both Chow and Betti pullbacks compose, so uniqueness
+gives compatibility. Only individual generators were closed up in this
+argument. No choice of relative lifts linear in Chow classes is required.
+
+Conversely, take \(W=Y\setminus Z\). Then \(j^*[Z]=0\), so
+\textup{(ii)} gives \(j^*L[Z]=0\). Exactness of the singular cohomology
+sequence of the pair gives the required lift, also for \(m=0\).
+\end{proof}
+
+\paragraph{A single clopen pair.}
+\label{par:clopen-support}
+For \(Y=U\sqcup V\) and a rational linear map \(a\) of the same type
+as \(L_U\), the equation \(j_U^*L=a r_U\) is equivalent to
+\[
+ j_U^*Ls_U=a,\qquad
+ Ls_V(y)\in\operatorname{im}\bigl(H^m(Y(\mathbf C),U(\mathbf C);\Q)
+      \longrightarrow H_B^m(Y,\Q)\bigr)\quad\text{for every }y.
+\]
+Indeed, the second test is exactly \(j_U^*Ls_V=0\) by relative
+exactness. Apply Theorem~\ref{thm:clopen-chow} to reconstruct an
+arbitrary input. Interchanging \(U,V\) gives the other test.
+Under Theorem~\ref{thm:open-cycle-class}\textup{(i)} the induced map
+on each piece is \(L_W=j_W^*Ls_W\), and gluing these two maps by
+Proposition~\ref{prop:clopen-betti} recovers \(L\).
+
 \subsection{A projective-line split double cover in singular degree two}
 \label{subsec:p1-double-cover}
 
@@ -769,9 +842,16 @@ map by
  E_B\operatorname{cl}_Y
    =(\operatorname{cl}_X\times\operatorname{cl}_X)E_{\CH}.
 \]
-Gluing with the independently computed cochain splitting above
-therefore recovers the original upstairs class map by uniqueness.
-The diagonal and sum formulas then give both comparison squares
+In every degree, the isomorphism induced on cohomology by the cochain
+splitting agrees with Proposition~\ref{prop:clopen-betti} after
+identifying the two structure maps. In degree two the original
+upstairs map therefore satisfies both restriction squares and both
+extension-by-zero formulas. Gluing recovers it by uniqueness.
+For comparison, interchanging its two Betti outputs destroys even
+the first restriction square. The infinity point on the second copy
+restricts to zero on the first, whereas its interchanged Betti class
+restricts there to the nonzero generator.
+For the original map the diagonal and sum formulas give both comparison squares
 for the original Chow maps and native singular maps. The upstairs native singular \(H^2\) has dimension two;
 the downstairs Hodge target remains the original independently computed
 one-dimensional type-\((1,1)\) subspace, with its original full basis.
@@ -7638,6 +7718,29 @@ Singular restriction and cycle maps
 \leanpath{ClopenBetti.cycleClass_push}\newline
 \leanpath{ClopenBetti.cycleClass_unique}\newline
 \leanpath{Realization/ClopenCycleClass.lean}\\
+Supported classes and open descent
+(Theorem~\ref{thm:open-cycle-class}) &
+\leanpath{SingularSupports.exists_forget_iff_pullback_eq_zero}\newline
+\leanpath{Realization/Betti/SupportedRestriction.lean}\newline
+\leanpath{OpenCycleClass.RespectsSupports}\newline
+\leanpath{OpenCycleClass.respectsSupports_iff}\newline
+\leanpath{OpenCycleClass.restrict_apply}\newline
+\leanpath{OpenCycleClass.natural_iff_fundamentalClass}\newline
+\leanpath{OpenCycleClass.restrict_respectsSupports}\newline
+\leanpath{OpenCycleClass.restrict_comp}\newline
+\leanpath{Realization/OpenCycleClass.lean}\\
+Single clopen pair &
+\leanpath{ClopenBetti.natural_iff_complement_supported}\newline
+\leanpath{ClopenBetti.restrict_eq_pullback_push}\newline
+\leanpath{ClopenBetti.eq_cycleClass_restrict}\newline
+\leanpath{Realization/ClopenNaturality.lean}\\
+Comparison of the two splittings and the original projective-line map &
+\leanpath{SplitDoubleCoverBetti.clopen_cohomologyEquiv}\newline
+\leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inl}\newline
+\leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inr}\newline
+{\footnotesize\leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_eq_clopen}}\newline
+\leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_push}\newline
+\leanpath{Realization/DeRham/ProjectiveLineClopenNaturality.lean}\\
 Actual split double cover and geometric rank &
 \leanpath{SplitDoubleCover.fold};
 \leanpath{SplitDoubleCover.fold_finrank};
@@ -8703,6 +8806,9 @@ locally of finite type over a field, after both structural regradings.
 For the projective line, \leanpath{ClopenChowVerification.splitP1_cycleClass_agrees}
 identifies gluing in Chow degree zero and Betti degree two with
 \leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass}.
+In the same verification file,
+\leanpath{ClopenChowVerification.Swapped.no_left_restriction}
+rules out any first-component map after swapping the Betti outputs.
 
 \paragraph{Collision algebra, separability, and finite-\'etale spans.}
 \collsrc{Algebra.lean};

@@ -33,6 +33,9 @@ No new case of the Hodge conjecture is claimed.
 - [Complementary clopen decompositions](research/working/0070-clopen-chow.md)
   for graded integral and rational Chow groups and for singular Betti
   cohomology, with unique gluing of supplied component cycle maps.
+  [Open restriction](research/working/0071-open-cycle-class.md) characterizes
+  when an ambient realization induces compatible maps on every open, and
+  verifies both restriction squares for the split P¹ cover.
 - A finite split Chow/Betti/Hodge model, a degree-normalized P¹ Chow map
   with point Gysin factorization, and conditional generation and
   boundary-correction theorems.

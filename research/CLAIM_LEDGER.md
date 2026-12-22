@@ -1,6 +1,6 @@
 # Claim ledger
 
-Focused clopen check on 2026-12-21. Previous audit on 2026-11-29
+Open restriction check on 2026-12-22. Clopen splitting checked on 2026-12-21. Previous audit on 2026-11-29
 (actual supported square fibers and scheme multiplicities,
 finite-support decomposition and geometric Gysin,
 infinity Gysin and every complex-valued point,
@@ -26,6 +26,25 @@ Status vocabulary:
   library exports and manuscript claims.
 
 The current target-first sketch is [TARGET_BRIDGE.md](TARGET_BRIDGE.md).
+
+## [Naturality of ambient realizations](working/0071-open-cycle-class.md) (2026-12-22)
+
+**FORMAL.** `OpenCycleClass.respectsSupports_iff` applies to any rational
+linear $L:\mathrm{CH}_n^\delta(Y;\mathbf Q)\to H_B^m(Y,\mathbf Q)$ on a
+Noetherian complex scheme in universe zero, for every dimension function,
+integer $n$ and natural $m$. The existence of relative Betti lifts for
+$L[Z]$ on every degree-$n$ integral support $Z$ is equivalent to existence
+and uniqueness of compatible maps on all opens. They retain support and
+compose under restriction. For one clopen pair, `ClopenBetti.natural_iff_complement_supported`
+tests agreement on the retained component and relative liftability on the
+other. The original split P¹ cover satisfies both restriction squares.
+Exchanging the two Betti outputs rules out any map in the first square.
+
+**CONDITIONAL.** The support property of a given ambient realization
+must be proved. Comparing an independent open map under this hypothesis
+reduces to the classes of individual integral supports and their reduced
+closures. Constructing an ambient map and realizing prescribed Hodge
+classes remain separate problems.
 
 ## [Complementary clopen Chow groups](working/0070-clopen-chow.md) (2026-12-21)
 

@@ -8,6 +8,15 @@ Dated build observations and older API spellings below retain their historical
 scope; the [Lean 4.35 record](working/0020-lean-4-35-migration.md) gives the
 current toolchain and migration checks.
 
+The [open restriction result](working/0071-open-cycle-class.md) (2026-12-22)
+uses `Realization.Betti.SupportedRestriction` for the relative kernel
+criterion and `Realization.OpenCycleClass` for Chow descent on all opens.
+`Realization.ClopenNaturality` proves the test for one pair and recovers a
+supported ambient map by gluing. `Realization.DeRham.ProjectiveLineClopenNaturality`
+identifies the cochain and pullback splittings and proves the original P¹
+restriction squares. The focused clopen check also tests failure after
+swapping the two Betti outputs.
+
 The [clopen comparison](working/0070-clopen-chow.md) (2026-12-21)
 starts with `Cycles.ClopenChow` for both ordinary quotients.
 `Realization.Chow.Clopen` proves uniqueness and both pushforward and

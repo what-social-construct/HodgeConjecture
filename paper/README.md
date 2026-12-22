@@ -13,8 +13,10 @@ the same PDF.
 
 Section 1 introduces the collision diagram from *Galois Obstruction Theory*
 and explains the role of the marked sheet in the prescribed-class problem.
-Section 1.6 proves the [clopen Chow and Betti comparisons](../research/working/0070-clopen-chow.md).
-Appendix A proves the localization step. Appendix C separates the
+Section 1.6 proves the [clopen Chow and Betti comparisons](../research/working/0070-clopen-chow.md)
+and the [support criterion for restriction to all opens](../research/working/0071-open-cycle-class.md).
+Section 1.7 computes both squares for the split projective line and explains
+why swapping the two Betti outputs fails. Appendix A proves the localization step. Appendix C separates the
 [degree-zero HodgeH package](../research/HodgeHAdapters/README.md) from the
 [mathematical and software sources](../research/SOURCE_LEDGER.md#galois-obstruction-theory-and-the-clopen-comparison).
 

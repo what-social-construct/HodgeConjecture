@@ -8,8 +8,17 @@ splits SP110 localization for two complementary open immersions in every
 degree, with integral and rational coefficients. The independent native
 Betti splitting uses Mayer–Vietoris. Given component maps, two restriction
 equations suffice to compare an existing ambient cycle map and obtain the
-pushforward and projector squares. Constructing those component maps and
-proving the equations for an independent realization remain separate work.
+pushforward and projector squares.
+
+The [open restriction theorem](working/0071-open-cycle-class.md) (2026-12-22)
+reduces construction of those maps from an ambient realization to a
+geometric support question. For each integral generator, exhibit a
+relative singular lift of its class supported on its actual carrier.
+This condition is necessary and sufficient for compatible maps on every
+open. For a particular pair one can instead check same-component
+agreement and support on the opposite component. The two original
+split P¹ squares hold in Chow degree zero and Betti degree two. This
+does not supply an ambient cycle map on arbitrary complex varieties.
 Collision and discrete finite étale instances belong to the Galois handoff.
 This auxiliary result leaves the target-first work order unchanged.
 

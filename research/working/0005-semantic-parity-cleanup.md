@@ -2,7 +2,8 @@
 
 Status: OBJECT ROLES AND NOTATION UPDATED; HISTORICAL CHECKPOINTS RETAINED; HUMAN RELEASE GATES OPEN.
 
-The 2026-12-22 update covers [complementary clopens and cycle classes](#complementary-clopens-and-cycle-classes)
+The 2026-12-22 update covers [naturality of ambient realizations](#naturality-of-ambient-realizations),
+[complementary clopens and cycle classes](#complementary-clopens-and-cycle-classes)
 and the [independent degree-zero HodgeH adapters](#independent-degree-zero-hodgeh-adapters).
 The Chow splitting belongs to the concrete quotient foundations. Its
 collision application and the separate HodgeH calculations have proof
@@ -138,6 +139,7 @@ hypotheses remain authoritative for what is proved.
 | Prescribed family of auxiliary covers, degree and class-dependent choice | $\{f_j:Y_j\to X\}_{j\in J},\ d_j>0,\ j=j(\alpha)$ | `Index`, `ChowY`, `HY`, `Coeff`, `recipe`, `clY`, `pull`; actual maps are separate scheme data | Abstract indexed recipe exists; a geometric family with the required coverage has not been constructed | ROUTE |
 | Upstairs cycle and same-cover class identity | $Z_\alpha,\ \operatorname{cl}_{Y_j}(Z_\alpha)=f_j^*\alpha$ | `ClassDependentChowBettiGeneration`; `recipe j c` | Explicit generation obligation; not an inhabited geometric instance | ROUTE |
 | [Clopen comparison of cycle maps](#complementary-clopens-and-cycle-classes) | $E_Bc_Y=(c_U\oplus c_V)E_{\mathrm{CH}}$ | `ClopenBetti.cohomologyEquiv`, `ClopenBetti.cycleClass`, `ClopenChow.glue_projectors` | Proposition 1.10. Betti restriction is proved independently. Gluing requires the two component maps. | ROUTE |
+| [Restriction of an ambient realization](#naturality-of-ambient-realizations) | $L_Wr_j=b_jL$ | `OpenCycleClass.RespectsSupports`, `OpenCycleClass.respectsSupports_iff`, `ClopenBetti.natural_iff_complement_supported` | Theorem 1.11. The support criterion is exact for all opens. One clopen pair admits a weaker test. | ROUTE |
 | [Degree-zero evaluation and support](#independent-degree-zero-hodgeh-adapters) | $H^0_{\mathrm{Hod}}(h_A)\simeq A$, $\ker(q)\hookrightarrow A$, $\operatorname{ev}_p(\mathrm{symbolClass}_0)=1$ | `HodgeAdapters.affineHodgeZeroEquiv`, `HodgeAdapters.representedRelativeHodgeZeroEquivKer`, `HodgeAdapters.evaluateRelative_symbolClass_zero` | Appendix C.4. Proved in the independent package under the field, unramifiedness and representation hypotheses listed below for each result. | ROUTE |
 | Supplied sheet-indexed homogeneous cycle family | $C_s\in Z_n(X)_{\mathbf Q},\ s\in G/H,\ s_0=H$ | `C : CollisionFoundations.GaloisSheets H → SchemeCycles.cyclesOfDegree ℚ δ n`; `baseSheet H` | SP109 input of actual cycles; no current construction supplies this family from the collision fiber product or the normal-closure tensor component with the required Betti image | ROUTE |
 | Residual coefficients assembled into an actual cycle | $t_C:E_H\to Z_n(X)_{\mathbf Q},\ x\mapsto\sum_s x(s)C_s$ | `MarkedSheetChow.cycleMap` | SP109 constructed; fixed ambient scheme and degree, arbitrary dimension; [source](../../HodgeConjecture/Realization/Chow/MarkedCycleMap.lean) | ROUTE |
@@ -6809,3 +6811,33 @@ The [adapter build record](../HodgeHAdapters/BUILD_RECORD.md) at `72773bc`
 documents the separate check of `83cc782`. Its source handoff was Galois
 `2563b38`, distinct from the later manuscript reference above. The
 collision and discrete finite étale specializations remain with Galois.
+
+## Naturality of ambient realizations
+
+The 2026-12-22 [open restriction result](0071-open-cycle-class.md) at `b891835`
+continues [the clopen comparison](#complementary-clopens-and-cycle-classes).
+The manuscript labels are `thm:open-cycle-class`, `par:clopen-support`
+and `subsec:p1-double-cover`. Use the prefix `HodgeConjecture` for
+namespaces. The table distinguishes a theorem about all opens from the
+weaker test for a single complementary pair.
+
+Fix a Noetherian `Scheme.{0}` $Y$ over $\mathbf C$, a dimension function
+$\delta$, $k\in\mathbf Z$, $m\in\mathbf N$, and an arbitrary rational
+linear $L:\mathrm{CH}_k^\delta(Y;\mathbf Q)\to H_B^m(Y,\mathbf Q)$.
+For $j:W\hookrightarrow Y$ open let $r_j$ denote Chow restriction and
+$b_j$ Betti pullback. Write $H^m_F$ for rational singular cohomology of the
+pair $(Y(\mathbf C),Y(\mathbf C)\setminus F)$.
+
+| Object | Mathematical representation | Lean declaration | Scope | Proof role |
+| --- | --- | --- | --- | --- |
+| Integral generators | $[Z]$, $r_j[\overline D]=[D]$ | `OpenCycleClass.fundamentalClass`, `ext`, `restrict_closure` | FORMAL. Linear equality is tested on the original rational quotient. | CORE |
+| Relative support | $\operatorname{im}(H^m_F\to H_B^m(Y,\mathbf Q))=\ker b_j$ when $j$ identifies the complement of $F$ | `SingularSupports.exists_forget_iff_pullback_eq_zero` | FORMAL for an open embedding of topological spaces with this image, including $m=0$. | ROUTE |
+| Ambient support test | $L[Z]\in\operatorname{im}(H^m_{Z(\mathbf C)}\to H_B^m(Y,\mathbf Q))$ for all degree-$k$ integral $Z$ | `OpenCycleClass.complexSupport`, `RespectsSupports`, `respectsSupports_iff` | FORMAL equivalence with existence and uniqueness of natural restriction to every open. The support test is an input for a given $L$. | ROUTE |
+| Open descent | $\ker r_j\subseteq\ker(b_jL)$, $L_Wr_j=b_jL$ | `OpenCycleClass.pullback_eq_zero`, `ker_le`, `restrict`, `restrict_apply`, `restrict_unique` | CONDITIONAL on the ambient support test. No component map is supplied. | ROUTE |
+| Independent open comparison | $a[D]=b_jL[\overline D]$ | `OpenCycleClass.restrict_fundamentalClass`, `natural_iff_fundamentalClass` | Under the support test this is necessary and sufficient for $ar_j=b_jL$. | ROUTE |
+| Nested opens | $V\hookrightarrow W\hookrightarrow Y$ | `OpenCycleClass.restrict_respectsSupports`, `restrict_comp` | Induced maps retain the support test and successive restrictions use the composite pullback. | ROUTE |
+| One clopen square | $b_UL=a r_U$ iff $b_ULs_U=a$ and $Ls_V(y)$ lifts to $H^m_{V(\mathbf C)}$ for every $y$ | `ClopenBetti.natural_iff_complement_supported` | FORMAL for complementary open immersions and the derived closed instances. Reverse the pair for the other square. | ROUTE |
+| Recovery of the ambient map | $L_W=b_WLs_W$, $L=E_B^{-1}(L_U\oplus L_V)E_{\mathrm{CH}}$ | `ClopenBetti.restrict_eq_pullback_push`, `eq_cycleClass_iff`, `eq_cycleClass_restrict` | Under the support test both component maps are induced. An independent pair is characterized by its two squares. | ROUTE |
+| Betti splittings on $X\sqcup X$ | $E_B$ in both structure-map conventions | `SchemeBetti.structureEquiv`, `structureEquiv_pullback`, `SplitDoubleCoverBetti.clopen_cohomologyEquiv` | FORMAL for any complex scheme in universe zero and every degree. | ROUTE |
+| Original split $\mathbf P^1$ maps | $b_Wc_Y=c_Wr_W$, $c_Ys_W$ is extension by zero | `ProjectiveLineDoubleCoverCoverage.leftCycleClass`, `rightCycleClass`, `upstairsCycleClass_inl`, `upstairsCycleClass_inr`, `upstairsCycleClass_eq_clopen`, `upstairsCycleClass_push` | FORMAL in Chow degree zero and Betti degree two with structural regradings. | ROUTE |
+| Swapped outputs | No $a$ gives the first square after the Betti transposition | `ClopenChowVerification.Swapped.swapped`, `no_left_restriction` | FORMAL negative control in the [verification module](../ClopenChowVerification.lean). The second infinity point detects the failure. | ROUTE |
