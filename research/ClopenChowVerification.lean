@@ -2,6 +2,8 @@ module
 
 public import HodgeConjecture.Realization.ClopenCycleClass
 public import HodgeConjecture.Realization.DeRham.ProjectiveLineDoubleCoverCoverage
+public import HodgeConjecture.Realization.ClopenNaturality
+public import HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality
 import Lean.Util.CollectAxioms
 
 /-! Focused controls for complementary open subschemes.
@@ -102,6 +104,64 @@ public theorem splitP1_cycleClass_agrees :
   intro z
   rfl
 
+section Naturality
+
+variable {Y : Scheme.{0}} [IsNoetherian Y] (p : Y ⟶ Spec (.of ℂ))
+  (δ : DimensionFunction Y) (n : ℤ) (m : ℕ)
+  (L : RationalChowGroup δ n →ₗ[ℚ] SchemeBetti.Cohomology p m)
+  (hL : OpenCycleClass.RespectsSupports p δ n m L)
+
+-- The empty open inherits the zero map, including when m = 0.
+example (x : Component δ (Scheme.emptyTo Y) n) :
+    OpenCycleClass.restrict p δ n m L (Scheme.emptyTo Y) hL x = 0 := by
+  have := openImmersion_isNoetherian (Scheme.emptyTo Y)
+  have := rationalChowGroup_subsingleton (δ.comapOpenImmersion (Scheme.emptyTo Y)) n
+  rw [Subsingleton.elim x 0, map_zero]
+
+-- Reconstruct an ambient map without postulating either component map.
+example {U V : Scheme.{0}} (i : U ⟶ Y) (j : V ⟶ Y) [IsOpenImmersion i] [IsOpenImmersion j]
+    (h : Set.range i.base = (Set.range j.base)ᶜ) :
+    L = ClopenBetti.cycleClass p δ i j h n m (OpenCycleClass.restrict p δ n m L i hL)
+      (OpenCycleClass.restrict p δ n m L j hL) :=
+  ClopenBetti.eq_cycleClass_restrict p δ i j h n m L hL
+
+end Naturality
+
+namespace Swapped
+
+open ProjectiveLineDoubleCoverCoverage
+
+/-- Interchange both Betti outputs while leaving the actual Chow map unchanged. -/
+public def swapped : CoverChow →ₗ[ℚ] CoverBetti :=
+  bettiComparison.symm.toLinearMap.comp
+    ((LinearEquiv.prodComm ℚ _ _).toLinearMap.comp
+      (bettiComparison.toLinearMap.comp upstairsCycleClass))
+
+/-- A linear map alone cannot descend, even to the first summand of the
+split double cover. The infinity point on the second copy detects failure. -/
+public theorem no_left_restriction :
+    ¬ ∃ a : BaseChow →ₗ[ℚ] SplitDoubleCoverBetti.BaseBetti baseStructure 2,
+      ∀ z, SchemeBetti.pullback (SplitDoubleCover.inl downstairs)
+        (SplitDoubleCover.inl_sourceStructure baseStructure) 2 (swapped z) =
+          a (SplitDoubleCoverChow.leftRestriction ℂ baseStructure 0 z) := by
+  rintro ⟨a, ha⟩
+  have h := ha (SplitDoubleCoverChow.rightPush ℂ baseStructure 0
+    ProjectiveLineBettiCycleClass.rationalInfinityClass)
+  rw [← SplitDoubleCoverBetti.cohomologyEquiv_fst,
+    SplitDoubleCoverChow.leftRestriction_rightPush, map_zero] at h
+  change (bettiComparison (bettiComparison.symm
+    ((bettiComparison (upstairsCycleClass (SplitDoubleCoverChow.rightPush ℂ baseStructure 0
+      ProjectiveLineBettiCycleClass.rationalInfinityClass))).swap))).1 = 0 at h
+  rw [bettiComparison.apply_symm_apply, upstairsCycleClass_components,
+    SplitDoubleCoverChow.chowEquiv_rightPush] at h
+  change baseComparison (model.cycleClass ProjectiveLineBettiCycleClass.rationalInfinityClass) = 0 at h
+  rw [ProjectiveLineHodgeCycleClass.model_cycleClass,
+    ProjectiveLineBettiCycleClass.cycleClass_infinity] at h
+  exact ProjectiveLineBettiCohomology.coverGenerator_ne_zero
+    (baseComparison.injective (h.trans (map_zero baseComparison).symm))
+
+end Swapped
+
 end HodgeConjecture.ClopenChowVerification
 
 end
@@ -160,7 +220,38 @@ run_cmd do
     `HodgeConjecture.ClopenBetti.cycleClass_unique,
     `HodgeConjecture.ClopenBetti.cycleClass_push,
     `HodgeConjecture.ClopenChowVerification.splitDoubleCover_agrees,
-    `HodgeConjecture.ClopenChowVerification.splitP1_cycleClass_agrees]
+    `HodgeConjecture.ClopenChowVerification.splitP1_cycleClass_agrees,
+    `HodgeConjecture.SingularSupports.exists_forget_iff_pullback_eq_zero,
+    `HodgeConjecture.OpenCycleClass.fundamentalClass,
+    `HodgeConjecture.OpenCycleClass.ext,
+    `HodgeConjecture.OpenCycleClass.restrict_closure,
+    `HodgeConjecture.OpenCycleClass.complexSupport,
+    `HodgeConjecture.OpenCycleClass.RespectsSupports,
+    `HodgeConjecture.OpenCycleClass.pullback_eq_zero,
+    `HodgeConjecture.OpenCycleClass.ker_le,
+    `HodgeConjecture.OpenCycleClass.restrict,
+    `HodgeConjecture.OpenCycleClass.restrict_apply,
+    `HodgeConjecture.OpenCycleClass.restrict_unique,
+    `HodgeConjecture.OpenCycleClass.restrict_fundamentalClass,
+    `HodgeConjecture.OpenCycleClass.natural_iff_fundamentalClass,
+    `HodgeConjecture.OpenCycleClass.restrict_respectsSupports,
+    `HodgeConjecture.OpenCycleClass.restrict_comp,
+    `HodgeConjecture.OpenCycleClass.respectsSupports_iff,
+    `HodgeConjecture.ClopenBetti.natural_iff_complement_supported,
+    `HodgeConjecture.ClopenBetti.eq_cycleClass_iff,
+    `HodgeConjecture.ClopenBetti.eq_cycleClass_restrict,
+    `HodgeConjecture.ClopenBetti.restrict_eq_pullback_push,
+    `HodgeConjecture.SchemeBetti.structureEquiv,
+    `HodgeConjecture.SchemeBetti.structureEquiv_pullback,
+    `HodgeConjecture.SplitDoubleCoverBetti.clopen_cohomologyEquiv,
+    `HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inl,
+    `HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inr,
+    `HodgeConjecture.ProjectiveLineDoubleCoverCoverage.leftCycleClass,
+    `HodgeConjecture.ProjectiveLineDoubleCoverCoverage.rightCycleClass,
+    `HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_eq_clopen,
+    `HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_push,
+    `HodgeConjecture.ClopenChowVerification.Swapped.swapped,
+    `HodgeConjecture.ClopenChowVerification.Swapped.no_left_restriction]
   for declaration in declarations do
     unless (env.find? declaration).isSome do
       throwError "Missing declaration {declaration}"

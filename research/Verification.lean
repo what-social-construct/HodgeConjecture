@@ -10182,6 +10182,22 @@ Focused regressions and enforced standard-axiom checks are in
 #check HodgeConjecture.ClopenBetti.cycleClass_unique
 #check HodgeConjecture.ClopenBetti.cycleClass_push
 
+-- Restriction of an independently given rational Chow realization.
+#check HodgeConjecture.SingularSupports.exists_forget_iff_pullback_eq_zero
+#check HodgeConjecture.OpenCycleClass.restrict_apply
+#check HodgeConjecture.OpenCycleClass.natural_iff_fundamentalClass
+#check HodgeConjecture.OpenCycleClass.restrict_respectsSupports
+#check HodgeConjecture.OpenCycleClass.restrict_comp
+#check HodgeConjecture.OpenCycleClass.respectsSupports_iff
+#check HodgeConjecture.ClopenBetti.natural_iff_complement_supported
+#check HodgeConjecture.ClopenBetti.eq_cycleClass_restrict
+#check HodgeConjecture.ClopenBetti.restrict_eq_pullback_push
+#check HodgeConjecture.SplitDoubleCoverBetti.clopen_cohomologyEquiv
+#check HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inl
+#check HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inr
+#check HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_eq_clopen
+#check HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_push
+
 -- Positive-dimensional split double cover, original Chow and native H².
 #check HodgeConjecture.SplitDoubleCover.fold_finrank
 #check HodgeConjecture.SplitDoubleCover.fold_stalkMap_isIso

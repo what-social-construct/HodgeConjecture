@@ -3,6 +3,8 @@ module
 public import HodgeConjecture.Realization.Chow
 public import HodgeConjecture.Realization.Betti
 public import HodgeConjecture.Realization.ClopenCycleClass
+public import HodgeConjecture.Realization.OpenCycleClass
+public import HodgeConjecture.Realization.ClopenNaturality
 public import HodgeConjecture.Realization.HodgeTarget
 public import HodgeConjecture.Realization.DeRham
 
@@ -41,6 +43,9 @@ class-indexed witness packages are formalized.
 rational singular cohomology functor for schemes over ℂ. Affine and P¹
 models are identified with these spaces by proved homeomorphisms; the
 existing P¹ period and purity computation uses this canonical target.
+For an ambient rational Chow realization, support on each integral
+generator is equivalent to unique natural restriction to every open.
+The clopen case recovers both components and their extension by zero.
 General geometric comparison and purity remain separate obligations.
 It also constructs the finite split complex degree-zero case:
 actual complex points, singular cohomology, the normalized cycle-class

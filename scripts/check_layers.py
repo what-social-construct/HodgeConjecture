@@ -707,6 +707,19 @@ RULES["HodgeConjecture.Realization.ClopenCycleClass"] = (
     "HodgeConjecture.Collision", "HodgeConjecture.Inputs", "HodgeConjecture.Realization.DeRham",
 )
 
+RULES["HodgeConjecture.Realization.Betti.SupportedRestriction"] = RULES[
+    "HodgeConjecture.Realization.Betti.Clopen"
+]
+for mod in ("OpenCycleClass", "ClopenNaturality"):
+    RULES[f"HodgeConjecture.Realization.{mod}"] = RULES[
+        "HodgeConjecture.Realization.ClopenCycleClass"
+    ]
+# The existing finite pushforward imports FixedInertia through its affine charts.
+RULES["HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality"] = (
+    "HodgeConjecture.Collision", "HodgeConjecture.Inputs.ChowLocalization",
+    "HodgeConjecture.Inputs.FiniteEtaleExtension",
+)
+
 
 def without_comments(source):
     """Remove line comments and nested Lean block comments before reading imports."""

@@ -65,7 +65,7 @@ help:
 	@echo "build-derham-core    Affine de Rham complex and algebra trace"
 	@echo "build-derham-components  Polynomial closed functions and component basis"
 	@echo "build-affine-line-comparison  Actual affine-line degree-zero Betti comparison"
-	@echo "build-clopen-chow    Complementary Chow and native Betti splittings"
+	@echo "build-clopen-chow    Chow and Betti splittings, supported open descent"
 	@echo "build-chow           Finite flat cycle/Chow transfer"
 	@echo "build-graph-chow     Actual graph Chow convolution and absolute-product comparison"
 	@echo "build-positive-degree  Positive-degree forms and ordinary projective-line cycle classes"
@@ -111,7 +111,7 @@ help:
 	@echo "check-derham-core    Core build, examples and axiom audits"
 	@echo "check-derham-components  Polynomial/component regressions and axiom audits"
 	@echo "check-affine-line-comparison  Topology, cocycles, tensors and pullback checks"
-	@echo "check-clopen-chow    Unequal pieces, empty component, split P1 and axiom audits"
+	@echo "check-clopen-chow    Clopen naturality, split P1, swapped outputs and axiom audits"
 	@echo "check-chow           Chow build, rank and quotient regressions"
 	@echo "check-graph-chow     Graph actions, quotient projectors and axiom audits"
 	@echo "check-positive-degree  Cocycles, trivializations, nonzero H2 and axiom audits"
@@ -198,7 +198,7 @@ build-affine-line-comparison:
 	$(LAKE) build HodgeConjecture.Realization.DeRham.AffineLineComparison
 
 build-clopen-chow:
-	$(LAKE) build HodgeConjecture.Realization.ClopenCycleClass
+	$(LAKE) build HodgeConjecture.Realization.ClopenNaturality
 
 build-chow:
 	$(LAKE) build HodgeConjecture.Realization.Chow.FiniteFlatTransfer
@@ -439,7 +439,7 @@ check-affine-line-comparison: check-layers build-affine-line-comparison
 	$(LAKE) env lean research/AffineLineComparisonVerification.lean
 
 check-clopen-chow: check-layers build-clopen-chow
-	$(LAKE) build HodgeConjecture.Realization.DeRham.ProjectiveLineDoubleCoverCoverage
+	$(LAKE) build HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality
 	$(LAKE) env lean research/ClopenChowVerification.lean
 
 check-chow: build-chow
