@@ -1,6 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.Betti.Scheme
+public import HodgeConjecture.Realization.Betti.Clopen
 public import HodgeConjecture.Realization.Betti.SplitDoubleCover
 public import HodgeConjecture.Realization.Betti.SingularMayerVietorisNaturality
 public import HodgeConjecture.Realization.Betti.ProjectiveLineSquarePullback

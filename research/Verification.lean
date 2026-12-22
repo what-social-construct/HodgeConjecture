@@ -10169,6 +10169,19 @@ Focused regressions and enforced standard-axiom checks are in
 #check HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowBettiEquiv
 #check HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowCycleClass_fiberChowClass
 
+-- Complementary opens, without a common component or structural grading.
+#check HodgeConjecture.ClopenChow.chowEquiv
+#check HodgeConjecture.ClopenChow.rationalChowEquiv
+#check HodgeConjecture.ClopenChow.rationallyEquivalent_iff
+#check HodgeConjecture.ClopenChow.mem_rationalPrincipalRelations_iff
+#check HodgeConjecture.ClopenChow.chowProjector_add
+#check HodgeConjecture.ClopenChow.rationalChowProjector_add
+#check HodgeConjecture.ClopenChow.glue_projectors
+#check HodgeConjecture.ClopenBetti.cohomologyEquiv
+#check HodgeConjecture.ClopenBetti.cycleClass_restrict
+#check HodgeConjecture.ClopenBetti.cycleClass_unique
+#check HodgeConjecture.ClopenBetti.cycleClass_push
+
 -- Positive-dimensional split double cover, original Chow and native H².
 #check HodgeConjecture.SplitDoubleCover.fold_finrank
 #check HodgeConjecture.SplitDoubleCover.fold_stalkMap_isIso

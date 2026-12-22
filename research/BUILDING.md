@@ -22,6 +22,7 @@ repository. Existing build artifacts are reused.
 | Affine de Rham complex and algebra trace | `make build-derham-core` | `make check-derham-core` |
 | Polynomial closed functions and affine-component basis | `make build-derham-components` | `make check-derham-components` |
 | Complex affine-line topology and degree-zero Betti comparison | `make build-affine-line-comparison` | `make check-affine-line-comparison` |
+| Complementary Chow and native Betti splittings, cycle-class gluing | `make build-clopen-chow` | `make check-clopen-chow` |
 | Finite flat cycles and Chow transfer | `make build-chow` | `make check-chow` |
 | Graph-generated Chow convolution and absolute products | `make build-graph-chow` | `make check-graph-chow` |
 | Positive-degree forms and ordinary projective-line cycle classes | `make build-positive-degree` | `make check-positive-degree` |

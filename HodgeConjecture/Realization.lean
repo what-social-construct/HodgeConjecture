@@ -2,6 +2,7 @@ module
 
 public import HodgeConjecture.Realization.Chow
 public import HodgeConjecture.Realization.Betti
+public import HodgeConjecture.Realization.ClopenCycleClass
 public import HodgeConjecture.Realization.HodgeTarget
 public import HodgeConjecture.Realization.DeRham
 

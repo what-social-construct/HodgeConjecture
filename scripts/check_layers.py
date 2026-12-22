@@ -693,6 +693,21 @@ RULES["HodgeConjecture.Realization.Chow.ProjectiveLineSquareFiber"] = RULES[
 ]
 
 
+# The comparison imports both independently proved decompositions.
+RULES["HodgeConjecture.Cycles.ClopenChow"] = (
+    "HodgeConjecture.Realization", "HodgeConjecture.Collision", "HodgeConjecture.Inputs",
+)
+RULES["HodgeConjecture.Realization.Chow.Clopen"] = RULES[
+    "HodgeConjecture.Realization.Chow.SplitDoubleCover"
+]
+RULES["HodgeConjecture.Realization.Betti.Clopen"] = RULES[
+    "HodgeConjecture.Realization.Betti.SplitDoubleCover"
+]
+RULES["HodgeConjecture.Realization.ClopenCycleClass"] = (
+    "HodgeConjecture.Collision", "HodgeConjecture.Inputs", "HodgeConjecture.Realization.DeRham",
+)
+
+
 def without_comments(source):
     """Remove line comments and nested Lean block comments before reading imports."""
     result = []
