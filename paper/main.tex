@@ -112,7 +112,11 @@ extension and realization implications under their displayed hypotheses.
 For complementary clopen subschemes we prove the graded Chow splitting
 and its Betti analogue. An ambient cycle map restricts naturally to
 every open precisely when each integral generator has a Betti class
-supported on its own carrier.
+supported on its own carrier. In positive degree we construct such
+maps from supported generators precisely when the weighted class of each
+principal divisor is a boundary from its complement. We prove the signed
+winding formula for the local divisor test and construct the normalized
+top-dimensional map for irreducible schemes.
 For finite split schemes, we construct the degree-zero
 Chow, Betti, and Hodge comparisons and the marked correspondence action.
 For the actual projective line, an independently specified degree-two Hodge
@@ -789,6 +793,180 @@ Under Theorem~\ref{thm:open-cycle-class}\textup{(i)} the induced map
 on each piece is \(L_W=j_W^*Ls_W\), and gluing these two maps by
 Proposition~\ref{prop:clopen-betti} recovers \(L\).
 
+\begin{theorem}[Construction from supported generators]
+\label{thm:ambient-residues}
+Keep \(Y,\delta,k\) as in Theorem~\ref{thm:open-cycle-class}.
+Put \(T=Y(\mathbf C)\) and \(H^m_F(T)=H^m(T,T\setminus F;\Q)\).
+Fix \(m\geq 1\). For every integral generator \(Z\) of degree \(k\),
+choose \(\tau_Z\in H^m_{Z(\mathbf C)}(T)\). For a cycle
+\(c=\sum_i a_i Z_i\) written with distinct supports and nonzero
+coefficients, put \(F_i=Z_i(\mathbf C)\), \(F=\bigcup_i F_i\) and
+\[
+ t(c)=\sum_i a_i\,e_{F_i,F}\tau_{Z_i}\in H^m_F(T),
+\]
+where \(e\) extends the support. A unique rational linear map
+\(L:\CH_k^\delta(Y;\Q)\to H_B^m(Y,\Q)\) with
+\(L[Z]=\operatorname{forg}(\tau_Z)\) exists if and only if, for every
+integral closed carrier \(W\) of degree \(k+1\) and every nonzero
+rational function on \(W\), its ambient principal divisor \(c\) satisfies
+\begin{equation}
+ \label{eq:principal-residue}
+ t(c)=\partial_F b_c
+ \quad\text{for some } b_c\in H^{m-1}(T\setminus F;\Q).
+\end{equation}
+When it exists, \(L[c]=\operatorname{forg}(t(c))\) for every cycle,
+and the support and restriction conclusions of
+Theorem~\ref{thm:open-cycle-class} hold. Every supported map in
+positive degree is obtained this way.
+\end{theorem}
+
+\begin{proof}
+Extend \(Z\mapsto\operatorname{forg}(\tau_Z)\) linearly on homogeneous
+cycles. Forgetting support commutes with extension, so this linear
+map takes \(c\) to \(\operatorname{forg}(t(c))\), also for the empty sum.
+The rational relation space is spanned by these
+principal divisors. Exactness of
+\[
+ H^{m-1}(T\setminus F;\Q)\xrightarrow{\partial_F}H^m_F(T)
+ \xrightarrow{\operatorname{forg}}H^m(T;\Q)
+\]
+identifies their vanishing in absolute cohomology with
+\eqref{eq:principal-residue}. The quotient gives existence and
+uniqueness. Conversely, for a supported map choose a relative lift
+of each generator separately and apply the same calculation.
+The lifts may differ by boundaries.
+\end{proof}
+
+\paragraph{Separating the components.}
+\label{par:ambient-separation}
+Suppose \(H^m_{D(\mathbf C)}(T)=0\) for each closed subset \(D\subset Y\)
+on which \(\delta<k\). This holds in the lowest degree of a grading
+bounded below by \(k\), since then \(D=\varnothing\).
+For \(c\) as above, the pairwise intersections of the supports lie
+in strictly lower degree. Indeed any point of degree at least \(k\)
+on \(Z_i\) is its generic point, by strict increase of \(\delta\).
+Write \(C\) for the complex points of the union of these intersections.
+For each \(i\), restrict first to \(T\setminus C\) and then remove all
+other surviving components. Denote this restriction on supported
+cohomology by \(R_i\). Equation~\eqref{eq:principal-residue} is
+equivalent to finding \emph{one} \(b_c\) satisfying
+\[
+ R_i\partial_F b_c=a_i R_i e_{F_i,F}\tau_{Z_i}\qquad\text{for every }i.
+\]
+In fact, the exact sequence of the triple
+\(T\supseteq T\setminus C\supseteq T\setminus F\) gives injectivity
+of the first restriction. The remaining closed pieces are disjoint.
+For two disjoint closed pieces, the sum of the two support extensions
+is an isomorphism by excision. Iteration gives joint detection by the
+individual restrictions, and the off-component extensions vanish.
+Naturality of the pair sequence computes the left side as the boundary
+of the restriction of \(b_c\).
+
+The same triple argument constructs \(\tau_Z\) from a class supported
+on \(Z(\mathbf C)\setminus D(\mathbf C)\) in \(T\setminus D(\mathbf C)\)
+for \(D\subset Z\) of lower degree if the vanishing holds in degrees
+\(m\) and \(m+1\). The extension is unique. On this remaining space, a
+class on a punctured open neighborhood of the support gives such a
+relative class by the boundary map and inverse excision. This particular
+construction gives exactly the absolute classes vanishing both on the
+neighborhood and on the complement.
+
+\paragraph{Signed divisor orders.}
+\label{par:winding-residue}
+In degree \(m=2\), suppose each principal cycle admits a continuous
+\(f:T\setminus F\to\mathbf C^\times\). On each separated piece take one
+open neighborhood \(U_i\) of the whole surviving support and a continuous
+\(t_i:U_i\setminus F_i\to\mathbf C^\times\). Suppose
+\(f=u_i t_i^{a_i}\) on \(U_i\setminus F_i\). Here \(u_i\) is nonvanishing
+and continuous on all of \(U_i\), and \(a_i\) is the signed integral
+coefficient of the original principal cycle. Require the punctured
+boundary of the winding class of \(t_i\) to be
+\(R_i e_{F_i,F}\tau_{Z_i}\).
+Take \(b_c\) to be the pullback under \(f/|f|\) of the positive
+circle generator. Multiplication on the circle pulls this generator
+back to the sum of its two projection pullbacks, as detected on the
+two coordinate circles of the torus. Thus winding is additive under
+multiplication and scales by the signed integer exponent. The unit
+extends across the support, so its relative boundary vanishes.
+This proves the component equations, including the negative sign for
+a pole. In the standard complex coordinate the boundary is the positive
+Thom class. The relative construction commutes with pullback of
+pairs and hence with shrinking the neighborhood. If two neighborhoods
+both contain the closed support and their parameters differ by a
+continuous unit on the overlap, shrinking to the intersection proves
+equality of the relative classes before forgetting support.
+
+\begin{proposition}[Top-dimensional normalization]
+\label{prop:top-degree-realization}
+Suppose \(\delta(y)\le k\) for every \(y\in Y\).
+A rational linear map \(\CH_k^\delta(Y;\Q)\to H_B^0(Y,\Q)\)
+sending each \([Z]\) to the indicator of \(Z(\mathbf C)\) exists
+uniquely exactly when every such support is a union of path components
+of \(T\). It respects supports. If \(Y\) is irreducible and
+\(k=\delta(\eta_Y)\), it sends the reduced ambient generator to the
+constant one, is injective when \(T\ne\varnothing\), and is an
+isomorphism when \(T\) is path-connected.
+\end{proposition}
+\begin{proof}
+There is no carrier of degree \(k+1\). An indicator is a singular
+zero-cocycle precisely when its values agree at the ends of each
+path. It vanishes on the complement of its support. In the irreducible
+case the only possible generic point in degree \(k\) is \(\eta_Y\).
+Evaluation at a complex point recovers the coefficient, and every
+zero-cocycle on a path-connected space is constant.
+\end{proof}
+
+\begin{corollary}[Cycles on a fixed closed support]
+\label{cor:closed-supported-span}
+Let \(L\) be the map constructed in Theorem~\ref{thm:ambient-residues},
+\(i:D\hookrightarrow Y\) a closed immersion and \(j:U\hookrightarrow Y\)
+its complementary open. Set \(F=D(\mathbf C)\subseteq T\).
+Let \(S_D\subseteq H^m_F(T)\) be the rational span of the orientations
+of the closed images of degree-\(k\) integral generators on \(D\),
+extended to \(F\). For any \(\gamma\in H^m_F(T)\),
+\[
+ \operatorname{forg}(\gamma)=L[i_*c]\text{ for some rational cycle }c
+ \text{ on }D
+ \quad\Longleftrightarrow\quad
+ \gamma\in S_D+\operatorname{im}\partial_F .
+\]
+Consequently every class in \(\ker j^*\) on Betti cohomology is
+represented by such a cycle exactly when
+\(S_D+\operatorname{im}\partial_F=H^m_F(T)\).
+\end{corollary}
+
+\begin{proof}
+Closed pushforward takes each integral generator to its closed image
+with coefficient one. Hence the realized images of cycles on \(D\)
+form \(\operatorname{forg}(S_D)\). Two relative classes have the same
+absolute image exactly when their difference lies in
+\(\operatorname{im}\partial_F\). The last assertion follows from
+\(\operatorname{im}(\operatorname{forg})=\ker j^*\).
+This criterion requires neither a basis nor independence of the
+orientations. Finding a suitable \(D\) for a prescribed class is
+a further geometric problem.
+\end{proof}
+
+\paragraph{Scope and the projective line.}
+For structural degree zero on a locally finite type complex scheme each
+integral support has exactly one complex point. On \(\mathbf P^1\)
+the oriented point Thom class is the unique relative lift of the
+original Betti generator at that point. Forgetting the weighted sum
+gives the coefficient degree times this nonzero generator. Hence
+\eqref{eq:principal-residue} holds for a rational zero-cycle exactly
+when its degree is zero. Principal divisors have degree zero, so this
+constructs the original map and proves compatibility with every open.
+Gluing across complementary clopens preserves the support property
+exactly when both component maps have it, by applying the Betti splitting
+on the open complement of each generator.
+
+For a general smooth projective variety and codimension \(p>0\), the
+application takes \(k=\dim Y-p\) and \(m=2p\). It still requires
+geometric orientations and the principal residue comparison. The component
+test uses lower-support vanishing. The signed-order calculation assumes
+the local equations and their agreement with the chosen orientations. The existence
+of a cycle realizing a prescribed Hodge class remains a separate question.
+
 \subsection{A projective-line split double cover in singular degree two}
 \label{subsec:p1-double-cover}
 
@@ -846,7 +1024,9 @@ In every degree, the isomorphism induced on cohomology by the cochain
 splitting agrees with Proposition~\ref{prop:clopen-betti} after
 identifying the two structure maps. In degree two the original
 upstairs map therefore satisfies both restriction squares and both
-extension-by-zero formulas. Gluing recovers it by uniqueness.
+extension-by-zero formulas. Gluing recovers it by uniqueness. Since
+both point realizations respect supports, the upstairs map now
+restricts naturally to every open of the disjoint union.
 For comparison, interchanging its two Betti outputs destroys even
 the first restriction square. The infinity point on the second copy
 restricts to zero on the first, whereas its interchanged Betti class
@@ -7729,17 +7909,59 @@ Supported classes and open descent
 \leanpath{OpenCycleClass.restrict_respectsSupports}\newline
 \leanpath{OpenCycleClass.restrict_comp}\newline
 \leanpath{Realization/OpenCycleClass.lean}\\
+Construction and principal descent
+(Theorem~\ref{thm:ambient-residues}) &
+\leanpath{AmbientCycleClass.killsPrincipal_iff}\newline
+\leanpath{SingularSupports.exists_residue_iff}\newline
+\leanpath{AmbientCycleClass.hasResidues_iff}\newline
+\leanpath{AmbientCycleClass.ofResidues_apply}\newline
+\leanpath{AmbientCycleClass.ofResidues_respectsSupports}\newline
+\leanpath{AmbientCycleClass.supported_iff_ofResidues}\newline
+\leanpath{Realization/CycleResidues.lean}\\
+Extension and detection on separated supports &
+\leanpath{SingularSupports.removalEquiv}\newline
+\leanpath{SingularSupports.eq_of_piece_eq}\newline
+\leanpath{AmbientCycleClass.crossings_lt}\newline
+\leanpath{AmbientCycleClass.hasComponentResidues_iff}\newline
+\leanpath{AmbientCycleClass.ofComponentResidues_restrict}\newline
+\leanpath{Realization/LocalCycleClass.lean}\\
+Local winding and signed orders &
+\leanpath{SingularSupports.piece_residue}\newline
+\leanpath{SingularSupports.windingClass_mul_zpow}\newline
+\leanpath{SingularSupports.residue_coordinate}\newline
+\leanpath{SingularSupports.puncturedBoundary_pullback}\newline
+\leanpath{SingularSupports.windingBoundary_eq_of_unit}\newline
+\leanpath{AmbientCycleClass.ofLocalEquations_respectsSupports}\newline
+\leanpath{Realization/WindingResidues.lean}\\
+Top degree (Proposition~\ref{prop:top-degree-realization}) &
+\leanpath{TopDimensionalCycleClass.exists_normalized_iff}\newline
+\leanpath{TopDimensionalCycleClass.genericCycleClass_bijective}\newline
+\leanpath{Realization/TopDimensionalCycleClass.lean}\\
+Representability on a fixed closed support
+(Corollary~\ref{cor:closed-supported-span}) &
+\leanpath{AmbientCycleClass.closed_cycle_formula}\newline
+\leanpath{AmbientCycleClass.representable_iff_span}\newline
+\leanpath{AmbientCycleClass.vanishing_criterion_iff_span}\newline
+\leanpath{Realization/SupportedSpan.lean}\\
+Point orientations and principal descent on the projective line &
+\leanpath{ProjectiveLineProductBetti.pointThom_unique}\newline
+\leanpath{ProjectiveLineProductBetti.pointThom_residue_iff}\newline
+\leanpath{ProjectiveLineProductBetti.ofResidues_eq_canonicalCycleClass}\newline
+\leanpath{Realization/DeRham/ProjectiveLineResidues.lean}\\
 Single clopen pair &
 \leanpath{ClopenBetti.natural_iff_complement_supported}\newline
 \leanpath{ClopenBetti.restrict_eq_pullback_push}\newline
 \leanpath{ClopenBetti.eq_cycleClass_restrict}\newline
-\leanpath{Realization/ClopenNaturality.lean}\\
+\leanpath{Realization/ClopenNaturality.lean}\newline
+\leanpath{ClopenBetti.cycleClass_respectsSupports_iff}\newline
+\leanpath{Realization/ClopenSupported.lean}\\
 Comparison of the two splittings and the original projective-line map &
 \leanpath{SplitDoubleCoverBetti.clopen_cohomologyEquiv}\newline
 \leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inl}\newline
 \leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_inr}\newline
 {\footnotesize\leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_eq_clopen}}\newline
 \leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_push}\newline
+{\scriptsize\leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_respectsSupports}}\newline
 \leanpath{Realization/DeRham/ProjectiveLineClopenNaturality.lean}\\
 Actual split double cover and geometric rank &
 \leanpath{SplitDoubleCover.fold};

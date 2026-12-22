@@ -10,9 +10,10 @@ comparison, a P¹ Hodge-cycle model, and an oriented zero-point Gysin/cycle comp
 The two zero fibers form a basis of the actual rational degree-one Chow group
 of P¹ × P¹, and their supported Gysin classes form a basis of its rational
 singular H². The resulting fiber-normalized Chow-to-Betti map is an
-isomorphism for this product. General divisor cycle maps and naturality
-remain open.
-General Betti comparison and prescribed-class generation remain open.
+isomorphism for this product. A supported ambient realization now descends
+from oriented generators exactly under the principal residue test.
+Geometric construction of those inputs for arbitrary smooth projective
+varieties, general comparison and prescribed-class generation remain open.
 No new case of the Hodge conjecture is claimed.
 
 ## Start here
@@ -36,6 +37,12 @@ No new case of the Hodge conjecture is claimed.
   [Open restriction](research/working/0071-open-cycle-class.md) characterizes
   when an ambient realization induces compatible maps on every open, and
   verifies both restriction squares for the split P¹ cover.
+- [Construction of ambient Betti maps](research/working/0072-ambient-realization.md)
+  from relative cycle classes and complement residues, with a signed
+  winding calculation for divisors. The top-dimensional map for irreducible
+  schemes and the point map on P¹ have proved support on every generator.
+  A class vanishing off a fixed support is representable there precisely
+  when its relative lift is in the component span modulo boundaries.
 - A finite split Chow/Betti/Hodge model, a degree-normalized P¹ Chow map
   with point Gysin factorization, and conditional generation and
   boundary-correction theorems.

@@ -14,6 +14,10 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0072-ambient-realization.md](0072-ambient-realization.md) records
+  supported ambient realization, signed winding and the exact test for
+  cycles on a closed support. [0071](0071-open-cycle-class.md) gives open
+  naturality and [0070](0070-clopen-chow.md) gives the clopen splitting.
 - [0058-chow-class-witness.md](0058-chow-class-witness.md) states the ordinary
   Chow witness obligation and the completed P¹ × P¹ rational Chow/Betti
   fiber-basis realization; arbitrary-class generation remains open.

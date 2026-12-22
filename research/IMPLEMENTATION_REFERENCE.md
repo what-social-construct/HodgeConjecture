@@ -8,6 +8,17 @@ Dated build observations and older API spellings below retain their historical
 scope; the [Lean 4.35 record](working/0020-lean-4-35-migration.md) gives the
 current toolchain and migration checks.
 
+The [supported ambient construction](working/0072-ambient-realization.md)
+uses `Realization.AmbientCycleClass` for the rational relation quotient,
+`CycleResidues` for the exact descent theorem, `CycleIntersections` and
+`LocalCycleClass` for separated components, and `WindingResidues` for
+integer local orders. `SupportedSpan` tests representability on a closed
+support modulo boundaries. `TopDimensionalCycleClass` handles Betti
+degree zero. `ClopenSupported` proves the two-way gluing result.
+The projective-line files are `DeRham.ProjectiveLineSupported` and
+`DeRham.ProjectiveLineResidues`. Run `make check-ambient-cycle-class`
+for the focused regressions and axiom inventory.
+
 The [open restriction result](working/0071-open-cycle-class.md) (2026-12-22)
 uses `Realization.Betti.SupportedRestriction` for the relative kernel
 criterion and `Realization.OpenCycleClass` for Chow descent on all opens.

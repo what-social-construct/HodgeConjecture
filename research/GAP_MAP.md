@@ -1,7 +1,23 @@
 # Current gap map
 
-Updated for complementary opens on 2026-12-21. The 2026-11-29 square-fiber
+Updated for supported ambient realizations on 2026-12-22. The 2026-11-29 square-fiber
 review and earlier checkpoints retain their original scope.
+
+The [ambient construction](working/0072-ambient-realization.md) builds
+the map from individual relative orientations exactly under the principal
+residue condition. The top-dimensional irreducible case and the original
+P¹ point map are supported without extra hypotheses. For divisors, the
+signed winding calculation is independent of neighborhood and of changes
+of parameter by an extending unit. The outstanding step is to construct
+the geometric input for each generator and each principal relation.
+This includes matching the analytic orders to the algebraic coefficients
+and proving lower-support vanishing for the component method.
+
+For a fixed closed support, SP111 now has a native Betti test using the
+span of orientations modulo complement boundaries. No basis is needed.
+One still has to find a support for a prescribed Hodge class and prove
+that its relative lift lies in that sum. The collision and discrete
+finite étale applications remain with Galois.
 
 The [clopen Chow comparison](working/0070-clopen-chow.md) (2026-12-21)
 splits SP110 localization for two complementary open immersions in every

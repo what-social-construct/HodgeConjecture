@@ -1,6 +1,6 @@
 # Claim ledger
 
-Open restriction check on 2026-12-22. Clopen splitting checked on 2026-12-21. Previous audit on 2026-11-29
+Supported ambient construction and open restriction checked on 2026-12-22. Clopen splitting checked on 2026-12-21. Previous audit on 2026-11-29
 (actual supported square fibers and scheme multiplicities,
 finite-support decomposition and geometric Gysin,
 infinity Gysin and every complex-valued point,
@@ -26,6 +26,35 @@ Status vocabulary:
   library exports and manuscript claims.
 
 The current target-first sketch is [TARGET_BRIDGE.md](TARGET_BRIDGE.md).
+
+## [Constructing supported ambient realizations](working/0072-ambient-realization.md) (2026-12-22)
+
+**FORMAL.** Theorem 1.12 on Noetherian complex schemes characterizes
+positive-degree supported cycle maps by the connecting-image test for
+every actual principal divisor. For a fixed closed subscheme, Corollary
+1.14 characterizes representability of each lift by the span of the
+closed-image orientations plus complement boundaries. A basis is
+unnecessary. The signed winding calculation handles poles and is invariant
+under changes of parameter by a unit on the overlap. Supported clopen
+gluing is equivalent to support of both component maps.
+
+**FORMAL INSTANCES.** Proposition 1.13 constructs the normalized top
+map for irreducible schemes. With several components, the exact condition
+at an upper bound for the dimension function is path stability of every
+degree-maximal support. For P¹ oriented point classes satisfy the residue
+test by geometric principal degree zero. The resulting map equals the
+original. It and its split double-cover realization restrict to every open.
+
+**CONDITIONAL.** The positive-degree constructor takes relative
+representatives and a boundary comparison. Component tests use
+lower-support vanishing in the chosen degree, with the next degree
+also needed to extend orientations from a smaller open. For the
+degree-two route, a common complement function and the stated local
+equations with the original signed orders are supplied.
+
+**OPEN.** General geometric production of normalized inputs, their
+Hodge comparison, and the choice of a suitable support and lift for a
+prescribed Hodge class.
 
 ## [Naturality of ambient realizations](working/0071-open-cycle-class.md) (2026-12-22)
 
