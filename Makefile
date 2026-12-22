@@ -200,6 +200,7 @@ build-affine-line-comparison:
 
 build-ambient-cycle-class:
 	$(LAKE) build HodgeConjecture.Realization.WindingResidues \
+		HodgeConjecture.Realization.SupportedSpan \
 		HodgeConjecture.Realization.TopDimensionalCycleClass \
 		HodgeConjecture.Realization.DeRham.ProjectiveLineResidues \
 		HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality

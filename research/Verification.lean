@@ -10191,6 +10191,11 @@ Focused regressions and enforced standard-axiom checks are in
 #check HodgeConjecture.OpenCycleClass.respectsSupports_iff
 
 -- Ambient cycle classes and supported principal descent.
+#check HodgeConjecture.SingularSupports.puncturedBoundary_pullback
+#check HodgeConjecture.SingularSupports.windingBoundary_eq_of_unit_mul_zpow
+#check HodgeConjecture.SingularSupports.windingBoundary_eq_of_unit
+#check HodgeConjecture.AmbientCycleClass.representable_iff_span
+#check HodgeConjecture.AmbientCycleClass.vanishing_criterion_iff_span
 #check HodgeConjecture.AmbientCycleClass.killsPrincipal_iff
 #check HodgeConjecture.AmbientCycleClass.ofGenerators_respectsSupports
 #check HodgeConjecture.AmbientCycleClass.hasResidues_iff

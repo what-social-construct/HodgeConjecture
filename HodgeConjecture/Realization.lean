@@ -8,6 +8,7 @@ public import HodgeConjecture.Realization.ClopenNaturality
 public import HodgeConjecture.Realization.ClopenSupported
 public import HodgeConjecture.Realization.TopDimensionalCycleClass
 public import HodgeConjecture.Realization.WindingResidues
+public import HodgeConjecture.Realization.SupportedSpan
 public import HodgeConjecture.Realization.HodgeTarget
 public import HodgeConjecture.Realization.DeRham
 

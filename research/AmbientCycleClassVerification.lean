@@ -1,6 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.WindingResidues
+public import HodgeConjecture.Realization.SupportedSpan
 public import HodgeConjecture.Realization.TopDimensionalCycleClass
 public import HodgeConjecture.Realization.DeRham.ProjectiveLineResidues
 public import HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality
@@ -50,6 +51,19 @@ run_cmd do
   let env ← getEnv
   let permitted := [`propext, `Classical.choice, `Quot.sound]
   let declarations := [
+    `HodgeConjecture.SingularSupports.puncturedBoundary_pullback,
+    `HodgeConjecture.SingularSupports.windingBoundary_pullback,
+    `HodgeConjecture.SingularSupports.puncturedInclusion,
+    `HodgeConjecture.SingularSupports.puncturedBoundary_shrink,
+    `HodgeConjecture.SingularSupports.windingBoundary_shrink,
+    `HodgeConjecture.SingularSupports.windingBoundary_eq_of_unit_mul_zpow,
+    `HodgeConjecture.SingularSupports.windingBoundary_eq_of_unit,
+    `HodgeConjecture.AmbientCycleClass.closedImage_support_subset,
+    `HodgeConjecture.AmbientCycleClass.closedOrientation,
+    `HodgeConjecture.AmbientCycleClass.closed_cycle_formula,
+    `HodgeConjecture.AmbientCycleClass.representable_iff_span,
+    `HodgeConjecture.AmbientCycleClass.exists_closed_lift_iff,
+    `HodgeConjecture.AmbientCycleClass.vanishing_criterion_iff_span,
     `HodgeConjecture.SingularSupports.residue,
     `HodgeConjecture.SingularSupports.exists_residue_iff,
     `HodgeConjecture.SingularSupports.triple_zero,

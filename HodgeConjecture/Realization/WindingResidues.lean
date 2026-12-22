@@ -2,7 +2,7 @@ module
 
 public import HodgeConjecture.Realization.LocalCycleClass
 public import HodgeConjecture.Realization.Betti.PieceResidue
-public import HodgeConjecture.Realization.Betti.WindingProduct
+public import HodgeConjecture.Realization.Betti.PuncturedIndependence
 
 @[expose] public section
 
@@ -28,12 +28,6 @@ open CategoryTheory
 namespace SingularSupports
 
 open SingularMayerVietoris PuncturedComplexCircle
-
-theorem windingClass_comp {T S : TopCat.{0}} (g : T ⟶ S) (f : S ⟶ TopCat.of Plane) :
-    windingClass (g ≫ f) = SingularCochains.cohomologyPullback g 1 (windingClass f) := by
-  unfold windingClass
-  rw [Category.assoc, SingularCochains.cohomologyPullback_comp]
-  rfl
 
 variable (X : Type) [TopologicalSpace X] (F : Set X)
   (f : TopCat.of ↥(Fᶜ) ⟶ TopCat.of Plane) (a : ℤ) (z : Supported X F 2)

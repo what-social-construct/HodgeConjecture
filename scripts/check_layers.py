@@ -723,14 +723,14 @@ RULES["HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality"] = (
 # The relative topology is independent of the algebraic cycle construction.
 for mod in (
     "Residue", "SupportRemoval", "DisjointSupportDetection", "ComponentRestriction",
-    "PieceResidue", "PuncturedNeighborhood", "WindingProduct",
+    "PieceResidue", "PuncturedNeighborhood", "WindingProduct", "PuncturedIndependence",
 ):
     RULES[f"HodgeConjecture.Realization.Betti.{mod}"] = RULES[
         "HodgeConjecture.Realization.Betti.SingularCochains"
     ]
 for mod in (
     "AmbientCycleClass", "CycleResidues", "CycleIntersections", "LocalCycleClass",
-    "WindingResidues", "TopDimensionalCycleClass", "ClopenSupported",
+    "WindingResidues", "TopDimensionalCycleClass", "ClopenSupported", "SupportedSpan",
 ):
     RULES[f"HodgeConjecture.Realization.{mod}"] = RULES[
         "HodgeConjecture.Realization.ClopenCycleClass"
