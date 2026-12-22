@@ -1,6 +1,7 @@
 # Claim ledger
 
-Last audited: 2026-11-29 (actual supported square fibers and scheme multiplicities,
+Focused clopen check on 2026-12-21. Previous audit on 2026-11-29
+(actual supported square fibers and scheme multiplicities,
 finite-support decomposition and geometric Gysin,
 infinity Gysin and every complex-valued point,
 finite-point Gysin and affine-coordinate independence,
@@ -25,6 +26,26 @@ Status vocabulary:
   library exports and manuscript claims.
 
 The current target-first sketch is [TARGET_BRIDGE.md](TARGET_BRIDGE.md).
+
+## [Complementary clopen Chow groups](working/0070-clopen-chow.md) (2026-12-21)
+
+**FORMAL.** For a Noetherian Y with any dimension function and complementary
+open immersions i and j, `ClopenChow.chowEquiv` and
+`ClopenChow.rationalChowEquiv` identify each original Chow group with the
+product of its restrictions. The inverse adds the closed pushforwards.
+Both components may vary independently and either may be empty. The
+restrictions detect rational equivalence. The two extension-by-zero
+operators are orthogonal idempotents summing to identity. Over ℂ,
+`ClopenBetti.cohomologyEquiv` gives the same splitting by scheme pullback
+in every native singular degree, independently of Chow or Noetherianity.
+
+**CONDITIONAL.** Given component class maps in the same Betti degree,
+`ClopenBetti.cycleClass` is the unique map with those restrictions and
+intertwines closed pushforward with extension by zero. An independently
+specified ambient map requires the two restriction equations. The focused
+checks recover the original split-cover Chow equivalence after regrading
+and the original split P¹ cycle map. General component cycle classes,
+purity and generation of prescribed Hodge classes remain **OPEN**.
 
 ## Actual supported square-fiber comparison (2026-11-29)
 

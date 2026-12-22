@@ -1,6 +1,17 @@
 # Current gap map
 
-Last reviewed: 2026-11-29 (actual square-fiber supported pullback and scheme weights; earlier checkpoint records retain their original validation scope).
+Updated for complementary opens on 2026-12-21. The 2026-11-29 square-fiber
+review and earlier checkpoints retain their original scope.
+
+The [clopen Chow comparison](working/0070-clopen-chow.md) (2026-12-21)
+splits SP110 localization for two complementary open immersions in every
+degree, with integral and rational coefficients. The independent native
+Betti splitting uses Mayer–Vietoris. Given component maps, two restriction
+equations suffice to compare an existing ambient cycle map and obtain the
+pushforward and projector squares. Constructing those component maps and
+proving the equations for an independent realization remain separate work.
+Collision and discrete finite étale instances belong to the Galois handoff.
+This auxiliary result leaves the target-first work order unchanged.
 
 The [actual square-fiber comparison](working/0069-projective-line-square-fiber-pullback.md)
 computes original supported pullback with coefficient two at zero and infinity

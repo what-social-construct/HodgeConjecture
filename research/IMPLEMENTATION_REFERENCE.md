@@ -8,6 +8,14 @@ Dated build observations and older API spellings below retain their historical
 scope; the [Lean 4.35 record](working/0020-lean-4-35-migration.md) gives the
 current toolchain and migration checks.
 
+The [clopen comparison](working/0070-clopen-chow.md) (2026-12-21)
+starts with `Cycles.ClopenChow` for both ordinary quotients.
+`Realization.Chow.Clopen` proves uniqueness and both pushforward and
+projector comparisons for split targets. `Realization.Betti.Clopen`
+independently identifies the scheme pullbacks with an equivalence.
+`Realization.ClopenCycleClass` combines them for given component classes.
+Use `make check-clopen-chow` for the focused regressions and axiom audit.
+
 The [actual square-fiber comparison](working/0069-projective-line-square-fiber-pullback.md)
 computes original supported pullback with coefficient two at zero and infinity
 and coefficient one at both points of every regular fiber. Actual deck
