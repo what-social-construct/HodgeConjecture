@@ -5,6 +5,9 @@ public import HodgeConjecture.Realization.Betti
 public import HodgeConjecture.Realization.ClopenCycleClass
 public import HodgeConjecture.Realization.OpenCycleClass
 public import HodgeConjecture.Realization.ClopenNaturality
+public import HodgeConjecture.Realization.ClopenSupported
+public import HodgeConjecture.Realization.TopDimensionalCycleClass
+public import HodgeConjecture.Realization.WindingResidues
 public import HodgeConjecture.Realization.HodgeTarget
 public import HodgeConjecture.Realization.DeRham
 
@@ -46,7 +49,11 @@ existing P¹ period and purity computation uses this canonical target.
 For an ambient rational Chow realization, support on each integral
 generator is equivalent to unique natural restriction to every open.
 The clopen case recovers both components and their extension by zero.
-General geometric comparison and purity remain separate obligations.
+Supported representatives descend precisely under the principal residue
+test in positive degree. The top-dimensional construction on irreducible
+schemes and the point construction on P¹ need no further data. In general
+the orientations, lower-support vanishings for the component test, and
+geometric residue comparison remain separate obligations.
 It also constructs the finite split complex degree-zero case:
 actual complex points, singular cohomology, the normalized cycle-class
 isomorphism, and the cohomological action of the actual Chow algebra.

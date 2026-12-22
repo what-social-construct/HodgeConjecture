@@ -10189,6 +10189,34 @@ Focused regressions and enforced standard-axiom checks are in
 #check HodgeConjecture.OpenCycleClass.restrict_respectsSupports
 #check HodgeConjecture.OpenCycleClass.restrict_comp
 #check HodgeConjecture.OpenCycleClass.respectsSupports_iff
+
+-- Ambient cycle classes and supported principal descent.
+#check HodgeConjecture.AmbientCycleClass.killsPrincipal_iff
+#check HodgeConjecture.AmbientCycleClass.ofGenerators_respectsSupports
+#check HodgeConjecture.AmbientCycleClass.hasResidues_iff
+#check HodgeConjecture.AmbientCycleClass.ofResidues_apply
+#check HodgeConjecture.AmbientCycleClass.ofResidues_respectsSupports
+#check HodgeConjecture.AmbientCycleClass.supported_iff_ofResidues
+#check HodgeConjecture.SingularSupports.removalEquiv
+#check HodgeConjecture.SingularSupports.puncturedBoundary
+#check HodgeConjecture.SingularSupports.eq_of_piece_eq
+#check HodgeConjecture.SingularSupports.piece_residue
+#check HodgeConjecture.AmbientCycleClass.crossings_lt
+#check HodgeConjecture.AmbientCycleClass.hasComponentResidues_iff
+#check HodgeConjecture.AmbientCycleClass.ofComponentResidues_restrict
+#check HodgeConjecture.SingularSupports.windingClass_mul_zpow
+#check HodgeConjecture.SingularSupports.residue_coordinate
+#check HodgeConjecture.AmbientCycleClass.ofLocalEquations_respectsSupports
+#check HodgeConjecture.TopDimensionalCycleClass.exists_normalized_iff
+#check HodgeConjecture.TopDimensionalCycleClass.genericCycleClass_respectsSupports
+#check HodgeConjecture.TopDimensionalCycleClass.genericCycleClass_bijective
+#check HodgeConjecture.ClopenBetti.cycleClass_respectsSupports_iff
+#check HodgeConjecture.OpenCycleClass.complexSupport_eq_singleton_of_degree_zero
+#check HodgeConjecture.ProjectiveLineProductBetti.pointThom_unique
+#check HodgeConjecture.ProjectiveLineProductBetti.pointThom_residue_iff
+#check HodgeConjecture.ProjectiveLineProductBetti.ofResidues_eq_canonicalCycleClass
+#check HodgeConjecture.ProjectiveLineDoubleCoverCoverage.upstairsCycleClass_respectsSupports
+
 #check HodgeConjecture.ClopenBetti.natural_iff_complement_supported
 #check HodgeConjecture.ClopenBetti.eq_cycleClass_restrict
 #check HodgeConjecture.ClopenBetti.restrict_eq_pullback_push

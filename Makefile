@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
 
-.PHONY: build-clopen-chow check-clopen-chow
+.PHONY: build-clopen-chow check-clopen-chow build-ambient-cycle-class check-ambient-cycle-class
 .PHONY: build-p1-square-fiber check-p1-square-fiber
 .PHONY: build-p1-finite-support-gysin check-p1-finite-support-gysin
 .PHONY: build-p1-infinity-gysin check-p1-infinity-gysin
@@ -111,6 +111,7 @@ help:
 	@echo "check-derham-core    Core build, examples and axiom audits"
 	@echo "check-derham-components  Polynomial/component regressions and axiom audits"
 	@echo "check-affine-line-comparison  Topology, cocycles, tensors and pullback checks"
+	@echo "check-ambient-cycle-class  Supported generators, winding, Chow descent and P1"
 	@echo "check-clopen-chow    Clopen naturality, split P1, swapped outputs and axiom audits"
 	@echo "check-chow           Chow build, rank and quotient regressions"
 	@echo "check-graph-chow     Graph actions, quotient projectors and axiom audits"
@@ -196,6 +197,12 @@ build-derham-components:
 
 build-affine-line-comparison:
 	$(LAKE) build HodgeConjecture.Realization.DeRham.AffineLineComparison
+
+build-ambient-cycle-class:
+	$(LAKE) build HodgeConjecture.Realization.WindingResidues \
+		HodgeConjecture.Realization.TopDimensionalCycleClass \
+		HodgeConjecture.Realization.DeRham.ProjectiveLineResidues \
+		HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality
 
 build-clopen-chow:
 	$(LAKE) build HodgeConjecture.Realization.ClopenNaturality
@@ -438,6 +445,9 @@ check-derham-components: check-layers build-derham-components
 check-affine-line-comparison: check-layers build-affine-line-comparison
 	$(LAKE) env lean research/AffineLineComparisonVerification.lean
 
+check-ambient-cycle-class: check-layers build-ambient-cycle-class
+	$(LAKE) env lean research/AmbientCycleClassVerification.lean
+
 check-clopen-chow: check-layers build-clopen-chow
 	$(LAKE) build HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality
 	$(LAKE) env lean research/ClopenChowVerification.lean
@@ -654,4 +664,4 @@ check-palomar-proofs: build-palomar
 check-palomar:
 	$(PYTHON) scripts/check_palomar.py
 
-check: check-derham-core check-derham-components check-affine-line-comparison check-positive-degree check-scheme-comparison check-projective-line-betti check-projective-line-periods check-small-chains check-open-cover-small-chains check-sheafification-kernel check-global-singular-sheaves check-open-singular-sheaves check-flasque-derived check-singular-derived-comparison check-singular-constant-comparison check-analytic-betti-comparison check-singular-coefficient-change check-complex-singular-comparison check-singular-cohomology check-circle-cohomology check-projective-line-cohomology check-circle-orientation check-projective-line-period-comparison check-hodge-filtration check-projective-line-hodge check-filtered-hodge-target check-filtered-projector-defect check-tate-hodge-bridge check-scheme-betti check-holomorphic-derham check-analytic-charts check-holomorphic-descent check-intrinsic-poincare check-singular-sheaves check-relative-cohomology check-projective-line-point-gysin check-chow check-clopen-chow check-graph-chow check-comparison check-integration check-projective-line-product check-projective-line-product-fibers check-projective-line-product-chow-realization check-harmonic-witness check-cover-harmonic-comparison check-finite-coverage check-galois-harmonic-coverage check-geometric-cover-coverage check-p1-double-cover check-p1-square-cover check-p1-ramification check-p1-finite-point-gysin check-p1-infinity-gysin check-p1-finite-support-gysin check-p1-square-fiber
+check: check-derham-core check-derham-components check-affine-line-comparison check-positive-degree check-scheme-comparison check-projective-line-betti check-projective-line-periods check-small-chains check-open-cover-small-chains check-sheafification-kernel check-global-singular-sheaves check-open-singular-sheaves check-flasque-derived check-singular-derived-comparison check-singular-constant-comparison check-analytic-betti-comparison check-singular-coefficient-change check-complex-singular-comparison check-singular-cohomology check-circle-cohomology check-projective-line-cohomology check-circle-orientation check-projective-line-period-comparison check-hodge-filtration check-projective-line-hodge check-filtered-hodge-target check-filtered-projector-defect check-tate-hodge-bridge check-scheme-betti check-holomorphic-derham check-analytic-charts check-holomorphic-descent check-intrinsic-poincare check-singular-sheaves check-relative-cohomology check-projective-line-point-gysin check-chow check-clopen-chow check-ambient-cycle-class check-graph-chow check-comparison check-integration check-projective-line-product check-projective-line-product-fibers check-projective-line-product-chow-realization check-harmonic-witness check-cover-harmonic-comparison check-finite-coverage check-galois-harmonic-coverage check-geometric-cover-coverage check-p1-double-cover check-p1-square-cover check-p1-ramification check-p1-finite-point-gysin check-p1-infinity-gysin check-p1-finite-support-gysin check-p1-square-fiber

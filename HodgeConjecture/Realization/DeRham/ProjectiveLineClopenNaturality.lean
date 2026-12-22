@@ -1,6 +1,7 @@
 module
 
-public import HodgeConjecture.Realization.ClopenCycleClass
+public import HodgeConjecture.Realization.ClopenSupported
+public import HodgeConjecture.Realization.DeRham.ProjectiveLineSupported
 public import HodgeConjecture.Realization.DeRham.ProjectiveLineDoubleCoverCoverage
 
 @[expose] public section
@@ -124,6 +125,32 @@ theorem upstairsCycleClass_push (x y : BaseChow) :
   · apply bettiComparison.injective
     rw [upstairsCycleClass_components, bettiComparison.apply_symm_apply]
     simp only [chowComparison, chowEquiv_rightPush, map_zero]
+
+private theorem respectsSupports_regrade {X : Scheme.{0}} [IsNoetherian X]
+    {p q : X ⟶ Spec (.of ℂ)} {δ ε : DimensionFunction X}
+    (hp : p = q) (hd : δ = ε) (n : ℤ) (m : ℕ)
+    (L : RationalChowGroup ε n →ₗ[ℚ] SchemeBetti.Cohomology q m)
+    (hL : OpenCycleClass.RespectsSupports q ε n m L) :
+    OpenCycleClass.RespectsSupports p δ n m
+      ((SchemeBetti.structureEquiv hp m).symm.toLinearMap.comp
+        (L.comp (regrade hd n).toLinearMap)) := by
+  cases hp
+  cases hd
+  exact hL
+
+/-- The original upstairs realization now restricts to every open,
+including opens meeting both copies in proper open subsets. -/
+theorem upstairsCycleClass_respectsSupports :
+    OpenCycleClass.RespectsSupports sourceStructure (sourceDimension ℂ baseStructure)
+      0 2 upstairsCycleClass := by
+  rw [upstairsCycleClass_eq_clopen]
+  apply ClopenBetti.cycleClass_respectsSupports
+  · exact respectsSupports_regrade (inl_sourceStructure baseStructure)
+      (leftDimension_eq ℂ baseStructure) 0 2 baseCycleClass
+      ProjectiveLineProductBetti.canonicalCycleClass_respectsSupports
+  · exact respectsSupports_regrade (inr_sourceStructure baseStructure)
+      (rightDimension_eq ℂ baseStructure) 0 2 baseCycleClass
+      ProjectiveLineProductBetti.canonicalCycleClass_respectsSupports
 
 end ProjectiveLineDoubleCoverCoverage
 

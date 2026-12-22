@@ -720,6 +720,26 @@ RULES["HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality"] = (
     "HodgeConjecture.Inputs.FiniteEtaleExtension",
 )
 
+# The relative topology is independent of the algebraic cycle construction.
+for mod in (
+    "Residue", "SupportRemoval", "DisjointSupportDetection", "ComponentRestriction",
+    "PieceResidue", "PuncturedNeighborhood", "WindingProduct",
+):
+    RULES[f"HodgeConjecture.Realization.Betti.{mod}"] = RULES[
+        "HodgeConjecture.Realization.Betti.SingularCochains"
+    ]
+for mod in (
+    "AmbientCycleClass", "CycleResidues", "CycleIntersections", "LocalCycleClass",
+    "WindingResidues", "TopDimensionalCycleClass", "ClopenSupported",
+):
+    RULES[f"HodgeConjecture.Realization.{mod}"] = RULES[
+        "HodgeConjecture.Realization.ClopenCycleClass"
+    ]
+for mod in ("ProjectiveLineSupported", "ProjectiveLineResidues"):
+    RULES[f"HodgeConjecture.Realization.DeRham.{mod}"] = RULES[
+        "HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality"
+    ]
+
 
 def without_comments(source):
     """Remove line comments and nested Lean block comments before reading imports."""
