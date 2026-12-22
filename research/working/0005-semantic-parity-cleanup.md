@@ -2,6 +2,12 @@
 
 Status: OBJECT ROLES AND NOTATION UPDATED; HISTORICAL CHECKPOINTS RETAINED; HUMAN RELEASE GATES OPEN.
 
+The 2026-12-22 update covers [complementary clopens and cycle classes](#complementary-clopens-and-cycle-classes)
+and the [independent degree-zero HodgeH adapters](#independent-degree-zero-hodgeh-adapters).
+The Chow splitting belongs to the concrete quotient foundations. Its
+collision application and the separate HodgeH calculations have proof
+role ROUTE. Dated checks below keep their original scope.
+
 Object-registry refresh: 2026-10-27. Historical validation statements below
 describe their named checkpoints. SP107 finite norm/Chow descent is complete
 as recorded below. SP108 adds conditional boundary correction on the existing
@@ -118,6 +124,7 @@ hypotheses remain authoritative for what is proved.
 | Fixed smooth projective complex target, dimension and codimension | $X/\mathbf C,\ n=\dim X,\ p\geq0$ | `X : Scheme`, structural morphism to `Spec ℂ`; local dimension/codimension objects below; `p : ℕ` | Actual scheme and dimension foundations exist; no general smooth-projective Betti/Hodge instantiation is supplied by `RationalHodgeCycleClassModel` | CORE |
 | Integral supports, cycles, principal relations and rational equivalence | $W\subset X,\ Z^p(X),\ \operatorname{div}_W(g),\ \sim_{\mathrm{rat}}$ | `SchemeCycles.IntegralClosedSubscheme`, `Cycles`, `principalDivisor`, `PrincipalRelationData`, `RationallyEquivalent` | Constructed; detailed cycle and local-order tables below | CORE |
 | Rational Chow group and quotient map | $CH^p(X)_{\mathbf Q}=CH_{n-p}(X)_{\mathbf Q},\ c\mapsto[c]$ | `SchemeCycles.RationalChowGroup δ ((n : ℤ) - (p : ℤ))`, `rationalClassMap`; the stated equidimensional interpretation | Constructed quotient; the quotient map is distinct from Betti cycle class | CORE |
+| [Complementary clopen Chow summands](#complementary-clopens-and-cycle-classes) | $E_{\mathrm{CH}}=(r_U,r_V)$, $P_W=s_Wr_W$ | `ClopenChow.chowEquiv`, `ClopenChow.rationalChowEquiv`, `ClopenChow.chowProjector` | Theorem 1.9. Proved in each degree of the existing integral and rational quotients, including an empty summand. | CORE |
 | Rational Betti space, Hodge structure and independently specified Hodge subspace | $H^{2p}(X,\mathbf Q),\ H^{p,p}(X),\ \operatorname{Hdg}^p(X)$ | `HX`, `M.hodgeClasses`, `IsRationalHodgeClass M α` | General geometric realization remains to be constructed; these are supplied data in the current model | CORE |
 | Fixed Chow-to-Betti realization and its Hodge compatibility | $\operatorname{cl}_X:CH^p(X)_{\mathbf Q}\to H^{2p}(X,\mathbf Q)$ | `M.cycleClass`, `M.cycleClass_lands` for `M : RationalHodgeCycleClassModel ChowX HX` | Active interface; actual degree-zero split instance exists; higher-dimensional instance is unfinished | CORE |
 | Prescribed class, output cycle and required comparison | $\alpha\in\operatorname{Hdg}^p(X),\ z_\alpha\in CH^p(X)_{\mathbf Q},\ \operatorname{cl}_X(z_\alpha)=\alpha$ | `α : HX`, `z : ChowX`, `M.cycleClass z = α`; `IsAlgebraicHodgeClass M α` | The Hodge subspace is independent of the cycle-class image; the representative is an output | CORE |
@@ -130,6 +137,8 @@ hypotheses remain authoritative for what is proved.
 | --- | --- | --- | --- | --- |
 | Prescribed family of auxiliary covers, degree and class-dependent choice | $\{f_j:Y_j\to X\}_{j\in J},\ d_j>0,\ j=j(\alpha)$ | `Index`, `ChowY`, `HY`, `Coeff`, `recipe`, `clY`, `pull`; actual maps are separate scheme data | Abstract indexed recipe exists; a geometric family with the required coverage has not been constructed | ROUTE |
 | Upstairs cycle and same-cover class identity | $Z_\alpha,\ \operatorname{cl}_{Y_j}(Z_\alpha)=f_j^*\alpha$ | `ClassDependentChowBettiGeneration`; `recipe j c` | Explicit generation obligation; not an inhabited geometric instance | ROUTE |
+| [Clopen comparison of cycle maps](#complementary-clopens-and-cycle-classes) | $E_Bc_Y=(c_U\oplus c_V)E_{\mathrm{CH}}$ | `ClopenBetti.cohomologyEquiv`, `ClopenBetti.cycleClass`, `ClopenChow.glue_projectors` | Proposition 1.10. Betti restriction is proved independently. Gluing requires the two component maps. | ROUTE |
+| [Degree-zero evaluation and support](#independent-degree-zero-hodgeh-adapters) | $H^0_{\mathrm{Hod}}(h_A)\simeq A$, $\ker(q)\hookrightarrow A$, $\operatorname{ev}_p(\mathrm{symbolClass}_0)=1$ | `HodgeAdapters.affineHodgeZeroEquiv`, `HodgeAdapters.representedRelativeHodgeZeroEquivKer`, `HodgeAdapters.evaluateRelative_symbolClass_zero` | Appendix C.4. Proved in the independent package under the field, unramifiedness and representation hypotheses listed below for each result. | ROUTE |
 | Supplied sheet-indexed homogeneous cycle family | $C_s\in Z_n(X)_{\mathbf Q},\ s\in G/H,\ s_0=H$ | `C : CollisionFoundations.GaloisSheets H → SchemeCycles.cyclesOfDegree ℚ δ n`; `baseSheet H` | SP109 input of actual cycles; no current construction supplies this family from the collision fiber product or the normal-closure tensor component with the required Betti image | ROUTE |
 | Residual coefficients assembled into an actual cycle | $t_C:E_H\to Z_n(X)_{\mathbf Q},\ x\mapsto\sum_s x(s)C_s$ | `MarkedSheetChow.cycleMap` | SP109 constructed; fixed ambient scheme and degree, arbitrary dimension; [source](../../HodgeConjecture/Realization/Chow/MarkedCycleMap.lean) | ROUTE |
 | Chow class of the assembled cycle | $\eta_C:E_H\to CH_n(X)_{\mathbf Q},\ \eta_C(x)=[t_C(x)]$ | `MarkedSheetChow.chowMap`; `chowMap_residualClass`; `chowMap_congr` | SP109 constructed on the existing quotient; principal-relation invariance and actual open/finite naturality proved | ROUTE |
@@ -6698,3 +6707,105 @@ Full proof-route scope and artifact hashes are recorded in
 [0069](0069-projective-line-square-fiber-pullback.md). The averaging-projector
 remark is explicitly a mathematical deduction without a separate named Lean
 theorem. Clean-clone and human release sign-offs remain separate.
+
+## Complementary clopens and cycle classes
+
+The 2026-12-22 registry update matches [0070](0070-clopen-chow.md) with
+`subsec:clopen-comparison`, `thm:clopen-chow`, `prop:chow-localization` and
+`prop:clopen-betti` in the [manuscript](../../paper/main.tex).
+The [checked declarations](0070-clopen-chow.md#provenance-and-checks) are
+in `0852129` and `a99a521`, with verification recorded at `947afc8`.
+For the diagonal and residual pieces in `sec:collision`, compare
+*Galois Obstruction Theory* at `70f1621`,
+[§1](https://github.com/what-social-construct/galois-obstruction-theory/blob/70f1621df8f5f4e40dd891aaa5901a232b53ca24/manuscript/01-intrinsic-decomposition/section.tex).
+[§4.4](https://github.com/what-social-construct/galois-obstruction-theory/blob/70f1621df8f5f4e40dd891aaa5901a232b53ca24/manuscript/04-realization-comparisons/section.tex#L453-L546)
+gives the Chow projector square and gluing formula. These sections are
+conceptual sources. Neither Lean package depends on Galois.
+
+Write $Y=U\sqcup V$ for two open immersions $j_W:W\hookrightarrow Y$
+with complementary point images. For Chow groups assume $Y$ Noetherian,
+a dimension function $\delta$ on $Y$, $k\in\mathbf Z$ and
+$R\in\{\mathbf Z,\mathbf Q\}$. Give $W$ the grading $\delta_W=\delta\circ j_W$.
+For $R=\mathbf Z$ the notation $\mathrm{CH}_k^\delta(Y;R)$ denotes the
+ordinary integral quotient. Lean represents the binary direct sum by a product.
+
+The following declarations belong to
+[`HodgeConjecture.ClopenChow`](../../HodgeConjecture/Cycles/ClopenChow.lean)
+unless qualified. The algebraic proof applies
+[SP110 localization](../../HodgeConjecture/Cycles/ChowLocalization.lean)
+in both orders.
+
+| Object | Mathematical representation | Lean declaration | Scope | Proof role |
+| --- | --- | --- | --- | --- |
+| Given inclusions | $\operatorname{im}j_U=Y\setminus\operatorname{im}j_V$ | `complementary_symm`, `isClosedImmersion` | FORMAL. Both inclusions are closed. The original scheme structures are retained. | CORE |
+| Component maps | $r_W=j_W^*$, $s_W=(j_W)_*$ | `SchemeCycles.chowOpenRestriction`, `SchemeCycles.rationalChowOpenRestriction`, `chowPush`, `rationalChowPush` | FORMAL. The existing quotient maps use the same restricted grading. | CORE |
+| Retraction | $r_Ws_W=1$ | `restriction_push_self`, `chowRestriction_push_self`, `rationalChowRestriction_push_self` | FORMAL. The cycle identity holds for any semiring and one clopen immersion. | CORE |
+| Exactness | $\operatorname{im}s_U=\ker r_V$, $\operatorname{im}s_V=\ker r_U$ | `SchemeCycles.range_chowClosedPushforward_eq_ker_chowOpenRestriction`, `SchemeCycles.range_rationalChowClosedPushforward_eq_ker_rationalChowOpenRestriction` | FORMAL. Additive localization on the original quotients. | CORE |
+| Cross terms | $r_Us_V=0$, $r_Vs_U=0$ | `chowRestriction_push_cross`, `rationalChowRestriction_push_cross` | FORMAL. Apply the same theorem in each order. | CORE |
+| Degreewise splitting | $E_{\mathrm{CH}}z=(r_Uz,r_Vz)$ | `splitOfExact`, `chowEquiv`, `rationalChowEquiv`, `chowEquiv_apply`, `rationalChowEquiv_apply` | FORMAL. The target is $\mathrm{CH}_k^{\delta_U}(U;R)\oplus\mathrm{CH}_k^{\delta_V}(V;R)$. | CORE |
+| Reconstruction | $E_{\mathrm{CH}}^{-1}(x,y)=s_Ux+s_Vy$ | `chowEquiv_symm_apply`, `rationalChowEquiv_symm_apply` | FORMAL. From $s_U x=z-s_Vr_Vz$, restriction gives $x=r_Uz$. | CORE |
+| Rational equivalence | $c\sim_{\mathrm{rat}}d$ iff both restrictions are equivalent | `rationallyEquivalent_iff`, `mem_rationalPrincipalRelations_iff` | FORMAL for integral cycles. For rational cycles apply the relation-span test to $c-d$. | CORE |
+| Coefficient change | $E_{\mathrm{CH}}(z_{\mathbf Q})=(E_{\mathrm{CH}}z)_{\mathbf Q}$ | `rationalChowEquiv_rationalize` | FORMAL. No injectivity of rationalization is assumed. | CORE |
+| Endomorphisms of Chow groups | $P_W=s_Wr_W$, $P_W^2=P_W$ | `chowProjector`, `rationalChowProjector`, `chowProjector_idempotent`, `rationalChowProjector_idempotent` | FORMAL for composition of linear maps. Correspondence convolution is separate. | CORE |
+| Complementarity | $P_UP_V=P_VP_U=0$, $P_U+P_V=1$ | `chowProjector_mul`, `rationalChowProjector_mul`, `chowProjector_add`, `rationalChowProjector_add` | FORMAL. Reverse the pair with `complementary_symm` for the other product. | CORE |
+| Empty summand | $\mathrm{CH}_k(\varnothing;R)=0$ | `chowGroup_subsingleton`, `rationalChowGroup_subsingleton` | FORMAL. Either piece can be empty. The pieces may have different dimensions. | CORE |
+
+The realization rows use [`ClopenChow`](../../HodgeConjecture/Realization/Chow/Clopen.lean)
+for a supplied rational target splitting, and [`ClopenBetti`](../../HodgeConjecture/Realization/Betti/Clopen.lean)
+for the independent singular splitting and [Betti cycle classes](../../HodgeConjecture/Realization/ClopenCycleClass.lean).
+Both namespaces have prefix `HodgeConjecture`.
+
+| Object | Mathematical representation | Lean declaration | Scope | Proof role |
+| --- | --- | --- | --- | --- |
+| Linear realization | $L(P_Uz)+L(P_Vz)=L(z)$ | `ClopenChow.map_reconstruct` | FORMAL for every rational linear $L$ on the ambient rational Chow group. | ROUTE |
+| Gluing into a split target | $eL=(c_U\oplus c_V)E_{\mathrm{CH}}$ | `ClopenChow.Component`, `ClopenChow.glue`, `ClopenChow.glue_restrict`, `ClopenChow.glue_unique` | CONDITIONAL on $e:C\simeq A\oplus B$ and component maps. Their target degrees may differ. | ROUTE |
+| Extension by zero | $eL(s_Ux)=(c_Ux,0)$, $eL(s_Vy)=(0,c_Vy)$ | `ClopenChow.glue_push_left`, `ClopenChow.glue_push_right`, `ClopenChow.glue_projectors` | FORMAL for the glued map. Each $P_W$ retains its coordinate. | ROUTE |
+| Disjoint analytic cover | $H^m(\varnothing,\mathbf Q)=0$ | `ClopenBetti.isZero_of_isEmpty`, `ClopenBetti.restriction_isIso`, `ClopenBetti.pullback_prod_bijective`, `ClopenBetti.range_complexPoints` | FORMAL by Mayer–Vietoris, including $m=0$. | ROUTE |
+| Rational Betti splitting | $E_B=(j_U^*,j_V^*)$ on $H_B^m(Y,\mathbf Q)$ | `ClopenBetti.cohomologyEquiv`, `ClopenBetti.cohomologyEquiv_fst`, `ClopenBetti.cohomologyEquiv_snd` | FORMAL for `Scheme.{0}` over $\mathbf C$ and $m\in\mathbf N$. No Chow or Noetherian hypothesis. | ROUTE |
+| Betti cycle class | $c_Y=E_B^{-1}(c_U\oplus c_V)E_{\mathrm{CH}}$ | `ClopenBetti.cycleClass`, `ClopenBetti.cycleClass_restrict`, `ClopenBetti.cycleClass_unique`, `ClopenBetti.cycleClass_push` | CONDITIONAL on the two component maps in the same Betti degree. Identifying another ambient map $L$ requires $j_W^*L=c_Wr_W$ for each $W$. | ROUTE |
+
+Writing $Q_W$ for the coordinate projector transported by $E_B$,
+the Betti identity $c_YP_W=Q_Wc_Y$ is the specialization of
+`ClopenChow.glue_projectors`. It introduces no additional Lean object.
+
+The [verification file](../ClopenChowVerification.lean) also checks both orders
+of the full and empty pair. In `HodgeConjecture.ClopenChowVerification`,
+`splitDoubleCover_agrees` recovers `SplitDoubleCoverChow.chowEquiv` after
+both structural regradings for a Noetherian scheme locally of finite type
+over a field. In Chow degree zero and Betti degree two for the split
+$\mathbf P^1$ cover, `splitP1_cycleClass_agrees` identifies `ClopenChow.glue`
+using the existing split-cover Betti comparison with
+`ProjectiveLineDoubleCoverCoverage.upstairsCycleClass`. These checks use
+the [original fold](0063-projective-line-split-double-cover.md).
+The general splitting leaves the construction of geometric component maps
+and the generation of prescribed Hodge classes open.
+
+## Independent degree-zero HodgeH adapters
+
+The manuscript labels `subsec:hodge-zero-adapters` and `app:sources` refer
+to the [separate package](../HodgeHAdapters/README.md). Its namespace is
+`HodgeConjecture.HodgeAdapters`. These ROUTE entries concern
+`New.Variety.HodgeH` on square-zero tests over a field. They use the GRH
+Ext construction independently of singular Betti cohomology.
+
+| Object | Mathematical representation | Lean declaration | Scope | Proof role |
+| --- | --- | --- | --- | --- |
+| Affine evaluation | $H^0_{\mathrm{Hod}}(h_A)\simeq A$ by $a=\operatorname{ev}_{\mathrm{id}_A}(\xi)$, with $\operatorname{ev}_p(\xi)=p(a)$ | `affineTestPoint_bijective`, `affineHodgeZeroEquiv`, `evaluate_affine`, `affineHodgeZeroEquiv_natural` | FORMAL additive equivalence for formally unramified $A$. A point $p:A\to B$ allows arbitrary $B$. Naturality of the equivalence assumes both algebras formally unramified. | ROUTE |
+| Forgetting support | $H^0_{\mathrm{Hod}}(X,U)\simeq\ker(q)\hookrightarrow A$ for $q:A\to D$ | `relativeHodgeZeroEquivKer`, `relativeHodgeZeroEquivKer_val`, `representedRelativeHodgeZeroEquivKer`, `representedRelativeHodgeZeroEquivKer_val` | FORMAL. For any omitted subfunctor the relative group identifies linearly with the kernel of restriction. The additive coordinate formula requires formally unramified $A,D$ representing the ambient and omitted functors, with the inclusion induced by $q$. | ROUTE |
+| Empty Grothendieck symbol | $\operatorname{ev}_p(\mathrm{symbolClass}_0)=1$ | `evaluateRelative_symbolClass_zero` | FORMAL at every ordinary algebra point of affine zero-space over any field. | ROUTE |
+
+In the [separate verification](../HodgeHAdapters/HodgeHAdapters/Verification.lean),
+`HodgeHAdapters.Verification.surjective_represented_complement_forget`
+deduces formal unramifiedness of $D$ from surjectivity of $q$ and formal
+unramifiedness of $A$. The representation square is still required.
+When the omitted functor represents a clopen complement, its coordinate
+map cuts out the kernel supported on the retained piece.
+`evaluateRelative_eq_one_of_localSymbol` assumes a supplied multiplicity-one
+local symbol. `evaluateRelative_diagonal_eq_one` also retains characteristic
+zero and the chart and diagonal-symbol hypotheses. These results supply no
+atlas, collision specialization, or identification with a Betti cycle map.
+
+The [adapter build record](../HodgeHAdapters/BUILD_RECORD.md) at `72773bc`
+documents the separate check of `83cc782`. Its source handoff was Galois
+`2563b38`, distinct from the later manuscript reference above. The
+collision and discrete finite étale specializations remain with Galois.

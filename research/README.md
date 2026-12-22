@@ -11,7 +11,12 @@ Use these documents in order:
 
 The [semantic parity registry](working/0005-semantic-parity-cleanup.md#proof-role-index-core-objects-and-objects-under-investigation)
 tracks core target/Chow objects, candidate-route objects, and their Lean/LaTeX
-representations. The [Axiom Stacks audit](working/0019-axiom-stacks-reuse-audit.md)
+representations. The [clopen comparisons](working/0005-semantic-parity-cleanup.md#complementary-clopens-and-cycle-classes)
+and [independent HodgeH package](HodgeHAdapters/README.md) have separate
+verification records. The [source ledger](SOURCE_LEDGER.md#galois-obstruction-theory-and-the-clopen-comparison)
+identifies the Galois manuscript, adapted proofs and build dependencies.
+
+The [Axiom Stacks audit](working/0019-axiom-stacks-reuse-audit.md)
 compares upstream objects and proof costs with this library.
 The [finite flat Chow checkpoint](working/0021-finite-flat-chow-transfer.md)
 records the implemented pullback, rank comparison and positive-degree transfer.

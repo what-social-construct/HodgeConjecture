@@ -11,6 +11,13 @@ projective-line checkpoints, and coverage. Three appendices hold the detailed
 proofs, split calculations, and Lean declaration crosswalk. They build into
 the same PDF.
 
+Section 1 introduces the collision diagram from *Galois Obstruction Theory*
+and explains the role of the marked sheet in the prescribed-class problem.
+Section 1.6 proves the [clopen Chow and Betti comparisons](../research/working/0070-clopen-chow.md).
+Appendix A proves the localization step. Appendix C separates the
+[degree-zero HodgeH package](../research/HodgeHAdapters/README.md) from the
+[mathematical and software sources](../research/SOURCE_LEDGER.md#galois-obstruction-theory-and-the-clopen-comparison).
+
 The target section includes finite harmonic class certificates and their
 normalized-descent corollary. The realization section retains the actual
 product fiber Chow--Betti equivalence and its harmonic coordinate control.

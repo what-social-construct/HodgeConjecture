@@ -82,7 +82,7 @@
 
 \title{Galois Correspondences and the Hodge Conjecture}
 \author{Chloe van der Vlugt}
-\date{November 29, 2026}
+\date{December 22, 2026}
 
 \begin{document}
 
@@ -108,7 +108,10 @@ cycle-class surjectivity.
 The proposed geometric construction uses finite \'{e}tale covers and Galois
 correspondences, with normalization and inertia controlling the boundary
 extension problem. Lean~4 verifies the algebraic reductions and the
-extension and realization implications under their displayed hypotheses.  For finite split schemes, we construct the degree-zero
+extension and realization implications under their displayed hypotheses.
+For complementary clopen subschemes we prove the graded Chow splitting
+and its Betti analogue, which together glue given component cycle maps.
+For finite split schemes, we construct the degree-zero
 Chow, Betti, and Hodge comparisons and the marked correspondence action.
 For the actual projective line, an independently specified degree-two Hodge
 model has an explicit witness in the original rational zero-cycle Chow group,
@@ -135,8 +138,10 @@ We identify the scheme-theoretic intersection composing two graphs with
 the graph of the composite automorphism.
 \end{abstract}
 
+\clearpage
 \begingroup
 \small
+\linespread{0.94}\selectfont
 \tableofcontents
 \endgroup
 
@@ -183,6 +188,28 @@ The projective-line product supplies geometric codimension-one fiber Chow
 classes and a Betti basis realized by supported fiber classes. The two fiber
 bases define the normalized ordinary Chow--Betti linear equivalence used
 below.
+
+\paragraph{From collisions to a prescribed class.}
+We use the collision diagram of \emph{Galois Obstruction Theory}
+\cite[\S\S\,1--4]{GaloisObstructionTheory}. For \(F:X\to T\), pulling
+back the diagonal of \(T\) gives the scheme \(X\times_T X\) of pairs
+with equal images. The relative diagonal of \(F\) selects the pairs
+with equal inputs. For separated unramified \(F\) this diagonal is
+both open and closed. Restricting to it and extending by zero gives
+a projector, even when the residual piece is empty.
+
+This construction separates three questions. Which summand does the
+projector select on the open locus? Does it extend across the boundary?
+Does a comparison map \(L\) carry its action \(P\) to the desired action
+\(P'\), in the sense that \(LP=P'L\)? We treat the first question on
+Chow groups and singular cohomology in
+Section~\ref{subsec:clopen-comparison}, and the extension problem in
+Sections~\ref{sec:boundary} and~\ref{sec:compactification}.
+For the Hodge problem the target action is fixed in advance,
+\(P_\alpha(t,x)=(t,t\alpha)\). Marking one sheet gives an operator
+of this form with a particular residual vector \(q_H-\one\)
+(Section~\ref{sec:block}). Sending that vector to the prescribed
+class \(\alpha\) still requires a geometric witness.
 
 \subsection{Upstairs generation and descent}
 \label{subsec:upstairs-generation}
@@ -583,6 +610,112 @@ This closes the geometric cover comparison in this zero-dimensional case.
 It supplies neither a positive-dimensional cover comparison nor general
 upstairs generation, and establishes no new case of the Hodge conjecture.
 
+\subsection{Restriction and extension on complementary clopens}
+\label{subsec:clopen-comparison}
+
+The diagonal and residual summands of a collision scheme can have
+different sizes. The Chow comparison of
+\cite[\S\,4.4, Realization~4.4.1]{GaloisObstructionTheory} for schemes
+of finite type over a field has the following degreewise form for a
+dimension function. In this subsection \(j_U:U\hookrightarrow Y\) and
+\(j_V:V\hookrightarrow Y\) are open immersions with complementary
+images on points. Write \(Y=U\sqcup V\). Each inclusion is also a
+closed immersion, with its given scheme structure.
+
+\begin{theorem}[Clopen Chow decomposition]
+\label{thm:clopen-chow}
+Let \(Y\) be Noetherian with dimension function \(\delta\).
+For \(W=U,V\) put \(\delta_W=\delta\circ j_W\),
+\(r_W=j_W^*\) and \(s_W=(j_W)_*\). For every \(k\in\mathbf Z\)
+and \(R=\mathbf Z,\mathbf Q\), restriction gives a canonical
+\(R\)-linear equivalence
+\[
+ E_{\CH}:\CH_k^\delta(Y;R)\xrightarrow{\ \sim\ }
+   \CH_k^{\delta_U}(U;R)\oplus\CH_k^{\delta_V}(V;R),
+ \qquad z\longmapsto(r_Uz,r_Vz).
+\]
+Here \(R=\mathbf Z\) denotes the integral Chow quotient. The inverse
+sends \((x,y)\) to \(s_Ux+s_Vy\). In particular,
+\[
+ r_Us_U=1,\quad r_Vs_V=1,\quad r_Us_V=0,\quad r_Vs_U=0.
+\]
+The endomorphisms \(P_W=s_Wr_W\) satisfy
+\[
+ P_W^2=P_W,\qquad P_UP_V=P_VP_U=0,\qquad P_U+P_V=1.
+\]
+Two homogeneous cycles are rationally equivalent exactly when their
+restrictions are so on both pieces, using the rational span of principal
+relations for rational coefficients. The equivalence commutes with
+change of coefficients from \(\mathbf Z\) to \(\mathbf Q\).
+The components may have different dimensions and either may be empty.
+\end{theorem}
+
+\begin{proof}
+Restriction and closed pushforward preserve the respective principal
+relation submodules. Their gradings agree because both evaluate
+\(\delta\) at the image of the generic point. For an integral closed
+support in \(W\), the reduced closure used to read its coefficient
+under open restriction is precisely its closed image in \(Y\).
+Reading that coefficient after pushforward recovers the original
+coefficient. This proves \(r_Ws_W=1\) already on cycles.
+
+Apply localization (Proposition~\ref{prop:chow-localization}) in both
+orders. The equalities \(\ker r_V=\operatorname{im}s_U\) and
+\(\ker r_U=\operatorname{im}s_V\) give the cross terms. Now
+\(z-s_Vr_Vz\in\ker r_V\), so write it as \(s_Ux\). Applying \(r_U\)
+gives \(x=r_Uz\). This proves reconstruction, and the four composites
+give the other inverse identity. The projector laws follow by
+composition. Applying injectivity to the class of a difference gives
+the test for rational equivalence. Coefficient change commutes with
+each restriction by Proposition~\ref{prop:open-chow-restriction}.
+The empty scheme has no integral supports, so its summand is zero.
+\end{proof}
+
+\begin{proposition}[Betti restriction and gluing of cycle maps]
+\label{prop:clopen-betti}
+Suppose that \(Y\) is a scheme over \(\mathbf C\). For each \(m\geq 0\)
+the two pullbacks induce a rational linear equivalence
+\[
+ E_B:H_B^m(Y,\Q)\xrightarrow{\ \sim\ }
+       H_B^m(U,\Q)\oplus H_B^m(V,\Q),
+ \qquad b\longmapsto(j_U^*b,j_V^*b)
+\]
+on singular cohomology of the analytic complex points.
+This assertion requires no dimension function or Noetherian hypothesis.
+
+Under the additional hypotheses of Theorem~\ref{thm:clopen-chow},
+suppose given rational linear maps
+\(c_W:\CH_k^{\delta_W}(W;\Q)\to H_B^m(W,\Q)\) for \(W=U,V\).
+There is a unique map \(c_Y\) satisfying \(j_W^*c_Y=c_Wr_W\) for
+both components. Explicitly,
+\[
+ c_Y=E_B^{-1}(c_U\oplus c_V)E_{\CH},\qquad
+ E_Bc_Ys_Ux=(c_Ux,0),\qquad E_Bc_Ys_Vy=(0,c_Vy).
+\]
+Thus \(c_YP_W=Q_Wc_Y\), where \(Q_W\) retains the \(W\)-coordinate
+in the Betti splitting and sets the other to zero.
+\end{proposition}
+
+\begin{proof}
+The analytic maps identify the two spaces with complementary open
+subspaces. Their intersection has zero cohomology in every degree.
+Mayer--Vietoris therefore makes the restriction pair bijective,
+including in degree zero. The restriction equations together give
+\(E_Bc_Y=(c_U\oplus c_V)E_{\CH}\). Inverting \(E_B\) gives existence
+and uniqueness. The four composites in
+Theorem~\ref{thm:clopen-chow} give extension by zero and the
+projector identities.
+\end{proof}
+
+For an independently defined ambient class map it suffices to check
+the two restriction equations. The gluing argument works for any
+given rational splitting \(e:C\simeq A\oplus B\). In particular the
+component targets can then have different cohomological degrees,
+as a fixed cycle dimension can give different codimensions. The
+construction still requires the component maps. For any linear map
+\(L\) out of the rational Chow group, even without a target splitting,
+one has \(L(P_Uz)+L(P_Vz)=L(z)\).
+
 \subsection{A projective-line split double cover in singular degree two}
 \label{subsec:p1-double-cover}
 
@@ -622,10 +755,10 @@ components and the sum of their original closed pushforwards give
  E_{\CH}:\CH_0(Y)_{\mathbf Q}
        \simeq\CH_0(X)_{\mathbf Q}\times\CH_0(X)_{\mathbf Q}.
 \]
-The proof retains the original homogeneous cycles, principal relations
-and quotient maps, with proved identifications of the structural
-dimension functions. In particular, this positive-dimensional instance
-does not use an absence of curve relations. The original finite flat
+After identifying the two induced dimension functions with the
+structural ones on \(X\), Theorem~\ref{thm:clopen-chow} gives exactly
+this split-cover equivalence. The comparison takes place on the
+original quotient, including its curve relations. The original finite flat
 pullback is diagonal under \(E_{\CH}\), and the original finite
 pushforward sums the two components.
 
@@ -636,8 +769,10 @@ map by
  E_B\operatorname{cl}_Y
    =(\operatorname{cl}_X\times\operatorname{cl}_X)E_{\CH}.
 \]
-Consequently both squares for the original Chow maps and native singular
-maps commute. The upstairs native singular \(H^2\) has dimension two;
+Gluing with the independently computed cochain splitting above
+therefore recovers the original upstairs class map by uniqueness.
+The diagonal and sum formulas then give both comparison squares
+for the original Chow maps and native singular maps. The upstairs native singular \(H^2\) has dimension two;
 the downstairs Hodge target remains the original independently computed
 one-dimensional type-\((1,1)\) subspace, with its original full basis.
 
@@ -1476,6 +1611,14 @@ Under essential finite type and formal unramifiedness,
 and the first coproduct inclusion is the relative diagonal.
 \end{proposition}
 
+When the collision scheme is Noetherian and carries a dimension
+function, Theorem~\ref{thm:clopen-chow} applies with \(U\) the diagonal
+and \(V\) the residual piece. In restriction coordinates its diagonal
+projector is \((x,y)\mapsto(x,0)\). If \(V\) is empty this is the
+identity. This calculation concerns composition of endomorphisms
+of Chow groups. The convolution product below uses fiber products of
+correspondences and requires a separate action comparison.
+
 For a morphism \(p_X:X\to T\), an endocorrespondence is a span
 \(X\xleftarrow{\ell}Z\xrightarrow{r}X\) over \(T\).  Fiber-product
 composition is associative and unital up to canonical isomorphism; quotienting
@@ -1571,7 +1714,9 @@ pointwise sheet algebra is
 distinct from \(\Q[G]\) and from any compactified correspondence algebra.
 Base-sheet evaluation is an augmentation algebra map
 \(\ev_H:F_{\Q}(H)\to\Q\).  Let \(q_H\) be the characteristic function of
-the base coset.  Its residual object is the augmentation ideal
+the base coset. On a finite sheet set, fixing the first input
+of the diagonal indicator at the marked sheet \(H\) gives exactly
+\(q_H(s)=\one_\Delta(H,s)\). The residual object is the augmentation ideal
 
 \[
   E_H=\ker(\ev_H)=(1-q_H)\triangleleft F_{\Q}(H),
@@ -3524,19 +3669,12 @@ zero-defect subtype \(\Cl_r^0(e_\eta)\) therefore gives an actual extension
 package \(\Ext_r(e_\eta)\).
 \end{proposition}
 
-The exactness premise below converts kernel membership into
-boundary-image membership.
-
-In the dimension-theoretic setup of \cite{StacksChowLocalization}, let
-\(X\) be locally of finite type over the base \(S\), and let
-\(j:U\hookrightarrow X\) be an open immersion with reduced complement
-\(i:Z\hookrightarrow X\). The Chow localization sequence
-\[
-  \CH_k(Z)\xrightarrow{i_*}\CH_k(X)
-    \xrightarrow{j^*}\CH_k(U)\longrightarrow0
-\]
-is exact. It gives a raw Chow-class lift and identifies the ambiguity
-between lifts as boundary-supported.
+For ordinary Chow groups, Proposition~\ref{prop:chow-localization}
+gives a lift of each open class and identifies differences of lifts
+as boundary-supported. To use this calculation for \(\Gbar\) and
+\(\Geta\) one must identify the algebra restriction with the relevant
+Chow restriction and match the boundary image. Additive exactness
+alone gives no multiplication law.
 
 Given a rational vector space \(B_\partial\), a linear map
 \(i_*:B_\partial\to\Gbar\), and the explicit premises
@@ -4627,8 +4765,10 @@ the raw-closure construction isolates its idempotence defect.
 The bounded projective-line realization gives an explicit degree-two Chow
 witness. On the product of two projective lines, the exact zero fibers define
 codimension-one Chow classes, and the two supported fiber classes map to a
-basis of actual rational singular degree-two cohomology. The product Chow
-cycle-class compatibility remains open.
+basis of actual rational singular degree-two cohomology. The two fiber
+bases determine a Chow--Betti equivalence agreeing with the supported
+classes on the generators. Naturality for arbitrary divisors remains
+open.
 The class-dependent witness for an arbitrary smooth
 projective variety remains the central geometric gap.
 
@@ -6664,6 +6804,39 @@ Proposition~\ref{prop:open-chow-restriction} show that this class
 restricts to the prescribed class.
 \end{proof}
 
+\begin{proposition}[Chow localization]
+\label{prop:chow-localization}
+Let \(X\) be Noetherian with dimension function \(\delta\), and let
+\(i:Z\hookrightarrow X\) be a closed immersion and
+\(j:U\hookrightarrow X\) an open immersion with complementary images
+on points. For \(k\in\mathbf Z\) and \(R=\mathbf Z,\mathbf Q\)
+we have an exact sequence
+\[
+ \CH_k^{\delta\circ i}(Z;R)\xrightarrow{i_*}
+ \CH_k^\delta(X;R)\xrightarrow{j^*}
+ \CH_k^{\delta\circ j}(U;R)\longrightarrow 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Surjectivity is Proposition~\ref{prop:open-restriction-surjective}.
+A cycle pushed forward from \(Z\) restricts to zero. Conversely,
+suppose \(j^*c\) represents zero. Express it as a finite linear
+combination of principal divisors on integral carriers in \(U\).
+Take the reduced closure of each carrier in \(X\). Its dense open
+subscheme has the same function field, so the same rational function
+defines a principal divisor on the closure. The degree comparison
+and Proposition~\ref{prop:open-principal-relations} show that these
+divisors lift the given relations. Subtract their linear combination
+from \(c\). The resulting cycle is supported on the image of \(Z\).
+Each of its integral supports factors through the closed immersion,
+with the same generic point degree and coefficient. Hence the cycle
+is a pushforward from \(Z\), and its class is the original class of
+\(c\). This proof works with either coefficient ring, including for
+the reduced closed complement in the usual localization sequence
+\cite{StacksChowLocalization}.
+\end{proof}
+
 \section{Detailed split geometric computations}
 \label{app:split-computations}
 
@@ -7433,6 +7606,38 @@ Accepted rank-two geometric cover aggregate &
 \leanpath{SplitGeometricCoverage.normalized_cycles};
 \leanpath{SplitGeometricCoverage.model_satisfies_from_geometric_cover}\newline
 \leanpath{Realization/Betti/Examples/SplitGeometricCoverage.lean}\\
+Clopen restriction and reconstruction
+(Theorem~\ref{thm:clopen-chow}) &
+\leanpath{ClopenChow.chowEquiv}\newline
+\leanpath{ClopenChow.rationalChowEquiv}\newline
+\leanpath{ClopenChow.chowEquiv_symm_apply}\newline
+\leanpath{ClopenChow.rationalChowEquiv_symm_apply}\newline
+\leanpath{ClopenChow.rationallyEquivalent_iff}\newline
+\leanpath{ClopenChow.mem_rationalPrincipalRelations_iff}\newline
+\leanpath{ClopenChow.rationalChowEquiv_rationalize}\newline
+\leanpath{Cycles/ClopenChow.lean}\\
+Clopen summands and complementary projectors &
+\leanpath{ClopenChow.chowRestriction_push_self}\newline
+\leanpath{ClopenChow.chowRestriction_push_cross}\newline
+\leanpath{ClopenChow.chowProjector_idempotent}\newline
+\leanpath{ClopenChow.chowProjector_mul}\newline
+\leanpath{ClopenChow.chowProjector_add}\newline
+\leanpath{ClopenChow.rationalChowProjector_add}\newline
+\leanpath{Cycles/ClopenChow.lean}\\
+Gluing into a split rational target &
+\leanpath{ClopenChow.glue_restrict}\newline
+\leanpath{ClopenChow.glue_unique}\newline
+\leanpath{ClopenChow.glue_projectors}\newline
+\leanpath{Realization/Chow/Clopen.lean}\\
+Singular restriction and cycle maps
+(Proposition~\ref{prop:clopen-betti}) &
+\leanpath{ClopenBetti.cohomologyEquiv}\newline
+\leanpath{Realization/Betti/Clopen.lean}\newline
+\leanpath{ClopenBetti.cycleClass}\newline
+\leanpath{ClopenBetti.cycleClass_restrict}\newline
+\leanpath{ClopenBetti.cycleClass_push}\newline
+\leanpath{ClopenBetti.cycleClass_unique}\newline
+\leanpath{Realization/ClopenCycleClass.lean}\\
 Actual split double cover and geometric rank &
 \leanpath{SplitDoubleCover.fold};
 \leanpath{SplitDoubleCover.fold_finrank};
@@ -8354,6 +8559,14 @@ Reduced support closure and actual class representatives
 \leanpath{Cycles/OpenRestrictionSurjectivity.lean}\newline
 \leanpath{Cycles/ChowOpenRestriction.lean}\newline
 \leanpath{Cycles/RationalChowOpenRestriction.lean}\\
+Principal relation lifts and exactness
+(Proposition~\ref{prop:chow-localization}) &
+\leanpath{principalRelations_map_openRestriction}\newline
+\leanpath{rationalPrincipalRelations_map_openRestriction}\newline
+\leanpath{Cycles/PrincipalRelationLifting.lean}\newline
+\leanpath{range_chowClosedPushforward_eq_ker_chowOpenRestriction}\newline
+\leanpath{range_rationalChowClosedPushforward_eq_ker_rationalChowOpenRestriction}\newline
+\leanpath{Cycles/ChowLocalization.lean}\\
 Compactified graph route &
 \leanpath{groupAlgebraProjectorExtension}\newline
 \leanpath{Boundary/CompactifiedGraphProjector.lean}\\
@@ -8453,9 +8666,10 @@ Selected cover and deck extension &
 \leanpath{FiniteEtaleExtension}; \leanpath{FiniteEtaleExtensionHypothesis};
 \leanpath{DeckExtensionHypothesis}; \leanpath{liftDeckAction}\newline
 \leanpath{Inputs/FiniteEtaleExtension.lean}\\
-Selected Chow localization &
-\leanpath{ChowLocalizationHypotheses};
-\leanpath{exists_boundary_of_convolutionDefect}\newline
+Chow localization and the boundary defect &
+\leanpath{ChowLocalizationHypotheses}\newline
+\leanpath{ChowLocalization.ofOpenComplement}\newline
+\leanpath{ChowLocalization.exists_boundary_of_convolutionDefect}\newline
 \leanpath{Inputs/ChowLocalization.lean}\\
 \end{longtable}
 \endgroup
@@ -8480,6 +8694,15 @@ principal table, grouped by mathematical layer.
 \leanpath{ClassGraphProjectorConstruction};
 \leanpath{ClassGraphProjectorDetection};
 \leanpath{EveryHodgeClassHasPalomarTargetSquare}.
+
+\paragraph{Agreement with the split double cover.}
+In \leanpath{research/ClopenChowVerification.lean},
+\leanpath{ClopenChowVerification.splitDoubleCover_agrees} compares
+the two Chow equivalences in any degree for a Noetherian scheme
+locally of finite type over a field, after both structural regradings.
+For the projective line, \leanpath{ClopenChowVerification.splitP1_cycleClass_agrees}
+identifies gluing in Chow degree zero and Betti degree two with
+\leanpath{ProjectiveLineDoubleCoverCoverage.upstairsCycleClass}.
 
 \paragraph{Collision algebra, separability, and finite-\'etale spans.}
 \collsrc{Algebra.lean};
@@ -9358,6 +9581,64 @@ descent. Transport from the height-one normalization diagram to that exact
 premise remains open; the arbitrary-ring fixed-inertia theorem is still a
 source input.
 
+\subsection{Degree-zero evaluation and support in Hodge cohomology}
+\label{subsec:hodge-zero-adapters}
+
+A separate comparison concerns \leanpath{New.Variety.HodgeH}, the
+Ext construction on square-zero tests of \cite{GrhSupportedHodge}.
+Let \(k\) be a field and write
+\(h_A(B)=\operatorname{Hom}_{k\text{-alg}}(A,B)\).
+Write \(H^0_{\mathrm{Hod}}(X)\) for this degree-zero group evaluated
+on the free abelian functor on \(X\), and
+\(H^0_{\mathrm{Hod}}(X,U)\) for its value on the quotient by the
+free abelian functor on a subfunctor \(U\). Thus \(U\) is the part
+omitted from the support. The following calculations are in the
+namespace \leanpath{HodgeConjecture.HodgeAdapters}.
+
+\paragraph{Affine evaluation.}
+For formally unramified \(A\) over \(k\), evaluation at the identity
+is an additive equivalence
+\[
+ H^0_{\mathrm{Hod}}(h_A)\simeq A,\qquad
+ \xi\longmapsto a=\ev_{\operatorname{id}_A}(\xi).
+\]
+At every \(k\)-algebra point \(p:A\to B\) the value is \(p(a)\).
+The equivalence is natural for maps between formally unramified
+algebras. These are \leanpath{affineHodgeZeroEquiv},
+\leanpath{evaluate_affine} and \leanpath{affineHodgeZeroEquiv_natural}.
+
+\paragraph{Forgetting support.}
+Suppose \(X\simeq h_A\) and \(U\simeq h_D\) with both algebras
+formally unramified, and suppose these identifications carry
+\(U\hookrightarrow X\) to the transformation induced by \(q:A\to D\).
+Then the support-forgetting map becomes
+\[
+\begin{CD}
+ H^0_{\mathrm{Hod}}(X,U) @>>> H^0_{\mathrm{Hod}}(X)\\
+ @V{\simeq}VV @VV{\simeq}V\\
+ \ker(q) @>{\mathrm{incl}}>> A .
+\end{CD}
+\]
+Indeed, \leanpath{relativeHodgeZeroEquivKer} identifies the relative
+group with the kernel of restriction. Affine naturality gives the
+coordinate description in \leanpath{representedRelativeHodgeZeroEquivKer}
+and \leanpath{representedRelativeHodgeZeroEquivKer_val}.
+For a supplied clopen decomposition with \(A=A_1\times D\) and
+\(q\) the second projection this is \(A_1\times 0\hookrightarrow A\).
+Surjectivity of \(q\) suffices to deduce formal unramifiedness of
+\(D\) from that of \(A\). The representation square is still required.
+
+\paragraph{Symbol normalization.}
+The empty Grothendieck symbol on affine zero-space evaluates to
+\(1\) at every ordinary algebra point over any field
+(\leanpath{evaluateRelative_symbolClass_zero}). Its determinant and
+exterior product are both empty. Applying this calculation to a
+diagonal class requires the corresponding local symbol condition.
+The upstream diagonal existence theorem retains its characteristic-zero
+and atlas hypotheses. For the collision application see
+\cite[\S\,4.7]{GaloisObstructionTheory}. Comparing these groups with the singular
+realization in Proposition~\ref{prop:clopen-betti} is a separate problem.
+
 \subsection{Source inputs}
 \label{app:sources}
 
@@ -9368,6 +9649,26 @@ local appendix includes integral-closure normality
 rings \cite{StacksNoetherianLocalization,StacksNormalLocalization}, and the
 one-dimensional local criterion for a DVR \cite{StacksDVRCriterion}.  The fixed-field/integral-closure comparison is related to the normal
 Galois integral-closure statement \cite{StacksGaloisIntegralClosure}.
+
+The collision diagram and the comparison of projectors follow
+\cite[\S\S\,1, 4]{GaloisObstructionTheory}. The proofs of
+Theorem~\ref{thm:clopen-chow} and Proposition~\ref{prop:clopen-betti}
+use the local cycle and singular cohomology constructions.
+Section~\ref{subsec:galois-harmonic-coverage} also uses adaptations
+of three proofs from the
+\href{https://github.com/what-social-construct/galois-obstruction-theory/tree/70f1621df8f5f4e40dd891aaa5901a232b53ca24/GaloisObstructionTheory}{companion repository}.
+The tensor-invariant argument in \leanpath{LinearAlgebra/GaloisDescent.lean}
+is generalized to vector spaces, so it applies to Chow groups without
+a multiplication. The cochain morphism and harmonic transport arguments
+appear in \leanpath{LinearAlgebra/Harmonic/Morphism.lean} and
+\leanpath{LinearAlgebra/Harmonic/HarmonicCohomology.lean}.
+
+Section~\ref{subsec:hodge-zero-adapters} uses an independent package,
+\leanpath{research/HodgeHAdapters}, adapted from the
+\href{https://github.com/what-social-construct/galois-obstruction-theory/tree/2563b3854cf5b97b69be9619be5431564057ded1/research/HodgeDiagonal}{degree-zero sources at \texttt{2563b38}}.
+Only this package requires the GRH library \cite{GrhSupportedHodge}.
+Neither package imports the Galois project, and the main Hodge library
+does not import the degree-zero package.
 
 The finite cellular cochain, Laplacian, and isometric-transport modules are
 adapted from the mathematical core of \emph{Homotopical Encryption}, revision
@@ -9383,11 +9684,11 @@ collision-presentation theorem
 \leanpath{collisionDifferentDetectsRamificationAt_of_essFiniteType}
 proves this detection under the essentially finite-type hypothesis.
 
-\subsubsection{Selected literature inputs}
+\subsubsection{Literature and local hypotheses}
 \label{app:input-packages}
 
-The three literature inputs are used through the following local
-interfaces.
+The following table distinguishes the hypotheses for the boundary
+argument from the ordinary Chow exactness proved in Appendix~\ref{app:foundations}.
 
 \begingroup
 \small
@@ -9406,9 +9707,10 @@ isomorphism; separately, bijectivity of its automorphism restriction &
 Extension and full faithfulness
 \cite{StacksFiniteEtaleCodimOneExtension,StacksFiniteEtaleFullFaithful}\\
 Chow localization &
-\(\operatorname{im}i_*=\ker r\) and surjectivity of the rational-linear
-restriction &
-Additive localization \cite{StacksChowLocalization}\\
+Identify the restriction and boundary image in the chosen algebra
+with the ordinary Chow maps &
+Proposition~\ref{prop:chow-localization} and
+\cite{StacksChowLocalization}\\
 \end{tabular}
 \endgroup
 

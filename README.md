@@ -30,6 +30,9 @@ No new case of the Hodge conjecture is claimed.
 
 - Scheme cycles, Chow groups, localization, finite pushforward and finite flat
   pullback, with graph correspondences and finite-group projectors.
+- [Complementary clopen decompositions](research/working/0070-clopen-chow.md)
+  for graded integral and rational Chow groups and for singular Betti
+  cohomology, with unique gluing of supplied component cycle maps.
 - A finite split Chow/Betti/Hodge model, a degree-normalized P¹ Chow map
   with point Gysin factorization, and conditional generation and
   boundary-correction theorems.

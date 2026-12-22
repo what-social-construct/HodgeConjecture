@@ -942,10 +942,13 @@ extension data, selected existence, and bijectivity of the actual deck
 restriction map are separate inputs. Conditional deck-action lifting uses
 only the corresponding premise.
 
-Rational-linear Chow localization is also an explicit selected hypothesis.
-It gives raw lifts and differences in the boundary image. With a separately
-supplied algebra restriction, every raw convolution defect has a boundary
-preimage; its vanishing is not a consequence of exactness. These packages
+For an open immersion into a Noetherian scheme with a dimension function,
+[`ChowLocalization.ofOpenComplement`](../HodgeConjecture/Inputs/ChowLocalization.lean)
+proves the rational localization hypotheses for the actual maps and reduced
+closed complement. The [integral and rational exactness theorems](../HodgeConjecture/Cycles/ChowLocalization.lean)
+allow any complementary closed immersion. An abstract algebra restriction
+still needs exactness for its chosen boundary map. This puts raw convolution
+defects in the boundary image and leaves their vanishing open. These packages
 do not formalize the complete cited Stacks theorems or establish their
 geometric hypotheses in the intended compactification. No global literature
 instance is added. The two existing Mathlib-only Palomar statements and
