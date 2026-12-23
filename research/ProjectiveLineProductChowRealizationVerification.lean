@@ -6,7 +6,7 @@ public import HodgeConjecture.Cycles.ProjectiveLineProductZeroCarriersDistinct
 public import HodgeConjecture.Cycles.ProjectiveLineProductGenericDegree
 public import HodgeConjecture.Cycles.TopDegreePrincipalRelations
 public import HodgeConjecture.Cycles.ProjectiveLineProductFiberChowIndependence
-public import HodgeConjecture.Realization.Betti.ProjectiveLineProductChowFiberRealization
+public import HodgeConjecture.Realization.Betti.ProjectiveLineProductConjugateGraph
 public import Lean.Util.CollectAxioms
 
 /-!
@@ -15,11 +15,32 @@ Focused axiom audit for the actual rational degree-one Chow group on
 singular H². The two zero-fiber classes generate the ordinary Chow
 quotient and are independent. The unconditional map sends them to the
 proved supported fiber Gysin classes and realizes every product H² class.
+Also check the continuous graph comparison, conjugation sign, circle
+products and supported lift on the union of both coordinate rulings.
 -/
 
 @[expose] public section
 
 set_option autoImplicit false
+
+section
+
+open HodgeConjecture
+open ProjectiveLineProductBetti ProjectiveLineProductGraph
+open ProjectiveLineConjugation (pointMap)
+
+-- The graph kills the equal-weight sum and detects the signed difference.
+example : test pointMap (firstClass + secondClass) = 0 := by
+  simp
+
+example : test pointMap (secondClass - firstClass) ≠ 0 := by
+  rw [← realize_signedRulings, signed_test]
+  exact neg_ne_zero.mpr (by decide)
+
+example : test pointMap (firstClass - secondClass) = 2 := by
+  rw [← neg_sub secondClass, map_neg, ← realize_signedRulings, signed_test, neg_neg]
+
+end
 
 open Lean Elab Command in
 run_cmd do
@@ -78,7 +99,63 @@ run_cmd do
       `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowCycleClass_fiberChowClass,
       `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowCycleClass_surjective,
       `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowCycleClass_injective,
-      `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowBettiEquiv] do
+      `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowBettiEquiv,
+      `HodgeConjecture.ProjectiveLineConjugation.conjHomeomorph,
+      `HodgeConjecture.ProjectiveLineConjugation.pointMap,
+      `HodgeConjecture.ProjectiveLineConjugation.pointMap_finite,
+      `HodgeConjecture.ProjectiveLineConjugation.pointMap_infinity,
+      `HodgeConjecture.ProjectiveLineConjugation.pointMap_reciprocal,
+      `HodgeConjecture.ProjectiveLineConjugation.pointMap_involutive,
+      `HodgeConjecture.ProjectiveLineConjugation.mapsTo_finiteOpen,
+      `HodgeConjecture.ProjectiveLineConjugation.mapsTo_reciprocalOpen,
+      `HodgeConjecture.ProjectiveLineConjugation.overlapMap,
+      `HodgeConjecture.ProjectiveLineConjugation.circleInclusion_conj,
+      `HodgeConjecture.ProjectiveLineConjugation.overlap_cohomologyPullback_conj,
+      `HodgeConjecture.ProjectiveLineConjugation.cohomologyPullback_conj,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.firstFiber,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.secondFiber,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.F,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.complementHomeomorph,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.complement_contractible,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.complementCohomology_isZero,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.forget_isIso,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.forget_bijective,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.extend,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.forget_extend,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.firstLift,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.secondLift,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.forget_firstLift,
+      `HodgeConjecture.ProjectiveLineProductRulingSupport.forget_secondLift,
+      `HodgeConjecture.ProjectiveLineProductGraph.Line,
+      `HodgeConjecture.ProjectiveLineProductGraph.Chow,
+      `HodgeConjecture.ProjectiveLineProductGraph.graph,
+      `HodgeConjecture.ProjectiveLineProductGraph.graph_first,
+      `HodgeConjecture.ProjectiveLineProductGraph.graph_second,
+      `HodgeConjecture.ProjectiveLineProductGraph.degree,
+      `HodgeConjecture.ProjectiveLineProductGraph.test,
+      `HodgeConjecture.ProjectiveLineProductGraph.test_first,
+      `HodgeConjecture.ProjectiveLineProductGraph.test_second,
+      `HodgeConjecture.ProjectiveLineProductGraph.degree_id,
+      `HodgeConjecture.ProjectiveLineProductGraph.test_eq,
+      `HodgeConjecture.ProjectiveLineProductGraph.rulingClass,
+      `HodgeConjecture.ProjectiveLineProductGraph.realize_rulingClass,
+      `HodgeConjecture.ProjectiveLineProductGraph.rulingTest,
+      `HodgeConjecture.ProjectiveLineProductGraph.rulingTest_section,
+      `HodgeConjecture.ProjectiveLineProductGraph.rulingTest_iff,
+      `HodgeConjecture.ProjectiveLineProductGraph.degree_conj,
+      `HodgeConjecture.ProjectiveLineProductGraph.test_diagonal,
+      `HodgeConjecture.ProjectiveLineProductGraph.test_conj,
+      `HodgeConjecture.ProjectiveLineProductGraph.graph_tests_injective,
+      `HodgeConjecture.ProjectiveLineProductGraph.signedRulings,
+      `HodgeConjecture.ProjectiveLineProductGraph.rulingClass_conj,
+      `HodgeConjecture.ProjectiveLineProductGraph.test_conj_iff,
+      `HodgeConjecture.ProjectiveLineProductGraph.realize_signedRulings,
+      `HodgeConjecture.ProjectiveLineProductGraph.signed_test,
+      `HodgeConjecture.ProjectiveLineProductGraph.diagonal_kernel_iff,
+      `HodgeConjecture.ProjectiveLineProductGraph.diagonal_kernel_lift,
+      `HodgeConjecture.ProjectiveLineProductGraph.pullback_zero_off_rulings,
+      `HodgeConjecture.ProjectiveLineProductGraph.circleProduct,
+      `HodgeConjecture.ProjectiveLineProductGraph.circleProduct_pullback_zero] do
     unless (env.find? declaration).isSome do
       throwError "Missing declaration {declaration}"
     let axioms ← Lean.collectAxioms declaration

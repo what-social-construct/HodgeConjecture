@@ -320,7 +320,7 @@ build-projective-line-product-chow-realization:
 	  HodgeConjecture.Cycles.ProjectiveLineProductZeroChartComplex \
 	  HodgeConjecture.Cycles.ProjectiveLineProductZeroCarriersDistinct \
 	  HodgeConjecture.Cycles.ProjectiveLineProductFiberChowIndependence \
-	  HodgeConjecture.Realization.Betti.ProjectiveLineProductChowFiberRealization
+	  HodgeConjecture.Realization.Betti.ProjectiveLineProductConjugateGraph
 
 build-circle-orientation:
 	$(LAKE) build HodgeConjecture.Realization.Betti.Examples.CircleOrientedPairing
