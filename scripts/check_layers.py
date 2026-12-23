@@ -740,6 +740,20 @@ for mod in ("ProjectiveLineSupported", "ProjectiveLineResidues"):
         "HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality"
     ]
 
+RULES["HodgeConjecture.LinearAlgebra.InvolutionSplitting"] = RULES[
+    "HodgeConjecture.LinearAlgebra.Harmonic.Cohomology"
+]
+RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
+    "HodgeConjecture.Boundary",
+    "HodgeConjecture.Collision",
+    "HodgeConjecture.Correspondence",
+    "HodgeConjecture.Cycles",
+    "HodgeConjecture.Realization",
+)
+RULES["HodgeConjecture.Realization.Betti.QuadricVanishingCycle"] = RULES[
+    "HodgeConjecture.Realization.Betti"
+]
+
 
 def without_comments(source):
     """Remove line comments and nested Lean block comments before reading imports."""

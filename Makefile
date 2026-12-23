@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
 
+.PHONY: build-quadric-specialization check-quadric-specialization
 .PHONY: build-clopen-chow check-clopen-chow build-ambient-cycle-class check-ambient-cycle-class
 .PHONY: build-p1-square-fiber check-p1-square-fiber
 .PHONY: build-p1-finite-support-gysin check-p1-finite-support-gysin
@@ -89,6 +90,7 @@ help:
 	@echo "build-projective-line-product  Actual P1 square geometry, fiber supports and Betti classes"
 	@echo "build-projective-line-product-fibers  Actual P1 square Chow fibers and supported Betti classes"
 	@echo "build-projective-line-product-chow-realization  Actual P1 square Chow-to-Betti map"
+	@echo "build-quadric-specialization  Quadric degeneration and the two ruling classes"
 	@echo "build-circle-orientation  Actual positive cycle and generator pairing"
 	@echo "build-projective-line-period-comparison  Actual boundary periods and ordinary cycle maps"
 	@echo "build-hodge-filtration  Actual derived degree filtration and P1 H2 calculation"
@@ -136,6 +138,7 @@ help:
 	@echo "check-projective-line-product  Focused P1 square build and axiom audit"
 	@echo "check-projective-line-product-fibers  Focused fiber Chow/Betti build and axiom audit"
 	@echo "check-projective-line-product-chow-realization  Focused product Chow-to-Betti map and axiom audit"
+	@echo "check-quadric-specialization  Vanishing cycle, comparison squares and axiom audit"
 	@echo "check-circle-orientation  Native connecting representatives and positive-loop pairing"
 	@echo "check-projective-line-period-comparison  Tensor extension, actual periods and ordinary Chow square"
 	@echo "check-hodge-filtration  Brutal truncation, actual derived images and characteristic-two checks"
@@ -321,6 +324,9 @@ build-projective-line-product-chow-realization:
 	  HodgeConjecture.Cycles.ProjectiveLineProductZeroCarriersDistinct \
 	  HodgeConjecture.Cycles.ProjectiveLineProductFiberChowIndependence \
 	  HodgeConjecture.Realization.Betti.ProjectiveLineProductConjugateGraph
+
+build-quadric-specialization:
+	$(LAKE) build HodgeConjecture.Realization.Betti.QuadricVanishingCycle
 
 build-circle-orientation:
 	$(LAKE) build HodgeConjecture.Realization.Betti.Examples.CircleOrientedPairing
@@ -512,6 +518,9 @@ check-projective-line-product-fibers: check-layers build-projective-line-product
 
 check-projective-line-product-chow-realization: check-layers build-projective-line-product-chow-realization
 	$(LAKE) env lean research/ProjectiveLineProductChowRealizationVerification.lean
+
+check-quadric-specialization: check-layers build-quadric-specialization
+	$(LAKE) env lean research/QuadricSpecializationVerification.lean
 
 check-circle-orientation: check-layers build-circle-orientation
 	$(LAKE) env lean research/ConnectingRepresentativeVerification.lean
