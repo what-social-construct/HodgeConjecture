@@ -14,6 +14,9 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0073-lagrangian-rulings.md](0073-lagrangian-rulings.md) compares
+  regular torus fibers with the conjugation graph on P¹ × P¹, including
+  the signed Chow class and unique lift to the union of two rulings.
 - [0072-ambient-realization.md](0072-ambient-realization.md) records
   supported ambient realization, signed winding and the exact test for
   cycles on a closed support. [0071](0071-open-cycle-class.md) gives open
