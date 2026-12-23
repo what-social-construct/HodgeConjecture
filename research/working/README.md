@@ -14,6 +14,9 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0074-quadric-specialization.md](0074-quadric-specialization.md) identifies
+  the conjugation graph with the vanishing cycle of a quadric surface,
+  computes the specialization kernel and compares the two-label projectors.
 - [0073-lagrangian-rulings.md](0073-lagrangian-rulings.md) compares
   regular torus fibers with the conjugation graph on P¹ × P¹, including
   the signed Chow class and unique lift to the union of two rulings.
