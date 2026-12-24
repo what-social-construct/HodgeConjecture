@@ -442,6 +442,23 @@ RULES["HodgeConjecture.Realization.Chow.FilteredTateGraphProjector"] = (
     "HodgeConjecture.Realization.DeRham",
     "HodgeConjecture.Inputs",
 )
+# The target can use the rational Chow quotient. Keep the independent
+# filtration and statement free of proof strategies and modeled targets.
+RULES["HodgeConjecture.Realization.GeometricHodgeStatement"] = (
+    "HodgeConjecture.Realization.GeometricHodgeBridge",
+    "HodgeConjecture.Realization.Chow",
+    "HodgeConjecture.Realization.HodgeClasses",
+    "HodgeConjecture.Realization.HodgeTarget",
+    "HodgeConjecture.Realization.Betti.Examples",
+    "HodgeConjecture.Realization.Betti.ProjectiveLine",
+    "HodgeConjecture.Geometry.DiagonalFixedLocus",
+    "HodgeConjecture.Geometry.DiagonalToric",
+    "HodgeConjecture.Inputs.ChowLocalization",
+    "HodgeConjecture.Correspondence.GraphChow",
+    "HodgeConjecture.Correspondence.GaloisCollision",
+    "HodgeConjecture.Collision",
+)
+
 RULES["HodgeConjecture.Realization.DeRham.BettiHodgeTarget"] = (
     "HodgeConjecture.Cycles",
     "HodgeConjecture.Boundary",
