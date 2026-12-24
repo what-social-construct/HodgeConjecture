@@ -1,10 +1,149 @@
 # Intended target and equivalence bridge
 
-Assessed: 2026-11-15 (product P¹ × P¹ ordinary Chow/Betti realization;
-SP108--SP113 retain their stated conditional and research scope).
-This is the current target-first sketch, not a second
-manuscript or a new theorem. The detailed component status remains in
-[GAP_MAP.md](GAP_MAP.md), with theorem scope in [CLAIM_LEDGER.md](CLAIM_LEDGER.md).
+Updated 2026-12-23. See [GAP_MAP.md](GAP_MAP.md) for open inputs and
+[CLAIM_LEDGER.md](CLAIM_LEDGER.md) for the scope of existing results.
+
+## The statement to prove
+
+For every smooth projective complex variety $X$ and every $p \ge 0$,
+
+$$
+\forall \alpha\in H_B^{2p}(X,\mathbb Q),\quad
+\alpha_{\mathbb C}\in H^{p,p}(X)
+\implies
+\exists z\in \mathrm{CH}^p(X)_{\mathbb Q},\quad \operatorname{cl}_X^p(z)=\alpha.
+$$
+
+The isolated Lean target is
+[`GeometricHodge.Statement cl`](../HodgeConjecture/Realization/GeometricHodgeStatement.lean).
+Read it as a goal for the geometric family of maps `cl`. The family is an
+argument. Quantifying over arbitrary linear maps or choosing one to make
+the conclusion true would change the mathematical question.
+
+* `Variety` ranges over small complex schemes smooth of a specified constant
+  relative dimension $d$, with a closed immersion over the base into some
+  polynomial Proj $\mathbb P^N_{\mathbb C}$. No connectedness condition is imposed.
+* `At` uses rational Chow classes in signed dimension $d-p$ and rational
+  singular cohomology in degree $2p$ of the canonical complex points.
+  `mem_hodgeClasses_iff` tests the complexification through the constructed
+  Betti-to-holomorphic map against the image of the truncated complex.
+  This test is defined independently of the cycle map.
+* Open inputs include constructing the genuine normalized cycle maps,
+  identifying the comparison and filtration with the classical Hodge test
+  in this generality, and proving generation. The cycle-type theorem
+  supplies the additional inclusion for the older model via
+  `statement_iff_forFamily`. The older `RationalHodgeConjecture` abbreviation
+  concerns one model. The new statement fixes the family geometrically.
+
+### Excluding a counterexample
+
+Fix $X,p$, write $H$ for the rational Betti group, $E$ for the independently
+defined Hodge subspace, $A=\operatorname{im}(\operatorname{cl})$, and
+$q:H\to H/A$. The [bridge](../HodgeConjecture/Realization/GeometricHodgeBridge.lean)
+gives two exact reformulations.
+
+1. `statement_iff_no_counterexample` excludes $\alpha\in E$ with
+   $q(\alpha)\ne0$. The original $\alpha$ can be nonzero and algebraic.
+2. `statement_iff_mixed_zero` asks for a Chow witness $z$ killing the
+   remaining mixed block. For $P_u(t,x)=(t,tu)$ and
+   $C=1\times\operatorname{cl}$, [the calculation](../HodgeConjecture/Realization/Chow/GraphDiagonalComparison.lean)
+   gives $P_\alpha C(1-P_z)=0$ and
+   $(1-P_\alpha)CP_z(t,x)=(0,t(\operatorname{cl}(z)-\alpha))$.
+   The calculation alone supplies no witness. `at_iff_cycle` allows a
+   rational cycle representative of any Chow witness.
+
+The following **conditional strategy** is separate from those equivalences.
+
+* **Detect.** For a finite set of sheets take the residual subspace $R$ of
+  split Chow correspondences with zero diagonal and a rational linear map
+  $L$ from the correspondence algebra to $H$. [Coverage](../HodgeConjecture/Realization/Chow/SplitResidualObstruction.lean)
+  is $E\subseteq A+L(R)$. Under coverage a counterexample forces some
+  $i\ne j$ with $a=qL(E_{ij})\ne0$. The selected edge need not represent
+  $\alpha$ or have Hodge type. [The edges themselves are nonzero](../HodgeConjecture/Realization/Chow/Examples/SplitResidualVanishing.lean).
+  Vanishing of all their quotient images is equivalent to invariance of $qL$
+  under single-label sign changes. Taking $L=0$ passes every vanishing test
+  and leaves the entire coverage problem.
+* **Localize.** [`ToricResidualExclusion.Support`](../HodgeConjecture/Realization/Chow/ToricResidualExclusion.lean)
+  requires a map from a test scheme to the rational projective toric
+  variety for each nonzero quotient vector, unchanged by negation and
+  equivariant for the indicated flips on residuals. Flipping $i$ negates
+  $E_{ij}$, so the assigned morphism is fixed by a nonidentity translation.
+  [The difference ideal](../HodgeConjecture/Geometry/DiagonalFixedLocus.lean)
+  is the unit ideal on the torus, since one moved character gives a unit
+  difference. The affine argument follows the Jacobian
+  project (`collision-ideals` at `7498c60`, `ConjugateFixedLocus.lean`).
+  `counterexample_on_boundary` places every image point on the boundary.
+  Equality of scheme morphisms matters. Setwise stability alone is weaker.
+* **Exclude.** The boundary supports no composable pair of coordinates
+  at the same point. In `at_of_opposite_support`, the two coordinates
+  $i\to j$ and $j\to i$ at a single point suffice.
+  A full supported pair orbit also suffices if some relabeling carries
+  its first label to its second. The [orbit lemma](../HodgeConjecture/Geometry/DiagonalOrbitBoundary.lean)
+  only needs that one pair. Pure relabeling is a distinct operation from
+  translation or a semilinear descent action.
+
+The geometric work left in this strategy is to construct $L$ with coverage
+and the equivariant assignment, then justify simultaneous support for a
+putative surviving edge. Two different points supporting opposite directions
+do not suffice. If the residual is empty the edge test is vacuous and
+coverage already asks for $E\subseteq A$.
+
+### Transpose on the toric variety
+
+The [toric involution](../HodgeConjecture/Geometry/DiagonalTranspose.lean)
+$\tau$ comes from $(n,m)\mapsto(n,-m)$ on the graded semigroup. It
+exchanges $X_{ij}$ and $X_{ji}$. If an irreducible locus $Z$ contains
+both $x$ and $\tau x$, choose a coordinate nonzero at $x$. Its reverse
+is nonzero at $\tau x$. The two nonempty coordinate opens meet in $Z$,
+so the relation $X_{ij}X_{ji}=h^2$ puts some point of $Z$ in the torus.
+Consequently every irreducible locus in the boundary satisfies
+$Z\cap\tau(Z)=\varnothing$ (`disjoint_transpose_of_boundary`).
+
+On [split Chow correspondences](../HodgeConjecture/Realization/Chow/Examples/SplitTranspose.lean),
+pullback by exchanging factors reverses convolution. For $i\ne j$ the
+existing probes are $Q=-(E_{ij}+E_{ji})$ and $C=E_{ji}-E_{ij}$. Transpose
+fixes $Q$ and negates $C$. Flipping label $i$ negates both. Together they
+recover $E_{ij}=-(Q+C)/2$.
+
+Let $Z_x$ be the closure of the assigned image for $qL(x)\ne0$, using a
+nonempty irreducible test scheme. [The probe argument](../HodgeConjecture/Realization/Chow/ToricTransposeExclusion.lean)
+asks for $Z_{x^t}\cap\tau(Z_x)\ne\varnothing$ when both residual images
+survive. For either signed probe, sign independence gives $Z_{x^t}=Z_x$,
+and flip equivariance puts $Z_x$ on the boundary. Disjointness therefore
+excludes both probes. No transpose on the Betti quotient is required.
+
+* `at_of_transpose_intersection` combines this criterion with coverage.
+  `counterexample_forces_separation` identifies the separation that any
+  hypothetical failure would require under the same coverage and support data.
+* `meetsTranspose_iff_vanishes` records the logical cost. For a given
+  assignment with irreducible source the intersection test is equivalent
+  to vanishing. To make independent progress, construct the comparison
+  and support family geometrically and derive the intersection from
+  exchange of factors. `meetsTranspose_of_reparametrization` gives one
+  sufficient law on the parameter scheme.
+
+### Verification
+
+The [scheme and action proofs](https://github.com/what-social-construct/HodgeConjecture/commit/52747980c406ca9a719c71dcd500f96a641219bc)
+at `5274798` build on the [finite split model](https://github.com/what-social-construct/HodgeConjecture/commit/f52fca41243a485952f151e57f50c0489388cfc0)
+at `f52fca4`. The [target and conditional transpose criterion](https://github.com/what-social-construct/HodgeConjecture/commit/3fa02a8248da564c2a8cf11f019bedd82cb8085b)
+are checked at `3fa02a8`.
+
+The [Lean checks](GeometricHodgeVerification.lean) specialize `At` to the
+existing projective line cycle map in codimension one and test nonzero
+edges and signed probes, the empty residual, and failure of coverage for a
+zero comparison.
+The audit checks 111 named declarations against the standard Lean axioms.
+Run from the repository root.
+
+```sh
+lake build HodgeConjecture.Realization.GeometricHodgeBridge \
+  HodgeConjecture.Realization.DeRham.ProjectiveLineCanonicalComparison \
+  HodgeConjecture.Realization.DeRham.ProjectiveLineHodgeCycleClass \
+  HodgeConjecture.Geometry.ProjectiveLineSmooth
+lake env lean research/GeometricHodgeVerification.lean
+python3 scripts/check_layers.py
+```
 
 ## 0. Operative plan: Chow to Betti first
 

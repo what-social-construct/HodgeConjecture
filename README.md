@@ -16,6 +16,19 @@ Geometric construction of those inputs for arbitrary smooth projective
 varieties, general comparison and prescribed-class generation remain open.
 No new case of the Hodge conjecture is claimed.
 
+## The open target
+
+For every smooth projective complex variety $X$, every $p \ge 0$, and every
+$\alpha \in H_B^{2p}(X,\mathbb Q)$ with $\alpha_{\mathbb C} \in H^{p,p}(X)$,
+find $z \in \mathrm{CH}^p(X)_{\mathbb Q}$ with $\operatorname{cl}_X^p(z)=\alpha$.
+
+Start with [`GeometricHodge.Statement`](HodgeConjecture/Realization/GeometricHodgeStatement.lean).
+It fixes the geometric index, rational Chow group, Betti group and filtration
+test. The cycle maps are parameters. Their geometric construction and the
+classical interpretation of the filtration test remain obligations.
+[The bridge](research/TARGET_BRIDGE.md) separates this target from the proposed
+exclusion of nonzero classes modulo the cycle image.
+
 ## Start here
 
 - [Target and proof strategy](research/TARGET_BRIDGE.md): the intended
