@@ -11,6 +11,7 @@ public import HodgeConjecture.Realization.Betti.ReducedSupportEquiv
 public import HodgeConjecture.Realization.ToricChowRepresentatives
 public import HodgeConjecture.Realization.Betti.ProjectiveLineResidueRepresentatives
 public import HodgeConjecture.Realization.Betti.ProductFiberResidueRepresentatives
+public import HodgeConjecture.Realization.ToricCurveSign
 public import Lean.Util.CollectAxioms
 
 /-!
@@ -59,6 +60,12 @@ example (u : LinearMap.range (projection (finite_ne_infinity 0))) :
   obtain ⟨b,hb⟩ := u.property
   rw [← hb]
   exact projection_unique_chow (finite_ne_infinity 0) b
+
+open ToricSupportedComparison SingularCochains in
+example (u : Betti (Fin 2) 2)
+    (hu : cohomologyPullback (swap (Fin 2)) 2 u = -u) :
+    cohomologyPullback (DiagonalTestCurve.analytic (by decide : (0 : Fin 2) ≠ 1)) 2 u = 0 :=
+  DiagonalTestCurve.pullback_negative _ hu
 
 /- The two mixed components from the Galois comparison vanish on the
 image of the reduced forgetful map. -/
@@ -269,7 +276,90 @@ run_cmd do
       `HodgeConjecture.ProductFiberResidueRepresentatives.representative_unique,
       `HodgeConjecture.ProductFiberResidueRepresentatives.rulingEquiv_symm_apply,
       `HodgeConjecture.ProductFiberResidueRepresentatives.realize_recovered,
-      `HodgeConjecture.ProductFiberResidueRepresentatives.recover_realized]
+      `HodgeConjecture.ProductFiberResidueRepresentatives.recover_realized,
+      `HodgeConjecture.MonomialChart.specToProj_rescale,
+      `HodgeConjecture.DiagonalTestCurve.powers,
+      `HodgeConjecture.DiagonalTestCurve.evaluate,
+      `HodgeConjecture.DiagonalTestCurve.evaluate_single,
+      `HodgeConjecture.DiagonalTestCurve.evaluate_forward,
+      `HodgeConjecture.DiagonalTestCurve.evaluate_reverse,
+      `HodgeConjecture.DiagonalTestCurve.evaluate_diagonal,
+      `HodgeConjecture.DiagonalTestCurve.chartMap,
+      `HodgeConjecture.DiagonalTestCurve.chartMap_over,
+      `HodgeConjecture.DiagonalTestCurve.laurent,
+      `HodgeConjecture.DiagonalTestCurve.reversed,
+      `HodgeConjecture.DiagonalTestCurve.laurent_single,
+      `HodgeConjecture.DiagonalTestCurve.reversed_single,
+      `HodgeConjecture.DiagonalTestCurve.rescale,
+      `HodgeConjecture.DiagonalTestCurve.overlap,
+      `HodgeConjecture.DiagonalTestCurve.onChart,
+      `HodgeConjecture.DiagonalTestCurve.withCharts,
+      `HodgeConjecture.DiagonalTestCurve.curve,
+      `HodgeConjecture.DiagonalTestCurve.x_curve,
+      `HodgeConjecture.DiagonalTestCurve.y_curve,
+      `HodgeConjecture.DiagonalTestCurve.curve_over,
+      `HodgeConjecture.ProjectiveLineResidueSign.swapWithCharts,
+      `HodgeConjecture.ProjectiveLineResidueSign.swap,
+      `HodgeConjecture.ProjectiveLineResidueSign.x_swap,
+      `HodgeConjecture.ProjectiveLineResidueSign.y_swap,
+      `HodgeConjecture.ProjectiveLineResidueSign.swap_twice,
+      `HodgeConjecture.ProjectiveLineResidueSign.coordinateSwap,
+      `HodgeConjecture.ProjectiveLineResidueSign.swap_over_base,
+      `HodgeConjecture.ProjectiveLineResidueSign.reciprocal_is_swap,
+      `HodgeConjecture.ProjectiveLineResidueSign.swap_infinity,
+      `HodgeConjecture.ProjectiveLineResidueSign.swap_nongeneric,
+      `HodgeConjecture.ProjectiveLineResidueSign.swap_degree,
+      `HodgeConjecture.ProjectiveLineResidueSign.chowSwap,
+      `HodgeConjecture.ProjectiveLineResidueSign.chowSwap_point,
+      `HodgeConjecture.ProjectiveLineResidueSign.chowSwap_infinity,
+      `HodgeConjecture.ProjectiveLineResidueSign.chowSwap_apply,
+      `HodgeConjecture.ProjectiveLineResidueSign.residueSwap,
+      `HodgeConjecture.ProjectiveLineResidueSign.residueSwap_apply,
+      `HodgeConjecture.ProjectiveLineResidueSign.chowResidue_swap,
+      `HodgeConjecture.ProjectiveLineResidueSign.residueSwap_sign,
+      `HodgeConjecture.ProjectiveLineResidueSign.residueSwap_average,
+      `HodgeConjecture.ProjectiveLineResidueSign.pointLift,
+      `HodgeConjecture.ProjectiveLineResidueSign.forget_pointLift,
+      `HodgeConjecture.ProjectiveLineResidueSign.unique_pointLift,
+      `HodgeConjecture.ProjectiveLineResidueSign.preimage_point,
+      `HodgeConjecture.ProjectiveLineResidueSign.pullback_pointLift,
+      `HodgeConjecture.ProjectiveLineResidueSign.zero_infinity_residue,
+      `HodgeConjecture.ToricLineTest.pullback_swap_of_homotopy,
+      `HodgeConjecture.ToricLineTest.pullback_swap,
+      `HodgeConjecture.ToricLineTest.pointClass,
+      `HodgeConjecture.ToricLineTest.forget_pointClass,
+      `HodgeConjecture.ToricLineTest.pullback_eq_iff_point_mod_residue,
+      `HodgeConjecture.ToricLineTest.pullback_ne_zero_of_point_mod_residue,
+      `HodgeConjecture.ToricLineTest.pullback_ne_zero_of_point,
+      `HodgeConjecture.ToricSupportedComparison.difference_boundary_iff,
+      `HodgeConjecture.ToricSupportedComparison.sum_boundary_iff,
+      `HodgeConjecture.ToricSupportedComparison.fundamentalLift,
+      `HodgeConjecture.ToricSupportedComparison.forget_fundamentalLift,
+      `HodgeConjecture.ToricSupportedComparison.overlap_le_fundamental,
+      `HodgeConjecture.ToricSupportedComparison.fundamental_mem_of_overlap,
+      `HodgeConjecture.ToricSupportedComparison.readsLeft_iff_fundamental,
+      `HodgeConjecture.ToricSupportedComparison.supportedPlus_iff_difference,
+      `HodgeConjecture.ToricSupportedComparison.supportedMinus_iff_sum,
+      `HodgeConjecture.ToricSupportedComparison.supportedMinus_eq_bot_of_sum,
+      `HodgeConjecture.ToricSupportedComparison.supportedPlus_eq_bot_of_difference,
+      `HodgeConjecture.ToricSupportedComparison.OnOpposites,
+      `HodgeConjecture.ToricSupportedComparison.quadratic_zero_iff_edge_neg,
+      `HodgeConjecture.ToricSupportedComparison.cubic_zero_iff_edge_eq,
+      `HodgeConjecture.ToricSupportedComparison.quadratic_vanishes_of_no_plus,
+      `HodgeConjecture.ToricSupportedComparison.cubic_vanishes_of_no_minus,
+      `HodgeConjecture.ToricSupportedComparison.edge_neg_of_no_plus,
+      `HodgeConjecture.ToricSupportedComparison.edge_eq_of_no_minus,
+      `HodgeConjecture.ToricSupportedComparison.edge_eq_or_neg_of_proportional,
+      `HodgeConjecture.DiagonalTestCurve.intertwines,
+      `HodgeConjecture.DiagonalTestCurve.analytic,
+      `HodgeConjecture.DiagonalTestCurve.chartMap_mono,
+      `HodgeConjecture.DiagonalTestCurve.analytic_finite_injective,
+      `HodgeConjecture.DiagonalTestCurve.analytic_swap,
+      `HodgeConjecture.DiagonalTestCurve.pullback_swap,
+      `HodgeConjecture.DiagonalTestCurve.pullback_negative,
+      `HodgeConjecture.ToricSupportedComparison.no_minus_of_curve,
+      `HodgeConjecture.ToricSupportedComparison.fixed_of_curve,
+      `HodgeConjecture.ToricSupportedComparison.no_minus_of_point_intersection]
   for name in declarations do
     unless (env.find? name).isSome do
       throwError "Missing declaration {name}"

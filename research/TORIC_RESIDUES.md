@@ -192,7 +192,8 @@ identification with $T_I$.
   class. Thus $J=\mathbb Q\,\mathrm{cl}([\mathbb P^1\times\{0\}])$
   (`projection_range`). The inverse in `rulingEquiv` reads the coefficient
   by pulling back along the diagonal. The existing injectivity on
-  $\mathrm{CH}_1$ gives uniqueness among all rational Chow classes of curves (`representative_unique`). The two compositions are checked by
+  $\mathrm{CH}_1$ gives uniqueness among all rational Chow classes of
+  curves (`representative_unique`). The two compositions are checked by
   `realize_recovered` and `recover_realized`.
 
 ### What suffices for a toric support?
@@ -248,6 +249,85 @@ orientations with descent, the local span argument and algebraic transfer
 of the indicated witness on each nonzero overlap. Injectivity of the cycle
 map of $X$ is neither required nor proved.
 
+## Which transpose sign survives?
+
+Let $B=s^{-1}A$ with $A,B$ closed and disjoint. Put $\omega\in H_A^{k+1}(T)$,
+$w=f_A\omega$ and $\omega_t=s^*\omega$ with support on $B$. Use the
+disjoint support equivalence to write pairs in $H^{k+1}_{A\cup B}(T)$.
+The [boundary tests](../HodgeConjecture/Realization/ToricOrientationSign.lean)
+`difference_boundary_iff` and `sum_boundary_iff` hold for every such lift.
+
+| Absolute action | Equivalent boundary condition on the union |
+| --- | --- |
+| $s^*w=w$ | $(\omega,-\omega_t)\in\operatorname{im}\partial_{A\cup B}$ |
+| $s^*w=-w$ | $(\omega,\omega_t)\in\operatorname{im}\partial_{A\cup B}$ |
+
+For a zero absolute class both tests hold. Now take $\omega$ to be
+`fundamentalLift` on the reduced generic closure under the complex
+irreducibility, generic degree, descent and `SpansAt` hypotheses above.
+Then $J\subseteq\mathbb Q w$. Each row together with $w\ne0$ is equivalent
+to the corresponding signed space $U^\pm$ being nonzero
+(`supportedPlus_iff_difference` and `supportedMinus_iff_sum`).
+When $J\ne0$, the transfer test reduces to $Pw\in\operatorname{im}cl$
+(`readsLeft_iff_fundamental`).
+
+### An explicit test in degree two
+
+On [the projective line](../HodgeConjecture/Realization/Betti/ProjectiveLineResidueSign.lean)
+coordinate exchange acts by $+1$ on $\mathrm{CH}_0$ and on $H^2$.
+Inversion contributes a minus sign on the overlap $H^1$ and switching
+the two charts contributes another. The supported point unit at zero
+pulls back to the unit at infinity. The theorem `zero_infinity_residue`
+exhibits an actual boundary with coefficients $(1,-1)$ whose first
+projection is nonzero.
+
+For distinct labels $i,j$, the [test curve](../HodgeConjecture/Geometry/DiagonalTestCurve.lean)
+$g_{ij}:\mathbb P^1_{\mathbb C}\to T_{I,\mathbb C}$ uses the finite chart
+
+$$
+X_{ab}=t^{1+[b=i]-[a=i]},\qquad (X_{ij},X_{ii},X_{ji})=(1,t,t^2).
+$$
+
+The second chart is the transpose. [Homogeneous rescaling](../HodgeConjecture/Geometry/MonomialChartScaling.lean)
+by $t^2$ identifies them on the Laurent overlap. The diagonal coordinate
+recovers $t$. The [scheme and analytic comparisons](../HodgeConjecture/Realization/ToricCurveSign.lean)
+prove $g_{ij}\circ\mathrm{inv}=s\circ g_{ij}$ on complex points, so
+$g_{ij}^*s^*=g_{ij}^*$ on $H^2$. In particular,
+
+$$
+s^*u=-u\quad\Longrightarrow\quad g_{ij}^*u=0
+$$
+
+for every degree-two class and every distinct pair, without any Chow
+or coverage hypotheses (`pullback_negative`).
+
+With the generic degree and span hypotheses, $g_{ij}^*w\ne0$ for **one**
+pair forces $U^-=0$ (`no_minus_of_curve`). When $J\ne0$ this proves
+$s^*w=w$ for the fundamental class itself (`fixed_of_curve`). A sufficient local calculation
+is that the supported pullback equals a nonzero rational multiple of
+a point Gysin class modulo the complement boundary
+(`no_minus_of_point_intersection`). The [local comparison](../HodgeConjecture/Realization/ToricLineTest.lean)
+allows any test support containing the preimage and that point.
+Showing the required nonzero intersection for the relevant loci is open.
+If every test vanishes, this calculation alone does not decide the sign.
+
+### Consequence for ordered edges
+
+Write $a_{ij}$ for the image of the ordered edge under the comparison
+modulo the target cycle image. The [probe calculations](../HodgeConjecture/Realization/ToricProbeSigns.lean)
+use the flip-equivariant sign-independent support assignment, irreducible
+source, and supported comparison. The following sign hypotheses apply to
+every irreducible closed rational locus disjoint from its transpose.
+
+| Sign excluded | Obstruction that vanishes | Ordered edges |
+| --- | --- | --- |
+| $U^-=0$ | cubic | $a_{ji}=a_{ij}$ |
+| $U^+=0$ | quadratic | $a_{ji}=-a_{ij}$ |
+
+If the excluded sign varies with the locus, proportional edge images
+still agree up to sign (`edge_eq_or_neg_of_proportional`). Excluding the
+negative sign alone leaves the symmetric quadratic obstruction open.
+
 ## Two checks on the assumptions
 
 * A [constant vertex](../HodgeConjecture/Realization/Chow/Examples/ToricSupportTests.lean)
@@ -263,7 +343,7 @@ map of $X$ is neither required nor proved.
 
 ## Reproduction
 
-The audit checks 187 named declarations against the standard Lean axioms.
+The audit checks 270 named declarations against the standard Lean axioms.
 Run the [Lean checks](ToricResidueVerification.lean) from the repository root.
 
 ```sh
@@ -275,6 +355,7 @@ lake build HodgeConjecture.Geometry.DiagonalSingularity \
   HodgeConjecture.Realization.Chow.Examples.ToricSupportTests \
   HodgeConjecture.Realization.ToricChowRepresentatives \
   HodgeConjecture.Realization.Betti.ProjectiveLineResidueRepresentatives \
-  HodgeConjecture.Realization.Betti.ProductFiberResidueRepresentatives
+  HodgeConjecture.Realization.Betti.ProductFiberResidueRepresentatives \
+  HodgeConjecture.Realization.ToricCurveSign
 lake env lean research/ToricResidueVerification.lean
 ```
