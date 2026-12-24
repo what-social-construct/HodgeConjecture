@@ -82,7 +82,7 @@
 
 \title{Galois Correspondences and the Hodge Conjecture}
 \author{Chloe van der Vlugt}
-\date{December 22, 2026}
+\date{December 23, 2026}
 
 \begin{document}
 
@@ -126,15 +126,14 @@ singular-to-holomorphic comparison is verified in degree two. Point and
 finite-support Gysin maps compare the original weighted Chow cycles with
 supported and absolute cohomology. For the actual square cover, supported
 pullback coefficients agree with the original scheme-fiber lengths: two at
-zero and infinity, and one at each regular preimage. For the scheme
-product of two projective lines, the zero-coordinate fibers are integral
-copies of the projective line and two projection-pullback singular
-degree-two classes form a rational basis. The fibers define actual
-codimension-one Chow classes. Pulling back the zero-point Thom class gives
-supported classes on the exact fiber complements whose absolute classes are
-the two basis vectors. The two fiber classes also form a basis of the
-ordinary rational degree-one Chow quotient; their normalized realization
-is a linear equivalence with singular degree-two cohomology. Finite cellular
+zero and infinity, and one at each regular preimage. For the product
+of two projective lines, the two zero fibers give a Chow basis and their
+Thom classes realize a Betti basis. We also recover the component negated by
+factor exchange directly from the graph of conjugation. This graph
+contracts to the vertex in a quadric degeneration and generates the
+specialization kernel on rational \(H_2\). For finite separable extensions
+in characteristic different from two, quadratic and cubic products of
+tensor differences span the two parts of the residual under reversal. Finite cellular
 harmonic representatives certify class equality and feed normalized cycle
 descent through an explicit faithful realization.
 For a supplied finite \'{e}tale extension, we also construct closed deck
@@ -147,7 +146,7 @@ the graph of the composite automorphism.
 \clearpage
 \begingroup
 \small
-\linespread{0.94}\selectfont
+\linespread{0.87}\selectfont
 \tableofcontents
 \endgroup
 
@@ -216,6 +215,17 @@ For the Hodge problem the target action is fixed in advance,
 of this form with a particular residual vector \(q_H-\one\)
 (Section~\ref{sec:block}). Sending that vector to the prescribed
 class \(\alpha\) still requires a geometric witness.
+
+We can also study the full residual before choosing a sheet.
+Section~\ref{subsec:full-residual} uses the finite separable decomposition
+of \cite[\S\,1]{GaloisObstructionTheory} to separate the two signs of
+pair reversal. Section~\ref{subsec:residual-detection} asks which
+measurements distinguish classes in a projected summand and which
+readings can be matched by cycles in that summand.
+Section~\ref{subsec:quadric} answers both questions for the exchange of
+rulings on a quadric. Here the Galois construction supplies a projector
+comparison. We make no identification of rational Hodge classes with
+Galois-invariant \(\ell\)-adic classes.
 
 \subsection{Upstairs generation and descent}
 \label{subsec:upstairs-generation}
@@ -2062,6 +2072,81 @@ Equivalently, \(\Theta\) is a morphism between the
 
 In the finite split example below, the Chow shear and its action are
 constructed from actual point cycles.
+
+\subsection{The full residual and reversal of pairs}
+\label{subsec:full-residual}
+
+Let \(L/K\) be a finite separable extension. Put \(C=\mathcal A_{L/K}\)
+and let \(q:C\to D=C/J_{\mathrm{off}}\) be the quotient of
+Section~\ref{sec:collision}. The finite separable decomposition of
+\cite[\S\S\,1, 4]{GaloisObstructionTheory} supplies the product map
+\[
+ \Phi=(\mu,q):C\xrightarrow{\sim}L\times D.
+\]
+This is the point where the optional Lean development imports the
+companion theorem directly (Appendix~\ref{app:sources}). No choice of
+a marked sheet enters the construction.
+
+\begin{proposition}[Residual projection and detection]
+\label{prop:residual-detection}
+Put \(r=\Phi^{-1}(0,1)\). Then \(r^2=r\), \(rC=\ker\mu\), and \(q\)
+restricts to an \(L\)-linear isomorphism \(rC\simeq D\) with inverse
+\(b\mapsto\Phi^{-1}(0,b)\). Restriction followed by extension by zero
+on \(C\) is \(w\mapsto rw\).
+
+Fix a finite Galois extension \(N/K\) with a \(K\)-embedding \(L\to N\).
+For \(\sigma,\rho:L\to N\) over \(K\), write
+\(\ev_{\sigma,\rho}(x\otimes y)=\sigma(x)\rho(y)\). For \(v,w\in C\),
+\[
+ q(v)=q(w)\quad\Longleftrightarrow\quad
+ \ev_{\sigma,\rho}(v)=\ev_{\sigma,\rho}(w)
+ \quad\text{for every }\sigma\ne\rho .
+\]
+In particular the unequal pairs separate \(rC\), which is zero when
+there are no such pairs.
+\end{proposition}
+\begin{proof}
+The projection formulas follow by multiplication in the product.
+After extending scalars to \(N\), separability identifies \(C\otimes_K N\)
+with functions on the ordered pairs of embeddings. The map \(\mu\)
+restricts to the diagonal, so \(r\) has value zero there and one on
+every unequal pair. Thus the displayed tests say exactly that
+\(rv=rw\) after scalar extension. Faithfulness gives the result over
+\(K\), since \(\Phi(rv)=(0,q(v))\).
+\end{proof}
+
+\begin{theorem}[Products of differences over the ground field]
+\label{thm:residual-generation}
+Assume in addition that \(2\ne0\) in \(K\). Write \(\tau\) for tensor
+exchange, \(d(x)=x\otimes1-1\otimes x\), and \((rC)^\pm\) for the
+two eigenspaces of \(\tau\) on \(rC\). Then
+\[
+ \begin{aligned}
+ (rC)^+&=\operatorname{span}_K\{d(x)d(y):x,y\in L\},\\
+ (rC)^-&=\operatorname{span}_K\{d(x)d(y)d(z):x,y,z\in L\},\\
+ rC&=(rC)^+\oplus(rC)^- .
+ \end{aligned}
+\]
+The first equality, with \(rC\) replaced by \(\ker\mu\), holds for
+any field extension in characteristic different from two.
+\end{theorem}
+\begin{proof}
+Each difference lies in \(\ker\mu\) and changes sign under exchange.
+Set \(s(x)=x\otimes1+1\otimes x\). The linear map
+\(w\mapsto w+\tau w-s(\mu(w))\) takes \(x\otimes y\) to
+\(-d(x)d(y)\) and takes a fixed element of \(\ker\mu\) to twice
+itself. This proves the first equality by linearity.
+
+Exchange preserves \(\ker\mu\) and fixes its unit \(r\), so \(rs(y)\)
+lies in the quadratic span. The identity
+\[
+ 2r(x\otimes y-y\otimes x)=d(x)\,rs(y)-d(y)\,rs(x)
+\]
+puts every projected alternating tensor in the cubic span. For
+\(\tau w=-w\) in \(rC\), use \(2w=r(w-\tau w)\) and expand \(w\)
+into pure tensors. Finally \((1\pm\tau)/2\) are complementary
+projectors on \(rC\).
+\end{proof}
 
 \section{Normal closure, conjugate boundaries, and codimension one}
 \label{sec:boundary}
@@ -4891,6 +4976,304 @@ fiber recipe \(a[F_1]+b[F_2]\) satisfies this certificate for every
 \(\alpha=a u_1+b u_2\). The metric and harmonic space in this calculation
 are specified by the proved Betti coordinates.
 
+\subsection{Split residuals and detection by linear maps}
+\label{subsec:residual-detection}
+
+We first give the ordered-pair analogue of
+Theorem~\ref{thm:residual-generation} in the Chow group itself.
+For this calculation replace \(\mathbf C\) in \(Z_I\) by any field
+and retain rational Chow coefficients. Write \(E_{ij}\) for the point
+\((i,j)\), with input \(i\) and output \(j\). In the next proposition,
+products are local intersections on the product scheme. In the point
+basis they multiply coefficients entry by entry.
+
+\begin{proposition}[Generation on a finite split scheme]
+\label{prop:split-residual}
+Let \(I\) be finite. The kernel of restriction to the diagonal is the
+smallest rational subspace containing all \(d_i=p_1^*[i]-p_2^*[i]\)
+and closed under local intersection. For distinct \(i,j\) one has
+\[
+ d_i d_j=-(E_{ij}+E_{ji}),\qquad
+ d_i^2d_j=E_{ji}-E_{ij},\qquad
+ E_{ij}=-\tfrac12(d_i d_j+d_i^2d_j).
+\]
+The kernel is zero for at most one sheet. If there are at least three
+sheets, the span of the \(d_i\) and all \(d_i d_j\) is strictly smaller
+than the kernel.
+\end{proposition}
+\begin{proof}
+At \((s,t)\) the coefficient of \(d_i\) is
+\(\one_{i=s}-\one_{i=t}\). Multiplying gives the formulas. The kernel
+is spanned by exactly the unequal point classes, and products of
+elements vanishing on the diagonal vanish there. For distinct \(i,j,k\)
+consider the functional on coefficients
+\[
+ c\longmapsto c_{ij}+c_{jk}+c_{ki}-c_{ji}-c_{kj}-c_{ik}.
+\]
+It kills each difference by telescoping and all quadratic products
+by symmetry. Its value on \(E_{ij}\) is one.
+\end{proof}
+
+We next ask when a measurement of a projected class suffices to
+recover an algebraic representative. In the application \(M\) is the
+image of a cycle map. The following criterion allows arbitrary linear
+measurements, including restrictions and evaluations on homology.
+
+\begin{proposition}[Detection and matching]
+\label{prop:exclusion}
+Let \(V,W\) be vector spaces over a field, \(P\in\End(V)\),
+\(E=\operatorname{im}P\), \(M\leq V\) and \(\ell:V\to W\) linear.
+Put \(B_\ell=E\cap\ker\ell\). Then
+\[
+ E\subseteq M
+ \quad\Longleftrightarrow\quad
+ \ell(E)\subseteq\ell(E\cap M)\quad\text{and}\quad B_\ell\subseteq M .
+\]
+If \(P^2=P\), then \(B_\ell=0\) precisely when for all \(x,y\in V\)
+\[
+ \ell(Px)=\ell(Py)\quad\Longleftrightarrow\quad
+ y-x\in\operatorname{im}(1-P).
+\]
+Suppose a monoid acts linearly by \(S_g\) commuting with \(P\) and the
+only stable subspaces of \(E\) are \(0,E\). If some \(x\in E\) has
+\(\ell(x)\ne0\), the family \(z\mapsto(\ell(S_gz))_g\) is injective
+on \(E\).
+\end{proposition}
+\begin{proof}
+If \(E\subseteq M\) both inclusions hold. Conversely, given \(x\in E\),
+match its reading by \(y\in E\cap M\). Then \(x-y\in B_\ell\subseteq M\).
+The requirement \(y\in E\) is what puts the difference in \(B_\ell\).
+For an idempotent, \(Px=Py\) precisely when
+\(y-x\in\ker P=\operatorname{im}(1-P)\). Thus the displayed equivalence
+is injectivity of \(\ell\) on \(E\). Finally the common kernel of the
+translated measurements in \(E\) is stable by the monoid law. The
+reading at the identity makes it proper, so it is zero.
+\end{proof}
+
+The symmetry hypothesis yields detection. To conclude \(E\subseteq M\)
+one must still match the entire family of readings in \(E\cap M\).
+
+\subsection{The graph of conjugation and a vanishing cycle}
+\label{subsec:quadric}
+
+Return to \(X=\mathbf P^1_{\mathbf C}\times\mathbf P^1_{\mathbf C}\)
+and use rational singular homology and cohomology of complex points.
+Let \(H=F_2\) be the horizontal ruling and \(V=F_1\) the vertical
+ruling through \((0,0)\). Put \(F=H\cup V\) and write \(S\) for the
+pullback of the scheme factor exchange on \(H^2(X)\). Set
+\[
+ P=\tfrac12(1-S),\qquad
+ \delta=u_2-u_1=\operatorname{cl}_{\mathrm{fib}}([H]-[V]).
+\]
+For a continuous self-map \(f\) of the projective line let \(t_f(z)\)
+be the coefficient of \(\eta\) in pullback along \(p\mapsto(p,f(p))\).
+We write \(t_\Delta\) for the identity graph and \(t_\Gamma\) for the
+graph \(\Gamma\) of complex conjugation \(c\). Since the projections
+of the graph are the identity and \(f\),
+\[
+ t_f(a u_1+b u_2)=a+(\deg f)b,\qquad
+ t_\Delta(a u_1+b u_2)=a+b,\qquad t_\Gamma(a u_1+b u_2)=a-b .
+\]
+The sign of \(c\) follows from inversion on the unit circle in the
+affine cover and naturality of the Mayer--Vietoris boundary.
+Exchange fixes the diagonal parametrization and precomposes the graph
+parametrization by \(c\). Hence \(t_\Delta S=t_\Delta\) and
+\(t_\Gamma S=-t_\Gamma\) directly on classes.
+
+These tests distinguish two geometric possibilities on the same toric
+surface. Each regular product circle torus in the affine coordinates
+lies in \(X\setminus F\simeq\mathbf C^2\), so every ambient degree-two
+class restricts to zero there. For the same Fubini--Study form
+\(\sigma\) on both factors, the graph is a Lagrangian sphere since
+\(\sigma+c^*\sigma=0\). This differential-form observation motivates
+the choice of test. The proof below only uses the graph pullback.
+
+\begin{theorem}[Local detection of the sign summand]
+\label{thm:quadric-sign}
+One has \(\operatorname{im}P\cap\ker t_\Gamma=0\). For every \(z\in H^2(X)\),
+\[
+ Pz=-\tfrac12 t_\Gamma(z)\delta
+ =\operatorname{cl}_{\mathrm{fib}}\!
+   \left(-\tfrac12 t_\Gamma(z)([H]-[V])\right).
+\]
+The unique lift of \(Pz\) to \(H^2_F(X)\) is
+\(-\tfrac12 t_\Gamma(z)(\tau_H-\tau_V)\), where \(\tau_H,\tau_V\)
+are the two fiber Thom classes extended to \(F\).
+\end{theorem}
+\begin{proof}
+We give a local proof of detection using the chart calculations before
+Corollary~\ref{cor:p1-product-h2-basis}. Suppose \(Sw=-w\) and \(w\)
+restricts to zero on the first chart of the cover obtained from the
+first factor. Injectivity from
+the opposite chart to the overlap gives zero on that chart too.
+Mayer--Vietoris then puts \(w\) in the image of the connecting map
+from the one-dimensional overlap \(H^1\). This image contains
+\(u_1\ne0\), which vanishes on both charts. Thus \(w=b u_1\). Since
+\(t_\Delta(w)=0\) by exchange and \(t_\Delta(u_1)=1\), we have \(b=0\).
+
+Now \(\delta\) is anti-invariant and restricts to the generator
+\(u_2|_{\mathrm{chart}}\) on the first chart. Subtracting a suitable
+multiple of \(\delta\) from any anti-invariant class gives zero by the
+preceding argument. Since \(t_\Gamma(\delta)=-2\), the graph detects
+this entire line. The indicated Chow class matches the reading
+\(t_\Gamma(Pz)=t_\Gamma(z)\) inside the line. Apply
+Proposition~\ref{prop:exclusion} with \(M=\operatorname{im}
+\operatorname{cl}_{\mathrm{fib}}\). Finally \(H^1\) and \(H^2\) of
+\(X\setminus F\) vanish, so forgetting support is an isomorphism by
+the exact sequence of the pair. The two Thom classes forget to
+\(u_2,u_1\), respectively.
+\end{proof}
+
+The Chow calculation also gives a comparison of projectors. Define
+\(S_{\mathrm{CH}}\) by exchanging the two basis classes in the Chow
+quotient, and put \(P_{\mathrm{CH}}=(1-S_{\mathrm{CH}})/2\).
+Checking on the two fibers gives
+\(\operatorname{cl}_{\mathrm{fib}} P_{\mathrm{CH}}=
+P\operatorname{cl}_{\mathrm{fib}}\). Thus the two mixed terms vanish.
+Here the Chow action uses the proved basis presentation.
+
+\paragraph{Two ordered pairs and two tensor coordinates.}
+On the two labels \(0,1\) let \(O=E_{01}+E_{10}\),
+\(A_-=E_{01}-E_{10}\), and let \(D_\Delta\) be local intersection
+with the diagonal. Encode the two tests by
+\[
+ B(z)=\begin{pmatrix}
+ t_\Delta(z)&-t_\Gamma(z)\\ t_\Gamma(z)&t_\Delta(z)
+ \end{pmatrix}.
+\]
+This map is injective by Corollary~\ref{cor:p1-product-h2-basis} and
+the two coordinate formulas. The graph identities give
+\[
+ D_\Delta B=B(1-P),\qquad (1-D_\Delta)B=BP .
+\]
+In particular both mixed compositions vanish. The residual part of
+the image is precisely \(\Q A_-\), whereas the full kernel of
+\(D_\Delta\) is \(\Q O\oplus\Q A_-\). With \(t_\Gamma(z)=1\) the
+residual is \(A_-\), and local self-intersection gives
+\(A_-\cdot A_-=O\). Under convolution the same matrices instead
+satisfy \(O^2=1\) and \(A_-^2=-1\).
+
+Take \(L/K=\mathbf C/\mathbf R\) in
+Proposition~\ref{prop:residual-detection}. Order the embeddings as
+the identity and complex conjugation. Evaluation at this pair
+identifies \(rC\) with \(\mathbf C\) over \(\mathbf R\), since the
+opposite value is its conjugate and \(r\) and \(a=i r=d(i)/2\)
+have values \(1,i\). Here scalar multiplication uses the first
+tensor factor. Reversal acts by conjugation. The rational linear map
+\(J_{\mathrm{pair}}:uO+vA_-\mapsto ur+va\) is therefore injective and
+respects reversal. Define
+\[
+ \mathcal F(z)=t_\Delta(z)(1-r)+t_\Gamma(z)a .
+\]
+We obtain a comparison with the original residual projector,
+\[
+ J_{\mathrm{pair}}\big((1-D_\Delta)B(z)\big)
+   =r\mathcal F(z)=\mathcal F(Pz)=t_\Gamma(z)a .
+\]
+Indeed \(r(1-r)=0\) and \(ra=a\). The equality \(a^2=-r\) shows why
+this linear comparison does not preserve local intersection.
+The choice of order and the graph tests specify the map.
+
+\paragraph{A family of quadrics.}
+Consider \(Q_t=\{x^2+y^2+z^2=tw^2\}\subset\mathbf P^3_{\mathbf C}\).
+Compare the pencil and exchange of rulings in
+\cite[Example~2.2]{JahnkeRadloff}, with the sign of the parameter
+reversed, and the surface reflection formula in
+\cite[(8.4)--(8.5)]{DolgachevReflections}. We compute the return map
+and the contraction separately, using a common identification at \(t=1\).
+
+Write \(t=s^2\). For \(s\ne0\) the matrix
+\[
+ B_s(x,y,z,w)=
+ \begin{pmatrix}sw+z&x-iy\\ x+iy&sw-z\end{pmatrix}
+\]
+has determinant zero exactly on \(Q_{s^2}\). For projective lines
+represented by columns \(p,b\), the equation \(B_s=pb^{\mathsf T}\)
+gives the Segre chart \(C_s:X\to Q_{s^2}\). The two lines through
+\([0:i:1:0]\) are \(x=\pm sw,\ y=iz\), coincident at zero.
+Along \(t=\exp(2\pi i u)\), \(0\le u\le1\), the lift starting at
+\(s=1\) ends at \(-1\). Substitution gives
+\(C_{-1}(p,b)=C_1(Jb,Jp)\) with \(J(z)=-1/z\). Each \(J\) has degree
+one, so the return on \(H^2\) is \(S\).
+
+For the contraction set \(M=pb^{\mathsf T}\), and let \(P_p\) be the
+Hermitian projection onto the first line. Define \(D_s:X\to Q_{s^2}\)
+by
+\[
+ N=M+(s-1)\operatorname{tr}(M)P_p,\qquad
+ B_s(x,y,z,w)=N,\qquad w=\tfrac12\operatorname{tr}(M).
+\]
+The last equation defines \(w\) even at zero. The trace of \(N\) is
+\(s\operatorname{tr}(M)\) and its image lies in the first line.
+These formulas are homogeneous in the representatives and continuous
+in local coordinates. At \(s=1\) they give \(C_1\). For \(s\ne0\)
+one recovers \(p\) as the image of \(N\), then \(M\) from \(p,N,w\),
+so \(D_s\) is a homeomorphism. At zero the same recovery works away
+from the vertex. Indeed a nonzero rank-one \(N\) determines \(p\),
+and \(M=N+2wP_p\) has trace \(2w\). The condition \(N=0\) is precisely
+\(b=\bar p\) projectively. Thus \(q=D_0\) induces a homeomorphism
+\(X/\Gamma\simeq Q_0\) by compactness. For real \(s\ne0\), on the graph,
+\(N=s\operatorname{tr}(M)P_p\). In the chart \(w=1\) this parametrizes
+the real sphere of radius \(|s|\), since the Hermitian rank-one
+projections of trace one are parametrized by the unit two-sphere.
+The sphere contracts to the vertex.
+
+\begin{theorem}[The specialization kernel]
+\label{thm:quadric-kernel}
+Let \(\mathrm{sp}=q_*:H_2(X)\to H_2(Q_0)\), let \(T\) denote the
+return on \(H_2(X)\), and orient \(\Gamma\) by its first projection.
+Write \([H],[V]\) also for the homology classes of the two sections,
+and let \(R:H^2(X)\simeq H_2(X)\) send \(u_1,u_2\) to \([V],[H]\),
+respectively. Then
+\[
+ \begin{aligned}
+ \gamma&=[\Gamma]=[H]-[V], & \langle\delta,\gamma\rangle&=-2,\\
+ T x&=x+\langle\delta,x\rangle\gamma, & T^*z&=z+t_\Gamma(z)\delta,\\
+ \ker\mathrm{sp}&=\Q\gamma=\operatorname{im}(1-T),&
+ \operatorname{im}q^*&=\ker t_\Gamma=\ker(1-S).
+ \end{aligned}
+\]
+Moreover
+\[
+ \mathrm{sp}(Rz)=t_\Delta(z)\,\mathrm{sp}([V]),\qquad
+ \mathrm{sp}([V])=\mathrm{sp}([H])\ne0,\qquad
+ \mathrm{sp}(Rz)=0\ \Longleftrightarrow\ r\mathcal F(z)=\mathcal F(z).
+\]
+\end{theorem}
+\begin{proof}
+Evaluation on \(u_1,u_2\) gives the two coordinate vectors for
+\([H],[V]\), and \((1,-1)\) for \(\gamma\). By
+Corollary~\ref{cor:p1-product-h2-basis} and rational cohomology--homology
+duality these evaluations determine the homology classes and justify
+the isomorphism \(R\). Substituting the coordinates into the exchange
+formula gives \(T^*=S\) in the displayed form. Naturality of evaluation
+gives the reflection on homology, so \(T\gamma=-\gamma\) and
+\(\operatorname{im}(1-T)=\Q\gamma\).
+
+The restriction of \(q^*w\) to \(\Gamma\) vanishes. Conversely if
+\(t_\Gamma(z)=0\), then \(z\) restricts to zero on a neighborhood
+\(U\) of the graph. In sphere coordinates exclude the antipode of
+\(c(p)\) in the second factor and use normalized straight-line
+interpolation to \(c(p)\). Lift \(z\) to \(H^2(X,U)\). Excision of
+\(\Gamma\) and of its image in the quotient identifies this relative
+group with \(H^2(Q_0,q(U))\), since \(q\) is a homeomorphism off the
+collapsed set. Forgetting the relative condition proves descent.
+The coordinate formulas give \(\ker t_\Gamma=\ker(1-S)\).
+
+Since \(q\) contracts the graph, the two sections have equal images.
+The descending class \(u_1+u_2\) evaluates to one on \([V]\), proving
+that their common image is nonzero. Expanding \(Rz\) proves the
+specialization formula and the kernel equality. Finally
+\((1-r)\mathcal F(z)=t_\Delta(z)(1-r)\) with \(1-r\ne0\).
+\end{proof}
+
+Thus the graph detects exactly the direction killed by specialization.
+When \(\mathrm{sp}(Rz)=0\), one has \(Pz=z\), so
+Theorem~\ref{thm:quadric-sign} gives a representative on the smooth
+fiber. The calculation of this singular homology kernel
+requires neither surjectivity of \(q_*\) nor a
+specialization map on Chow groups.
+
 \section{Residual realization and coverage}
 \label{sec:coverage}
 
@@ -5029,6 +5412,12 @@ basis of actual rational singular degree-two cohomology. The two fiber
 bases determine a Chow--Betti equivalence agreeing with the supported
 classes on the generators. Naturality for arbitrary divisors remains
 open.
+On the quadric, graph restriction detects the sign summand and
+the difference of the two rulings matches its readings. The local
+argument of Theorem~\ref{thm:quadric-sign} avoids a spanning theorem
+for the ambient cohomology. In general,
+Proposition~\ref{prop:exclusion} separates matching the measurements
+from realizing classes in their common kernel.
 The class-dependent witness for an arbitrary smooth
 projective variety remains the central geometric gap.
 
@@ -8314,6 +8703,64 @@ Supported product fiber Betti classes &
 \leanpath{ProjectiveLineProductFiberSupportedClass.forget_firstSupportedClass};
 \leanpath{ProjectiveLineProductFiberSupportedClass.forget_secondSupportedClass}\newline
 \leanpath{Realization/Betti/ProjectiveLineProductFiberSupportedClass.lean}\\
+Full residual and unequal pairs &
+\leanpath{GaloisResidual.offEquiv};
+\leanpath{GaloisResidual.off_ext_iff}\newline
+\leanpath{research/GaloisResidual/GaloisResidual/OffDiagonal.lean}\\
+Reversal and products of differences &
+\leanpath{GaloisResidual.quadratic_iff};
+\leanpath{GaloisResidual.cubic_iff};
+\leanpath{GaloisResidual.residual_generation};
+\leanpath{GaloisResidual.residual_disjoint}\newline
+\leanpath{research/GaloisResidual/GaloisResidual/Quadratic.lean};
+\leanpath{research/GaloisResidual/GaloisResidual/Cubic.lean}\\
+Ordered point reconstruction &
+\leanpath{SplitResidualProbes.reconstruct};
+\leanpath{SplitResidualProbes.degree_two_lt_residual}\newline
+\leanpath{Realization/Chow/Examples/SplitResidualProbes.lean}\\
+Detection and matching &
+\leanpath{ResidualExclusion.realization_iff};
+\leanpath{ResidualExclusion.equal_outputs};
+\leanpath{ResidualExclusion.orbit_separates}\newline
+\leanpath{research/GaloisResidual/GaloisResidual/Exclusion.lean}\\
+Graph tests and ruling support &
+\leanpath{ProjectiveLineProductGraph.circleProduct_pullback_zero};
+\leanpath{ProjectiveLineProductGraph.diagonal_kernel_lift}\newline
+\leanpath{Realization/Betti/ProjectiveLineProductConjugateGraph.lean}\\
+Exchange on the Chow quotient &
+\leanpath{QuadricReflection.chow_square};
+\leanpath{QuadricReflection.mixed_zero}\newline
+\leanpath{Realization/Betti/QuadricReflection.lean}\\
+Local sign calculation &
+\leanpath{QuadricResidualSupport.anti_formula};
+\leanpath{QuadricResidualProbe.chow}\newline
+\leanpath{Realization/Betti/QuadricResidualSupport.lean};
+\leanpath{Realization/Betti/QuadricResidualProbe.lean}\\
+Ordered pairs and the graph &
+\leanpath{QuadricComparison.mixed_zero};
+\leanpath{QuadricResidualPairs.normalized_test_generates}\newline
+\leanpath{Realization/Betti/QuadricComparison.lean};
+\leanpath{Realization/Betti/QuadricResidualPairs.lean}\\
+Comparison with the tensor projector &
+\leanpath{GaloisResidual.graph_residual};
+\leanpath{GaloisResidual.graph_pair_square};
+\leanpath{GaloisResidual.products_differ}\newline
+\leanpath{research/GaloisResidual/GaloisResidual/Graph.lean}\\
+Return and specialization &
+\leanpath{QuadricMonodromy.monodromy_eq_swap};
+\leanpath{QuadricSpecialization.cone_image};
+\leanpath{QuadricSpecialization.sp_kernel}\newline
+\leanpath{Realization/Betti/QuadricMonodromy.lean};
+\leanpath{Realization/Betti/QuadricSpecialization.lean}\\
+Shrinking sphere and supported lift &
+\leanpath{QuadricVanishingCycle.geometric_kernel};
+\leanpath{QuadricVanishingCycle.supported_unique}\newline
+\leanpath{Realization/Betti/QuadricVanishingCycle.lean}\\
+Algebraicity of the sign summand &
+\leanpath{GaloisResidual.graph_exclusion};
+\leanpath{GaloisResidual.sign_algebraic};
+\leanpath{GaloisResidual.vanishing_iff}\newline
+\leanpath{research/GaloisResidual/GaloisResidual/Comparison.lean}\\
 Graph-projector equivalence &
 \leanpath{rationalHodgeConjectureAt_iff_everyHodgeClassHasGraphProjectorLift}\newline
 \leanpath{Realization/Chow/TateGraphProjector.lean}\\
@@ -9995,8 +10442,18 @@ Section~\ref{subsec:hodge-zero-adapters} uses an independent package,
 \leanpath{research/HodgeHAdapters}, adapted from the
 \href{https://github.com/what-social-construct/galois-obstruction-theory/tree/2563b3854cf5b97b69be9619be5431564057ded1/research/HodgeDiagonal}{degree-zero sources at \texttt{2563b38}}.
 Only this package requires the GRH library \cite{GrhSupportedHodge}.
-Neither package imports the Galois project, and the main Hodge library
-does not import the degree-zero package.
+The main library and the degree-zero adapters build independently of
+the Galois checkout. A third, optional package,
+\leanpath{research/GaloisResidual}, imports the collision decomposition
+from \cite{GaloisObstructionTheory} at revision \texttt{70f1621}.
+The declaration \leanpath{finiteSeparableCollisionProductEquiv}
+supplies \(\Phi\) in Section~\ref{subsec:full-residual}. The companion
+indicator and field-pair lemmas identify its two coordinates, and
+\leanpath{ProjectorReadout.projector_eq_iff_sub_mem_complement}
+supplies the equal-output criterion in Proposition~\ref{prop:exclusion}.
+Section~\ref{subsec:quadric} uses this package to compare the graph
+tests with the tensor idempotent. The split Chow calculation and the
+topological contraction build within Hodge independently of this import.
 
 The finite cellular cochain, Laplacian, and isometric-transport modules are
 adapted from the mathematical core of \emph{Homotopical Encryption}, revision

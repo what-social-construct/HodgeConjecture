@@ -150,9 +150,10 @@ It leaves surjectivity onto all of $H_2(Q_0)$ unasserted.
 ## What the comparison with Galois gives
 
 We use the comparison square from *Galois Obstruction Theory*, section 4,
-`eq:projector-comparison`, at local revision
-`bacc9435aef78f99a1a4eb1ddfed3e43c29dbb31`.
-The Hodge code has no dependency on the other checkout.
+`eq:projector-comparison`, at [published revision `70f1621`](https://github.com/what-social-construct/galois-obstruction-theory/tree/70f1621df8f5f4e40dd891aaa5901a232b53ca24/manuscript/04-realization-comparisons).
+The proofs in this note build without the other checkout. The later
+[0075](0075-residual-probes.md) imports the decomposition directly in
+a separate package.
 [InvolutionSplitting.comparison_iff](../../HodgeConjecture/LinearAlgebra/InvolutionSplitting.lean)
 proves for any rational vector spaces, idempotents $P,P'$ and linear map
 $L$ that

@@ -15,6 +15,9 @@ representations. The [clopen comparisons](working/0005-semantic-parity-cleanup.m
 and [independent HodgeH package](HodgeHAdapters/README.md) have separate
 verification records. The [source ledger](SOURCE_LEDGER.md#galois-obstruction-theory-and-the-clopen-comparison)
 identifies the Galois manuscript, adapted proofs and build dependencies.
+The [optional Galois residual package](GaloisResidual/README.md) imports
+the companion decomposition directly. [0075](working/0075-residual-probes.md)
+records the exclusion criterion and the limits of the comparison.
 
 The [Axiom Stacks audit](working/0019-axiom-stacks-reuse-audit.md)
 compares upstream objects and proof costs with this library.

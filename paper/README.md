@@ -23,6 +23,16 @@ why swapping the two Betti outputs fails. Appendix A proves the localization ste
 [degree-zero HodgeH package](../research/HodgeHAdapters/README.md) from the
 [mathematical and software sources](../research/SOURCE_LEDGER.md#galois-obstruction-theory-and-the-clopen-comparison).
 
+Section 2.4 constructs the full residual and proves generation by
+quadratic and cubic products of differences. Section 5.2 gives the split
+Chow calculation and the criterion for detection and matching.
+Section 5.3 follows the [graph of conjugation](../research/working/0073-lagrangian-rulings.md)
+from the local sign calculation in Theorem 5.8 to the
+[quadric specialization kernel](../research/working/0074-quadric-specialization.md)
+in Theorem 5.9. The [parity table](../research/working/0005-semantic-parity-cleanup.md#residual-generation-and-quadric-specialization)
+links these results to the [optional Galois import](../research/GaloisResidual/README.md)
+and its separate checks.
+
 The target section includes finite harmonic class certificates and their
 normalized-descent corollary. The realization section retains the actual
 product fiber Chow--Betti equivalence and its harmonic coordinate control.

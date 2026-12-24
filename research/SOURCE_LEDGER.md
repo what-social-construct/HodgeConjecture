@@ -20,14 +20,39 @@ graph/action and coverage problems; see `working/0016-source-input-packages.md`.
 ## Galois Obstruction Theory and the clopen comparison
 
 The 2026-12-22 review distinguishes the [companion manuscript](https://github.com/what-social-construct/galois-obstruction-theory/blob/70f1621df8f5f4e40dd891aaa5901a232b53ca24/galois-obstruction-theory.pdf)
-at `70f1621` from the earlier source exports. Neither Hodge package
-requires the Galois project at build time.
+at `70f1621` from the earlier source exports. The main Hodge library and the
+degree-zero adapters build without the Galois project. The separate
+[GaloisResidual package](GaloisResidual/README.md) added on 2026-12-23
+uses the local checkout directly.
 
 | Source | Use in the Hodge manuscript | Dependency and hypotheses |
 | --- | --- | --- |
 | [§1, intrinsic decomposition](https://github.com/what-social-construct/galois-obstruction-theory/blob/70f1621df8f5f4e40dd891aaa5901a232b53ca24/manuscript/01-intrinsic-decomposition/section.tex) and §§2–4 | Section 1 introduces the collision diagram, extension across the boundary, and the comparison of projector actions. Section 2 marks a sheet. | Conceptual source. The relative diagonal is clopen for a separated unramified map. A prescribed residual realization and an idempotent extension still need their own proofs. |
 | [§4.4, Realizations 4.4.1–2 and the gluing formula](https://github.com/what-social-construct/galois-obstruction-theory/blob/70f1621df8f5f4e40dd891aaa5901a232b53ca24/manuscript/04-realization-comparisons/section.tex#L453-L546) | Theorem 1.9 and Proposition 1.10. The [exact declarations and checks](working/0070-clopen-chow.md) are at `0852129`, `a99a521` and `947afc8`. | Local proofs using [SP110](#actual-chow-localization-sp110-2026-10-13) and Mayer–Vietoris. The Chow theorem uses a Noetherian scheme with any dimension function. Over ℂ Betti restriction splits independently. Gluing uses supplied component maps. The companion's finite split example is not an input. |
 | [Earlier degree-zero sources](https://github.com/what-social-construct/galois-obstruction-theory/tree/2563b3854cf5b97b69be9619be5431564057ded1/research/HodgeDiagonal) and [GRH](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge) | Appendix C.4 describes evaluation, the support kernel and symbol normalization. See the [verification of `83cc782` recorded at `72773bc`](HodgeHAdapters/BUILD_RECORD.md). | The independent [adapter package](HodgeHAdapters/README.md) exports six generic modules adapted from `2563b38` and builds against GRH `72fead1`. The affine and represented kernel results require formal unramifiedness and the latter needs the representation square. The empty symbol uses only a field. The main library imports neither package. |
+
+The [residual calculation](working/0075-residual-probes.md) imports
+`GaloisObstructionTheory.Hodge.Collision` modules at
+`70f1621df8f5f4e40dd891aaa5901a232b53ca24`. The finite separable
+product equivalence `finiteSeparableCollisionProductEquiv` identifies
+tensor multiplication and the residual quotient. The indicator formula
+`collisionPairEvaluation_diagonalIdempotent` and the field-pair
+extensionality lemma `SupportedDiagonalFunctions.ext_fieldPairs`
+identify both restrictions. `ProjectorReadout.equalPairsEquiv` applies
+to linear maps, and `projector_eq_iff_sub_mem_complement` requires an
+idempotent. These are direct inputs to this optional calculation.
+The decomposition into quadratic and cubic spans assumes two is
+invertible in the base field. Neither the clopen comparison in the
+manuscript nor the main Hodge proof imports this package.
+
+Sections 2.4, 5.2 and 5.3 use this comparison. The
+[parity table](working/0005-semantic-parity-cleanup.md#residual-generation-and-quadric-specialization)
+lists the proof inputs for each statement. For the pencil and exchange
+of rulings in §5.3 see [Jahnke and Radloff, Example 2.2](https://arxiv.org/pdf/math/0601769#page=4)
+with the parameter sign reversed. For the sign of the reflection on a
+surface see [Dolgachev, (8.4)–(8.5)](https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/reflections08.pdf#page=43).
+These references provide context. The [explicit contraction and return](working/0074-quadric-specialization.md)
+are proved directly in Lean.
 
 [Proof adaptations](#galois-coefficient-descent-and-harmonic-transport-source-copies)
 for tensor descent and harmonic transport are separate from these comparisons.
