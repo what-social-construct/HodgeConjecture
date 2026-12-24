@@ -90,6 +90,10 @@ coverage already asks for $E\subseteq A$.
 
 ### Transpose on the toric variety
 
+[The toric support calculation](TORIC_RESIDUES.md) explains the
+four-label smoothness obstruction, the transfer test on projected residues
+and what survives under an equivariant refinement.
+
 The [toric involution](../HodgeConjecture/Geometry/DiagonalTranspose.lean)
 $\tau$ comes from $(n,m)\mapsto(n,-m)$ on the graded semigroup. It
 exchanges $X_{ij}$ and $X_{ji}$. If an irreducible locus $Z$ contains
