@@ -10,7 +10,7 @@ import audit
 ROOT = Path(__file__).resolve().parent
 HODGE = ROOT.parents[1]
 GALOIS = HODGE.parent / "galois-obstruction-theory"
-REV = "bacc9435aef78f99a1a4eb1ddfed3e43c29dbb31"
+REV = "70f1621df8f5f4e40dd891aaa5901a232b53ca24"
 LOCAL = [
     "Realization/Betti/QuadricResidualSupport",
     "Realization/Betti/QuadricResidualProbe",
