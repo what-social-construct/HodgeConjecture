@@ -1,0 +1,15 @@
+name = "hodge-galois-residual"
+version = "0.1.0"
+defaultTargets = ["GaloisResidual"]
+packagesDir = "../../.lake/packages"
+
+[[require]]
+name = "hodge-conjecture"
+path = "../.."
+
+[[require]]
+name = "galois-obstruction-theory"
+path = "../../../galois-obstruction-theory"
+
+[[lean_lib]]
+name = "GaloisResidual"

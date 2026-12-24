@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
 
+.PHONY: build-galois-residual check-galois-residual
 .PHONY: build-quadric-specialization check-quadric-specialization
 .PHONY: build-clopen-chow check-clopen-chow build-ambient-cycle-class check-ambient-cycle-class
 .PHONY: build-p1-square-fiber check-p1-square-fiber
@@ -90,6 +91,7 @@ help:
 	@echo "build-projective-line-product  Actual P1 square geometry, fiber supports and Betti classes"
 	@echo "build-projective-line-product-fibers  Actual P1 square Chow fibers and supported Betti classes"
 	@echo "build-projective-line-product-chow-realization  Actual P1 square Chow-to-Betti map"
+	@echo "build-galois-residual  Optional local Galois decomposition and residual probes"
 	@echo "build-quadric-specialization  Quadric degeneration and the two ruling classes"
 	@echo "build-circle-orientation  Actual positive cycle and generator pairing"
 	@echo "build-projective-line-period-comparison  Actual boundary periods and ordinary cycle maps"
@@ -138,6 +140,7 @@ help:
 	@echo "check-projective-line-product  Focused P1 square build and axiom audit"
 	@echo "check-projective-line-product-fibers  Focused fiber Chow/Betti build and axiom audit"
 	@echo "check-projective-line-product-chow-realization  Focused product Chow-to-Betti map and axiom audit"
+	@echo "check-galois-residual  Verify the Galois import, residual generation and exclusion"
 	@echo "check-quadric-specialization  Vanishing cycle, comparison squares and axiom audit"
 	@echo "check-circle-orientation  Native connecting representatives and positive-loop pairing"
 	@echo "check-projective-line-period-comparison  Tensor extension, actual periods and ordinary Chow square"
@@ -324,6 +327,9 @@ build-projective-line-product-chow-realization:
 	  HodgeConjecture.Cycles.ProjectiveLineProductZeroCarriersDistinct \
 	  HodgeConjecture.Cycles.ProjectiveLineProductFiberChowIndependence \
 	  HodgeConjecture.Realization.Betti.ProjectiveLineProductConjugateGraph
+
+build-galois-residual:
+	$(PYTHON) research/GaloisResidual/check.py --build-only
 
 build-quadric-specialization:
 	$(LAKE) build HodgeConjecture.Realization.Betti.QuadricVanishingCycle
@@ -518,6 +524,9 @@ check-projective-line-product-fibers: check-layers build-projective-line-product
 
 check-projective-line-product-chow-realization: check-layers build-projective-line-product-chow-realization
 	$(LAKE) env lean research/ProjectiveLineProductChowRealizationVerification.lean
+
+check-galois-residual: check-layers
+	$(PYTHON) research/GaloisResidual/check.py
 
 check-quadric-specialization: check-layers build-quadric-specialization
 	$(LAKE) env lean research/QuadricSpecializationVerification.lean
