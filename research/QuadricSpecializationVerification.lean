@@ -1,6 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.Betti.QuadricVanishingCycle
+public import HodgeConjecture.Realization.Betti.QuadricRulingTransport
 public import Lean.Util.CollectAxioms
 
 /-!
@@ -47,6 +48,33 @@ example : QuadricCollision.off * QuadricCollision.off = 1 ∧
     QuadricCollision.select QuadricCollision.off = 0 ∧
     QuadricCollision.off ∉ LinearMap.range QuadricComparison.tests :=
   ⟨QuadricCollision.off_square, QuadricCollision.select_off, QuadricComparison.off_not_in_range⟩
+
+/- Transport acts on nonzero raw cycles and Thom lifts. Algebraicity
+is established separately by passing to the ordinary Chow quotient. -/
+open QuadricRulingRepresentatives QuadricRulingTransport QuadricRulingPush
+  QuadricSheetExchange ProjectiveLineProductChowFiberRealization in
+example (x : QuadricCollision.Pairs) :
+    cycle (exchange x) = cyclePush (cycle x) ∧
+    lift (exchange x) = swapSupported (lift x) ∧
+    ordinaryChowCycleClass (chow x) = betti x :=
+  ⟨cycle_exchange x, lift_exchange x, QuadricRulingRepresentatives.chow_square x⟩
+
+open QuadricRulingRepresentatives QuadricRulingTransport SplitResidualProbes in
+example :
+    test pointMap (betti (cubic ℂ false true)) = -2 ∧
+    sp (rulings (betti (cubic ℂ false true))) = 0 ∧
+    sp (rulings (betti (quadratic ℂ false true))) ≠ 0 :=
+  ⟨cubic_graph_test,cubic_specialization.2,quadratic_specialization⟩
+
+open QuadricRulingRepresentatives QuadricRulingTransport in
+example (x : Plane) : fromGraphs (betti x.val) = x.val :=
+  (fromGraphs_betti x.val).trans ((QuadricResidualPairs.residual_fixed_iff _).mpr x.property)
+
+open QuadricRulingRepresentatives QuadricRulingTransport in
+example (z : ProductH2) :
+    betti (fromGraphs z) = z ∧
+    cycle (fromGraphs z) = ProjectiveLineProductFiberPairedWitness.fiberCycle z :=
+  ⟨realize_fromGraphs z, cycle_fromGraphs z⟩
 
 end
 
@@ -488,7 +516,116 @@ run_cmd do
       `HodgeConjecture.QuadricVanishingCycle.chow_iff,
       `HodgeConjecture.QuadricVanishingCycle.chow_unique,
       `HodgeConjecture.QuadricVanishingCycle.supported_unique,
-      `HodgeConjecture.QuadricVanishingCycle.graph_detects] do
+      `HodgeConjecture.QuadricVanishingCycle.graph_detects,
+      `HodgeConjecture.QuadricRulingPush.map_firstFiber,
+      `HodgeConjecture.QuadricRulingPush.map_secondFiber,
+      `HodgeConjecture.QuadricRulingPush.image_first,
+      `HodgeConjecture.QuadricRulingPush.image_second,
+      `HodgeConjecture.QuadricRulingPush.degree,
+      `HodgeConjecture.QuadricRulingPush.push_firstCycle,
+      `HodgeConjecture.QuadricRulingPush.push_secondCycle,
+      `HodgeConjecture.QuadricRulingPush.RulingCycles,
+      `HodgeConjecture.QuadricRulingPush.cyclePush,
+      `HodgeConjecture.QuadricRulingPush.cycleSection,
+      `HodgeConjecture.QuadricRulingPush.class_cycleSection,
+      `HodgeConjecture.QuadricRulingPush.cycleSection_injective,
+      `HodgeConjecture.QuadricRulingPush.push_cycleSection,
+      `HodgeConjecture.QuadricRulingPush.cycleSection_coordinates,
+      `HodgeConjecture.QuadricRulingPush.push_fiberCycle,
+      `HodgeConjecture.QuadricRulingPush.push,
+      `HodgeConjecture.QuadricRulingPush.class_cyclePush,
+      `HodgeConjecture.QuadricRulingPush.push_section,
+      `HodgeConjecture.QuadricRulingPush.push_first,
+      `HodgeConjecture.QuadricRulingPush.push_second,
+      `HodgeConjecture.QuadricRulingPush.push_eq_swapChow,
+      `HodgeConjecture.QuadricRulingPush.realize_push,
+      `HodgeConjecture.QuadricSheetExchange.range_residual_eq,
+      `HodgeConjecture.QuadricSheetExchange.reversePair_eq_reverseMap,
+      `HodgeConjecture.QuadricSheetExchange.exchange,
+      `HodgeConjecture.QuadricSheetExchange.exchange_entries,
+      `HodgeConjecture.QuadricSheetExchange.exchange_convolution,
+      `HodgeConjecture.QuadricSheetExchange.exchange_involutive,
+      `HodgeConjecture.QuadricSheetExchange.exchange_residual,
+      `HodgeConjecture.QuadricSheetExchange.exchange_eq_reversePair,
+      `HodgeConjecture.QuadricSheetExchange.exchange_ne_reversePair,
+      `HodgeConjecture.QuadricSheetExchange.off_eq_edges,
+      `HodgeConjecture.QuadricSheetExchange.quadratic_eq_neg_off,
+      `HodgeConjecture.QuadricSheetExchange.cubic_eq_neg_alt,
+      `HodgeConjecture.QuadricRulingRepresentatives.Plane,
+      `HodgeConjecture.QuadricRulingRepresentatives.Sheets,
+      `HodgeConjecture.QuadricRulingRepresentatives.Supported,
+      `HodgeConjecture.QuadricRulingRepresentatives.source,
+      `HodgeConjecture.QuadricRulingRepresentatives.graphPush,
+      `HodgeConjecture.QuadricRulingRepresentatives.source_apply,
+      `HodgeConjecture.QuadricRulingRepresentatives.graphPush_entries,
+      `HodgeConjecture.QuadricRulingRepresentatives.graphPush_source,
+      `HodgeConjecture.QuadricRulingRepresentatives.source_graphPush,
+      `HodgeConjecture.QuadricRulingRepresentatives.graphPush_mem,
+      `HodgeConjecture.QuadricRulingRepresentatives.sourceEquiv,
+      `HodgeConjecture.QuadricRulingRepresentatives.twoCoordinates,
+      `HodgeConjecture.QuadricRulingRepresentatives.coefficients,
+      `HodgeConjecture.QuadricRulingRepresentatives.coefficients_apply,
+      `HodgeConjecture.QuadricRulingRepresentatives.coefficients_reverse,
+      `HodgeConjecture.QuadricRulingRepresentatives.chow,
+      `HodgeConjecture.QuadricRulingRepresentatives.lift,
+      `HodgeConjecture.QuadricRulingRepresentatives.betti,
+      `HodgeConjecture.QuadricRulingRepresentatives.betti_transfer,
+      `HodgeConjecture.QuadricRulingRepresentatives.betti_apply,
+      `HodgeConjecture.QuadricRulingRepresentatives.chow_square,
+      `HodgeConjecture.QuadricRulingRepresentatives.supported_square,
+      `HodgeConjecture.QuadricRulingRepresentatives.chow_reverse,
+      `HodgeConjecture.QuadricRulingRepresentatives.lift_apply,
+      `HodgeConjecture.QuadricRulingRepresentatives.lift_reverse,
+      `HodgeConjecture.QuadricRulingRepresentatives.betti_reverse,
+      `HodgeConjecture.QuadricRulingRepresentatives.chowEquiv,
+      `HodgeConjecture.QuadricRulingRepresentatives.chowEquiv_apply,
+      `HodgeConjecture.QuadricRulingRepresentatives.bettiEquiv,
+      `HodgeConjecture.QuadricRulingRepresentatives.bettiEquiv_apply,
+      `HodgeConjecture.QuadricRulingRepresentatives.forget_lift_equiv,
+      `HodgeConjecture.QuadricRulingRepresentatives.liftEquiv,
+      `HodgeConjecture.QuadricRulingRepresentatives.liftEquiv_apply,
+      `HodgeConjecture.QuadricRulingRepresentatives.recover_chow,
+      `HodgeConjecture.QuadricRulingRepresentatives.recover_betti,
+      `HodgeConjecture.QuadricRulingRepresentatives.recover_lift,
+      `HodgeConjecture.QuadricRulingRepresentatives.chow_unique,
+      `HodgeConjecture.QuadricRulingRepresentatives.supported_unique,
+      `HodgeConjecture.QuadricRulingTransport.cycle,
+      `HodgeConjecture.QuadricRulingTransport.cycle_class,
+      `HodgeConjecture.QuadricRulingTransport.coordinates_betti,
+      `HodgeConjecture.QuadricRulingTransport.cycle_betti,
+      `HodgeConjecture.QuadricRulingTransport.coefficients_exchange,
+      `HodgeConjecture.QuadricRulingTransport.cycle_exchange,
+      `HodgeConjecture.QuadricRulingTransport.chow_exchange,
+      `HodgeConjecture.QuadricRulingTransport.lift_exchange,
+      `HodgeConjecture.QuadricRulingTransport.betti_exchange,
+      `HodgeConjecture.QuadricRulingTransport.cycle_unique,
+      `HodgeConjecture.QuadricRulingTransport.covers,
+      `HodgeConjecture.QuadricRulingTransport.zero_obstruction,
+      `HodgeConjecture.QuadricRulingTransport.vanishes,
+      `HodgeConjecture.QuadricRulingTransport.lift_edges,
+      `HodgeConjecture.QuadricRulingTransport.chow_edges,
+      `HodgeConjecture.QuadricRulingTransport.coefficients_off,
+      `HodgeConjecture.QuadricRulingTransport.coefficients_alt,
+      `HodgeConjecture.QuadricRulingTransport.betti_off,
+      `HodgeConjecture.QuadricRulingTransport.betti_alt,
+      `HodgeConjecture.QuadricRulingTransport.chow_quadratic,
+      `HodgeConjecture.QuadricRulingTransport.lift_quadratic,
+      `HodgeConjecture.QuadricRulingTransport.chow_cubic,
+      `HodgeConjecture.QuadricRulingTransport.lift_cubic,
+      `HodgeConjecture.QuadricRulingTransport.betti_cubic,
+      `HodgeConjecture.QuadricRulingTransport.betti_quadratic,
+      `HodgeConjecture.QuadricRulingTransport.cubic_graph_test,
+      `HodgeConjecture.QuadricRulingTransport.cubic_vanishing_cycle,
+      `HodgeConjecture.QuadricRulingTransport.cubic_specialization,
+      `HodgeConjecture.QuadricRulingTransport.quadratic_specialization,
+      `HodgeConjecture.QuadricRulingTransport.specialization_iff_alternating,
+      `HodgeConjecture.QuadricRulingTransport.betti_graph_residual,
+      `HodgeConjecture.QuadricRulingTransport.fromGraphs,
+      `HodgeConjecture.QuadricRulingTransport.fromGraphs_mem,
+      `HodgeConjecture.QuadricRulingTransport.fromGraphs_coefficients,
+      `HodgeConjecture.QuadricRulingTransport.realize_fromGraphs,
+      `HodgeConjecture.QuadricRulingTransport.fromGraphs_betti,
+      `HodgeConjecture.QuadricRulingTransport.cycle_fromGraphs] do
     unless (env.find? declaration).isSome do
       throwError "Missing declaration {declaration}"
     let axioms ← Lean.collectAxioms declaration

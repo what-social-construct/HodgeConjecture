@@ -14,6 +14,10 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0076-quadric-ruling-transport.md](0076-quadric-ruling-transport.md) identifies
+  the full two-sheet residual plane with divisor Chow, supported cohomology
+  and absolute cohomology on the quadric. It computes transport on raw
+  cycles and the two graph readings needed for the inverse.
 - [0075-residual-probes.md](0075-residual-probes.md) constructs the full
   off-diagonal space in an optional package importing the Galois project,
   proves generation by difference products and gives an operator criterion

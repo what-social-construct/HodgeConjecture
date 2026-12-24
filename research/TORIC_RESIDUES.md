@@ -328,6 +328,180 @@ If the excluded sign varies with the locus, proportional edge images
 still agree up to sign (`edge_eq_or_neg_of_proportional`). Excluding the
 negative sign alone leaves the symmetric quadratic obstruction open.
 
+## Galois sheets and the symmetric obstruction
+
+Write $I=G/U$ for the full sheet set and $\rho(g)i=gi$. This action is
+transitive even when the unequal pairs have several orbits. The
+[Artin motive comparison in *Galois Obstruction Theory*](https://github.com/what-social-construct/galois-obstruction-theory/blob/3f2cc89352b78e6843ae6d16a0036519621944ff/manuscript/04-realization-comparisons/section.tex#L623-L644)
+uses simultaneous permutation of both labels. The
+[residual generation theorem](https://github.com/what-social-construct/galois-obstruction-theory/blob/3f2cc89352b78e6843ae6d16a0036519621944ff/manuscript/04-realization-comparisons/section.tex#L217-L254)
+uses exchange of factors. Here the permutation sends $(i,j)$ to
+$(gi,gj)$, transpose sends it to $(j,i)$, and the sign change at $i$
+negates the quadratic probe. These three operations have different roles.
+
+**Geometric exclusion.** A nonempty irreducible locus stable under
+transitive relabeling meets the diagonal chart densely
+([`meets_chart_of_relabel`](../HodgeConjecture/Geometry/DiagonalOrbitLocus.lean)).
+Indeed, choose a nonzero coordinate $X_{ab}$ somewhere on the locus.
+For $ga=b$ the relabeled point has $X_{b,gb}\ne0$. The two nonempty
+coordinate opens meet by irreducibility. At their intersection there
+are composable arrows, which is impossible on the boundary.
+This argument allows the group to move the points of the parameter scheme.
+
+Put $Q_{ij}=-(E_{ij}+E_{ji})$, $a_{ij}^+=qL(Q_{ij})$, and let $Z_{ij}$
+be the closed image assigned to $a_{ij}^+\ne0$. Fix the sign-independent
+flip-equivariant support assignment on an irreducible test scheme $Y$.
+The [sheet criterion](../HodgeConjecture/Realization/Chow/ToricSheetDescent.lean)
+separates two conditions for $i\ne j$.
+
+1. `RelabelsQuadratics` requires $\rho(g) Z_{ij}\subseteq Z_{gi,gj}$
+   whenever both images are defined. For example, `relabelsProbe_of_deck`
+   derives this from $\rho(g)\circ f_{ij}=f_{gi,gj}\circ d_g$ for the assigned
+   morphisms $f_{ij}:Y\to T_I$ and deck transformations $d_g$ on $Y$.
+2. `QuadraticsDescend` requires $a_{gi,gj}^+=\pm a_{ij}^+$.
+   An invariant trace modulo the cycle image suffices
+   (`quadraticsDescend_of_trace`). On two sheets descent is automatic.
+
+Under transport, a surviving quadratic has a translate with value
+different from both $a_{ij}^+$ and $-a_{ij}^+$ (`quadratic_survivor_moves`).
+Otherwise its locus would be stable and meet the torus, while the
+scheme-level flip forces the entire closed image into the boundary.
+Thus under transport, descent is equivalent to vanishing of all
+quadratic obstructions (`quadraticsDescend_iff`).
+
+**Two sheets.** The swap fixes $Q_{ij}$ and sends the cubic
+$C_{ij}=E_{ji}-E_{ij}$ to $-C_{ij}$. Both probes are negated by the
+flip at $i$. Under the same assumptions on $Y$ and the support assignment,
+transport for both families forces both obstructions to vanish by
+`probe_survivor_moves`. Since $E_{ij}=-(Q_{ij}+C_{ij})/2$, this kills every
+ordered edge modulo cycles (`vanishes_of_two_sheet_transport`). The two-sheet
+argument needs no Betti sign computation. To use it, one still needs a
+geometric construction of the two transport identities and a separate
+coverage proof for the target. Transport defined only on nonzero
+obstructions holds vacuously after vanishing.
+
+The [graph-Chow version](../HodgeConjecture/Realization/ToricSheetTarget.lean)
+uses the existing normalized projector $P_G$ of a finite deck action.
+Given a representation $R$ of the graph-Chow algebra and vectors
+$u_{gi,gj}=R([\Gamma_g])u_{ij}$, it suffices that $L(Q_{ij})$ agree
+modulo cycles with $T'(R(P_G)u_{ij})$ for a fixed linear map $T'$.
+Indeed $P_G[\Gamma_g]=P_G$. Constructing this comparison remains open.
+Averaging an arbitrary comparison could lose coverage.
+
+`GeometricHodge.at_of_galois_sheets` combines both conditions on $G/U$
+with the supported Betti comparison, coverage and exclusion of the
+negative sign on opposite loci. The test scheme $Y$ is separate from
+the finite split set of labels. No action of the absolute Galois group
+on Betti cohomology, or action on the complement of one marked sheet,
+is presumed. The missing geometric step for the symmetric part is to
+construct transport and descent together. For this criterion the curve
+detection problem for the negative sign remains separate.
+
+**Check on necessity.** [Total degree](../HodgeConjecture/Realization/Chow/Examples/SheetSymmetryTest.lean)
+is an actual Chow pushforward to a point. With the zero test cycle map,
+it is permutation invariant, gives coverage on at least two sheets and
+kills every cubic, yet $Q_{ij}$ has degree $-2$. The verification file
+checks that the constant vertex support fails transport on two sheets.
+This example tests the abstract hypotheses only.
+
+## Constructing and testing deck transport
+
+Fix the comparison $L$ and cycle map $cl$. For a deck action $d$ on
+$p:Y\to B$ and a permutation representation $\rho:G\to\operatorname{Sym}(I)$,
+[`DeckTransports`](../HodgeConjecture/Realization/Chow/ToricDeckSupport.lean)
+asks for the scheme identity
+
+$$
+\rho(g)\circ f^P_{ij}=f^P_{gi,gj}\circ d_g
+$$
+
+for $P=Q,C$ on unequal pairs whenever both quotient vectors are nonzero.
+It implies the corresponding inclusion of closed images.
+
+**Construction on the split cover.** For finite $G$ and $i\ne j$, take the
+existing regular torsor $Y=\operatorname{Spec}(\mathbb C^G)$ over
+$\operatorname{Spec}\mathbb C$. On the component $g$ take the rational
+vertex $(gi,gj)$ after the map from $\operatorname{Spec}\mathbb C$ to
+$\operatorname{Spec}\mathbb Q$. The [vertex formula](../HodgeConjecture/Geometry/DiagonalVertexRelabel.lean)
+`vertex_relabel` gives the deck identity as an equality of scheme maps.
+[`SplitDeckSupport.orbit_deck`](../HodgeConjecture/Realization/Chow/Examples/SplitDeckSupport.lean)
+and `orbit_flip` hold independently of $L$, $cl$, and the probe.
+The family varies over the components and ignores the quotient vector.
+For transitive $\rho$, its closed image is reducible
+(`orbit_closure_not_irreducible`). The verification file tests the
+degree comparison above with actual transport and a surviving edge.
+
+**Exact two-sheet criterion.** Suppose $I$ has two elements, $B$ has
+a map to $\operatorname{Spec}\mathbb Q$, and $d$ acts over $B$.
+For arbitrary $Y$, `exists_deckSupport_iff` proves
+
+$$
+\begin{aligned}
+&\exists\,S:\mathrm{Support}(K,cl,L,Y),\quad
+  \mathrm{DeckTransports}(S,Q)\land\mathrm{DeckTransports}(S,C) \\
+&\qquad\Longleftrightarrow\quad
+  \bigl(\forall i\ne j,\ qL(E_{ij})=0\bigr)
+  \ \lor\ \mathrm{HasSheetLabel}(\rho,d).
+\end{aligned}
+$$
+
+The second alternative means there is a locally constant function
+$s:Y\to I$ on scheme points with $s(d_g y)=\rho(g)s(y)$ for all $g,y$.
+Its fibers form a clopen decomposition. A surviving probe forces such a function by taking
+the unique source of an arrow on the two-label boundary. Conversely,
+[`exists_vertex_map_of_sheetLabel`](../HodgeConjecture/Geometry/DiagonalSheetLabel.lean)
+glues the two ordered vertex maps on the clopen fibers. In the
+vanishing case a constant vertex suffices since the transport
+requirements have empty domain. If $Y$ is connected and the action
+on labels is transitive, the second alternative is impossible.
+
+### Unordered pair stabilizers on any finite sheet set
+
+Let $G_{\{i,j\}}$ be the setwise stabilizer of an unequal pair and
+$F_{ij}=I^{G_{\{i,j\}}}$ its set of individually fixed labels. With
+a connected test scheme and the usual support assignment, assume
+transport of the closed images for both $Q$ and $C$. Then
+[`survivor_forces_two_fixed_labels`](../HodgeConjecture/Realization/Chow/ToricPairStabilizer.lean)
+proves
+
+$$
+qL(E_{ij})\ne0\quad\Longrightarrow\quad
+\exists\,a,b\in F_{ij},\quad a\ne b .
+$$
+
+The labels $a,b$ need not equal $i,j$. A surviving edge has a
+surviving signed probe. Every flip acts on that probe by a sign.
+On its fixed morphism, the ratio of a negated coordinate to a fixed
+one equals its own negative and vanishes over $\mathbb Q$.
+[`supported_unique_of_all_flips`](../HodgeConjecture/Realization/Chow/ToricFlipSupport.lean)
+then leaves exactly one ordered coordinate per point. Connectedness
+keeps its label constant, and no other coordinate appears in the
+closure. The pair stabilizer preserves the probe up to sign, so its
+action fixes both endpoints of that coordinate.
+
+Thus $|F_{ij}|\le1$ for every unequal pair (`SmallPairFixedSets`)
+suffices for vanishing under transport. This holds for the full
+permutation group and for the action on $G/U$ of an abelian group
+with $g^2=1$ for all $g$ (`smallPairFixedSets_of_galois_involutions`).
+In the latter case an element moving $i$ to $j$ swaps them and has
+no fixed sheet. Transitivity alone does not imply this group condition.
+
+[`GeometricHodge.at_of_pair_stabilizers`](../HodgeConjecture/Realization/ToricSheetTarget.lean)
+adds coverage for the given $L$ to deduce `At f d p cl`. It uses no
+auxiliary Betti sign calculation or averaging. For full permutations
+`full_transport_iff_vanishes` gives the converse on a connected source
+for each fixed support assignment. Establishing transport only on
+survivors would therefore require the full vanishing proof. A geometric
+route still needs an independent construction, for instance a natural
+operation on representatives before passing to the quotient, and a
+proof that the resulting comparison covers the target Hodge classes.
+
+[Quadric ruling transport](working/0076-quadric-ruling-transport.md)
+constructs such a comparison before the obstruction quotient on a smooth
+quadric. It uses the union of the two rulings on that surface for support.
+The quotient of $H^2$ by the cycle image is zero there, so the general
+toric support problem remains open.
+
 ## Two checks on the assumptions
 
 * A [constant vertex](../HodgeConjecture/Realization/Chow/Examples/ToricSupportTests.lean)
@@ -343,7 +517,7 @@ negative sign alone leaves the symmetric quadratic obstruction open.
 
 ## Reproduction
 
-The audit checks 270 named declarations against the standard Lean axioms.
+The audit checks 339 named declarations against the standard Lean axioms.
 Run the [Lean checks](ToricResidueVerification.lean) from the repository root.
 
 ```sh
@@ -356,6 +530,9 @@ lake build HodgeConjecture.Geometry.DiagonalSingularity \
   HodgeConjecture.Realization.ToricChowRepresentatives \
   HodgeConjecture.Realization.Betti.ProjectiveLineResidueRepresentatives \
   HodgeConjecture.Realization.Betti.ProductFiberResidueRepresentatives \
-  HodgeConjecture.Realization.ToricCurveSign
+  HodgeConjecture.Realization.ToricCurveSign \
+  HodgeConjecture.Realization.Chow.Examples.SplitDeckSupport \
+  HodgeConjecture.Realization.Chow.Examples.SheetSymmetryTest \
+  HodgeConjecture.Realization.ToricSheetTarget
 lake env lean research/ToricResidueVerification.lean
 ```

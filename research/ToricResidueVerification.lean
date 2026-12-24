@@ -12,6 +12,9 @@ public import HodgeConjecture.Realization.ToricChowRepresentatives
 public import HodgeConjecture.Realization.Betti.ProjectiveLineResidueRepresentatives
 public import HodgeConjecture.Realization.Betti.ProductFiberResidueRepresentatives
 public import HodgeConjecture.Realization.ToricCurveSign
+public import HodgeConjecture.Realization.Chow.Examples.SheetSymmetryTest
+public import HodgeConjecture.Realization.ToricSheetTarget
+public import HodgeConjecture.Realization.Chow.Examples.SplitDeckSupport
 public import Lean.Util.CollectAxioms
 
 /-!
@@ -66,6 +69,50 @@ example (u : Betti (Fin 2) 2)
     (hu : cohomologyPullback (swap (Fin 2)) 2 u = -u) :
     cohomologyPullback (DiagonalTestCurve.analytic (by decide : (0 : Fin 2) ≠ 1)) 2 u = 0 :=
   DiagonalTestCurve.pullback_negative _ hu
+
+/- The permutation-invariant total degree cannot transport the constant
+vertex assignment under all relabelings, even on two sheets. -/
+open SplitChowCorrespondence ToricResidualExclusion in
+example :
+    let cl := (0 : EndAlgebra ℚ (Fin 2) →ₗ[ℚ] ℚ)
+    let L := SheetSymmetryTest.total ℚ (Fin 2)
+    let S := ToricSupportTests.vertexSupport ℚ cl L (by decide : (0 : Fin 2) ≠ 1)
+    ¬ RelabelsQuadratics ℚ cl L S (MonoidHom.id (Equiv.Perm (Fin 2))) := by
+  intro cl L S hr
+  let ρ := MonoidHom.id (Equiv.Perm (Fin 2))
+  have ht (a b : Fin 2) : ∃ g, ρ g a = b := ⟨Equiv.swap a b, Equiv.swap_apply_left a b⟩
+  have hd := quadraticsDescend_of_two ℚ cl L ρ (by decide)
+  have hz := (quadraticsDescend_iff ℚ cl L S ρ ht hr).mp hd
+  exact SheetSymmetryTest.quadratic_survives ℚ (by decide : (0 : Fin 2) ≠ 1) (hz 0 1 (by decide))
+
+/- The very same comparison and probe have genuine deck transport
+on the split regular cover and no joint transport on a connected source. -/
+open SplitChowCorrespondence SplitResidualProbes SplitResidualObstruction
+  ToricResidualExclusion in
+example :
+    let π := MonoidHom.id (Equiv.Perm (Fin 2))
+    let cl := (0 : EndAlgebra ℚ (Fin 2) →ₗ[ℚ] ℚ)
+    let L := SheetSymmetryTest.total ℚ (Fin 2)
+    let d := SplitGaloisSheets.regularAction (Equiv.Perm (Fin 2))
+    let S := SplitDeckSupport.support π (by decide : (0 : Fin 2) ≠ 1) ℚ cl L
+    DeckTransports ℚ cl L S π d (quadratic ℚ) ∧
+      DeckTransports ℚ cl L S π d (cubic ℚ) ∧ ¬ Vanishes ℚ cl L := by
+  intro π cl L d S
+  have h : (0 : Fin 2) ≠ 1 := by decide
+  exact ⟨fun g _ _ _ _ _ ↦ SplitDeckSupport.orbit_deck π h g,
+    fun g _ _ _ _ _ ↦ SplitDeckSupport.orbit_deck π h g,
+    SheetSymmetryTest.not_vanishes ℚ h⟩
+
+open SplitChowCorrespondence SplitResidualProbes ToricResidualExclusion in
+example {Y : Scheme.{0}} [ConnectedSpace Y] :
+    let π := MonoidHom.id (Equiv.Perm (Fin 2))
+    let cl := (0 : EndAlgebra ℚ (Fin 2) →ₗ[ℚ] ℚ)
+    let L := SheetSymmetryTest.total ℚ (Fin 2)
+    ∀ S : ToricResidualExclusion.Support ℚ cl L Y,
+      ¬ (RelabelsQuadratics ℚ cl L S π ∧ RelabelsProbe ℚ cl L S π (cubic ℚ)) := by
+  intro π cl L S h
+  exact SheetSymmetryTest.not_vanishes ℚ (by decide : (0 : Fin 2) ≠ 1)
+    ((full_transport_iff_vanishes ℚ cl L S).mp h)
 
 /- The two mixed components from the Galois comparison vanish on the
 image of the reduced forgetful map. -/
@@ -359,7 +406,76 @@ run_cmd do
       `HodgeConjecture.DiagonalTestCurve.pullback_negative,
       `HodgeConjecture.ToricSupportedComparison.no_minus_of_curve,
       `HodgeConjecture.ToricSupportedComparison.fixed_of_curve,
-      `HodgeConjecture.ToricSupportedComparison.no_minus_of_point_intersection]
+      `HodgeConjecture.ToricSupportedComparison.no_minus_of_point_intersection,
+      `HodgeConjecture.DiagonalToric.meets_chart_of_relabel,
+      `HodgeConjecture.DiagonalToric.closure_inter_chart_of_relabel,
+      `HodgeConjecture.DiagonalToric.meets_chart_of_reparametrization,
+      `HodgeConjecture.DiagonalToric.meets_chart_closure_range_of_reparametrization,
+      `HodgeConjecture.ToricResidualExclusion.RelabelsProbe,
+      `HodgeConjecture.ToricResidualExclusion.relabelsProbe_of_deck,
+      `HodgeConjecture.ToricResidualExclusion.RelabelsQuadratics,
+      `HodgeConjecture.ToricResidualExclusion.QuadraticsDescend,
+      `HodgeConjecture.ToricResidualExclusion.quadraticsDescend_of_trace,
+      `HodgeConjecture.ToricResidualExclusion.quadraticsDescend_of_two,
+      `HodgeConjecture.ToricResidualExclusion.probe_not_stable,
+      `HodgeConjecture.ToricResidualExclusion.probe_survivor_moves,
+      `HodgeConjecture.ToricResidualExclusion.quadratic_survivor_moves,
+      `HodgeConjecture.ToricResidualExclusion.quadraticsDescend_iff,
+      `HodgeConjecture.ToricResidualExclusion.vanishes_of_two_sheet_transport,
+      `HodgeConjecture.ToricResidualExclusion.sheetPerm,
+      `HodgeConjecture.ToricResidualExclusion.sheetPerm_transitive,
+      `HodgeConjecture.ToricResidualExclusion.quadratic_zero_of_sheet_descent,
+      `HodgeConjecture.SheetSymmetryTest.total,
+      `HodgeConjecture.SheetSymmetryTest.total_apply,
+      `HodgeConjecture.SheetSymmetryTest.total_edge,
+      `HodgeConjecture.SheetSymmetryTest.total_relabel,
+      `HodgeConjecture.SheetSymmetryTest.obstruction_zero_iff,
+      `HodgeConjecture.SheetSymmetryTest.obstruction_edge_relabel,
+      `HodgeConjecture.SheetSymmetryTest.total_covers,
+      `HodgeConjecture.SheetSymmetryTest.cubic_vanishes,
+      `HodgeConjecture.SheetSymmetryTest.total_quadratic,
+      `HodgeConjecture.SheetSymmetryTest.quadratic_survives,
+      `HodgeConjecture.SheetSymmetryTest.not_vanishes,
+      `HodgeConjecture.SheetSymmetryTest.vertex_fails_intersection,
+      `HodgeConjecture.ToricResidualExclusion.quadraticsDescend_of_graph_average,
+      `HodgeConjecture.ToricSupportedComparison.vanishes_of_sheet_descent,
+      `HodgeConjecture.GeometricHodge.at_of_pair_stabilizers,
+      `HodgeConjecture.GeometricHodge.at_of_galois_sheets,
+      `HodgeConjecture.DiagonalToric.vertexEval_gradedRelabel,
+      `HodgeConjecture.DiagonalToric.vertex_relabel,
+      `HodgeConjecture.DiagonalToric.supported_vertex,
+      `HodgeConjecture.DiagonalToric.HasSheetLabel,
+      `HodgeConjecture.DiagonalToric.no_sheetLabel_of_connected,
+      `HodgeConjecture.DiagonalToric.boundary_source_unique,
+      `HodgeConjecture.DiagonalToric.sheetLabel_of_boundary,
+      `HodgeConjecture.DiagonalToric.exists_vertex_map_of_sheetLabel,
+      `HodgeConjecture.SplitDeckSupport.orbit,
+      `HodgeConjecture.SplitDeckSupport.orbit_component,
+      `HodgeConjecture.SplitDeckSupport.orbit_supported,
+      `HodgeConjecture.SplitDeckSupport.orbit_deck,
+      `HodgeConjecture.SplitDeckSupport.orbit_flip,
+      `HodgeConjecture.SplitDeckSupport.orbit_closure_not_irreducible,
+      `HodgeConjecture.SplitDeckSupport.support,
+      `HodgeConjecture.SplitDeckSupport.relabels,
+      `HodgeConjecture.ToricResidualExclusion.not_mem_negated_of_fixed,
+      `HodgeConjecture.ToricResidualExclusion.supported_unique_of_all_flips,
+      `HodgeConjecture.ToricResidualExclusion.DeckTransports,
+      `HodgeConjecture.ToricResidualExclusion.DeckTransports.relabels,
+      `HodgeConjecture.ToricResidualExclusion.PreservesPair,
+      `HodgeConjecture.ToricResidualExclusion.signed_probe_of_survivor,
+      `HodgeConjecture.ToricResidualExclusion.fixed_map_of_survivor,
+      `HodgeConjecture.ToricResidualExclusion.vanishes_of_no_sheetLabel,
+      `HodgeConjecture.ToricResidualExclusion.vanishes_of_connected_deck,
+      `HodgeConjecture.ToricResidualExclusion.supportOfFixed,
+      `HodgeConjecture.ToricResidualExclusion.exists_deckSupport_iff,
+      `HodgeConjecture.ToricResidualExclusion.one_arrow_on_closure,
+      `HodgeConjecture.ToricResidualExclusion.survivor_forces_two_fixed_labels,
+      `HodgeConjecture.ToricResidualExclusion.SmallPairFixedSets,
+      `HodgeConjecture.ToricResidualExclusion.vanishes_of_pair_stabilizers,
+      `HodgeConjecture.ToricResidualExclusion.smallPairFixedSets_of_swaps,
+      `HodgeConjecture.ToricResidualExclusion.smallPairFixedSets_of_involutions,
+      `HodgeConjecture.ToricResidualExclusion.smallPairFixedSets_of_galois_involutions,
+      `HodgeConjecture.ToricResidualExclusion.full_transport_iff_vanishes]
   for name in declarations do
     unless (env.find? name).isSome do
       throwError "Missing declaration {name}"

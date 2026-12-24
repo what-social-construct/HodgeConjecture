@@ -332,7 +332,8 @@ build-galois-residual:
 	$(PYTHON) research/GaloisResidual/check.py --build-only
 
 build-quadric-specialization:
-	$(LAKE) build HodgeConjecture.Realization.Betti.QuadricVanishingCycle
+	$(LAKE) build HodgeConjecture.Realization.Betti.QuadricVanishingCycle \
+	  HodgeConjecture.Realization.Betti.QuadricRulingTransport
 
 build-circle-orientation:
 	$(LAKE) build HodgeConjecture.Realization.Betti.Examples.CircleOrientedPairing

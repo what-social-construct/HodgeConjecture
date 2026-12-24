@@ -770,6 +770,9 @@ RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
 RULES["HodgeConjecture.Realization.Betti.QuadricVanishingCycle"] = RULES[
     "HodgeConjecture.Realization.Betti"
 ]
+RULES["HodgeConjecture.Realization.Betti.QuadricRulingTransport"] = RULES[
+    "HodgeConjecture.Realization.Betti"
+]
 
 
 def without_comments(source):
