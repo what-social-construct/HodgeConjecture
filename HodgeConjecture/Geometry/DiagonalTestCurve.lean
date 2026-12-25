@@ -121,11 +121,16 @@ theorem rescale (n : ℕ) (x : DiagonalToric.Ring ℂ I) (hx : x ∈ DiagonalTor
 
 open HomogeneousLocalization
 
-private theorem on_overlap :
-    projectiveLinePuncturedChart ℂ ≫ chartMap hij =
-      specToProj (DiagonalToric.grades ℂ I) (entry ℂ i j) (entry_mem ℂ i j) (laurent i)
-        (by rw [laurent, RingHom.comp_apply, evaluate_forward hij, map_one]) := by
-  unfold chartMap specToProj projectiveLinePuncturedChart
+/-- Base change of an affine chart evaluation. The same calculation
+specializes a chart at a point and restricts it to the Laurent overlap. -/
+theorem comp_chart {A : Type} [CommRing A] (φ : DiagonalToric.Ring ℂ I →+* Polynomial ℂ)
+    (hf : φ (entry ℂ i j) = 1) (g : Polynomial ℂ →+* A)
+    (ψ : DiagonalToric.Ring ℂ I →+* A) (hg : ψ (entry ℂ i j) = 1)
+    (he : ∀ x, g (φ x) = ψ x) :
+    Spec.map (CommRingCat.ofHom g) ≫
+        specToProj (DiagonalToric.grades ℂ I) (entry ℂ i j) (entry_mem ℂ i j) φ hf =
+      specToProj (DiagonalToric.grades ℂ I) (entry ℂ i j) (entry_mem ℂ i j) ψ hg := by
+  unfold specToProj
   rw [← Category.assoc, ← Spec.map_comp]
   congr 1
   apply congrArg Spec.map
@@ -135,7 +140,59 @@ private theorem on_overlap :
   obtain ⟨n,x,hx,rfl⟩ := Away.mk_surjective _ (entry_mem ℂ i j) a
   simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
     evaluateAway_mk]
-  rfl
+  exact he x
+
+/-- Homogeneous rescaling makes opposite chart maps agree on the overlap. -/
+theorem overlap_of_rescale (f : Spec (.of (Polynomial ℂ)) ⟶ variety ℂ I)
+    (l r : DiagonalToric.Ring ℂ I →+* LaurentPolynomial ℂ) (hf : l (entry ℂ i j) = 1)
+    (hl : projectiveLinePuncturedChart ℂ ≫ f =
+      specToProj (DiagonalToric.grades ℂ I) (entry ℂ i j) (entry_mem ℂ i j) l hf)
+    (he : ∀ x, r (gradedTranspose ℂ x) = invert (l x))
+    (hs : ∀ n x, x ∈ DiagonalToric.grades ℂ I n →
+      l x = r x * l (gradedTranspose ℂ (entry ℂ i j)) ^ n) :
+    projectiveLinePuncturedChart ℂ ≫ f =
+      (projectiveLineInversionIso ℂ).hom ≫ projectiveLinePuncturedChart ℂ ≫
+        f ≫ transpose ℂ := by
+  have hg : r (gradedTranspose ℂ (entry ℂ i j)) = 1 := by rw [he, hf, map_one]
+  have hc := specToProj_comp_map (DiagonalToric.grades ℂ I) (entry ℂ i j) (entry_mem ℂ i j)
+    l hf (gradedTranspose ℂ) (transpose_irrelevant_le ℂ) r hg
+    invert.toRingEquiv.toRingHom he
+  have hscale := specToProj_rescale (DiagonalToric.grades ℂ I) (entry ℂ i j)
+    (gradedTranspose ℂ (entry ℂ i j)) (entry_mem ℂ i j)
+    ((gradedTranspose ℂ).map_mem (entry_mem ℂ i j)) l r hf hg hs
+  rw [← hscale, ← hl] at hc
+  change (projectiveLinePuncturedChart ℂ ≫ f) ≫ transpose ℂ =
+    (projectiveLineInversionIso ℂ).hom ≫ projectiveLinePuncturedChart ℂ ≫ f at hc
+  rw [← cancel_mono (transposeIso (I := I) ℂ).hom]
+  change _ ≫ transpose ℂ = _ ≫ transpose ℂ
+  rw [hc, Category.assoc, Category.assoc, Category.assoc, transpose_twice, Category.comp_id]
+
+/-- Glue any such chart and its transpose by projective inversion. -/
+def glueOpposites (f : Spec (.of (Polynomial ℂ)) ⟶ variety ℂ I)
+    (ho : projectiveLinePuncturedChart ℂ ≫ f =
+      (projectiveLineInversionIso ℂ).hom ≫ projectiveLinePuncturedChart ℂ ≫
+        f ≫ transpose ℂ) :
+    {g : projectiveLine ℂ ⟶ variety ℂ I //
+      ∀ t : (projectiveLineGluingData ℂ).J, (projectiveLineGluingData ℂ).ι t ≫ g =
+        if t.down then f ≫ transpose ℂ else f} := by
+  let atChart (t : (projectiveLineGluingData ℂ).J) :=
+    if t.down then f ≫ transpose ℂ else f
+  let D := projectiveLineGluingData ℂ
+  have rev : projectiveLinePuncturedChart ℂ ≫ f ≫ transpose ℂ =
+      (projectiveLineInversionIso ℂ).inv ≫ projectiveLinePuncturedChart ℂ ≫ f := by
+    rw [ho, Iso.inv_hom_id_assoc]
+  refine ⟨Multicoequalizer.desc D.toGlueData.diagram _ (atChart) ?_,
+    fun t ↦ Multicoequalizer.π_desc (I := D.toGlueData.diagram) _ _ _ t⟩
+  rintro ⟨⟨a⟩, ⟨b⟩⟩
+  change D.f ⟨a⟩ ⟨b⟩ ≫ atChart ⟨a⟩ =
+    D.t ⟨a⟩ ⟨b⟩ ≫ D.f ⟨b⟩ ⟨a⟩ ≫ atChart ⟨b⟩
+  cases a <;> cases b
+  · simp [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f', projectiveLineGluingData']
+  · simpa [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f',
+      projectiveLineGluingData', atChart, CategoryTheory.eqToHom_comp_iff] using ho
+  · simpa [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f',
+      projectiveLineGluingData', atChart, CategoryTheory.eqToHom_comp_iff] using rev
+  · simp [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f', projectiveLineGluingData']
 
 /-- The two parametrizations agree over the actual Laurent overlap. -/
 theorem overlap :
@@ -144,23 +201,12 @@ theorem overlap :
         chartMap hij ≫ transpose ℂ := by
   have hf : laurent i (entry ℂ i j) = 1 := by
     rw [laurent, RingHom.comp_apply, evaluate_forward hij, map_one]
-  have he (x : DiagonalToric.Ring ℂ I) :
-      reversed i (gradedTranspose ℂ x) = invert (laurent i x) := by
-    change invert (laurent i (gradedTranspose ℂ (gradedTranspose ℂ x))) = _
-    rw [← GradedRingHom.comp_apply, gradedTranspose_twice, GradedRingHom.id_apply]
-  have hg : reversed i (gradedTranspose ℂ (entry ℂ i j)) = 1 := by rw [he, hf, map_one]
-  have hc := specToProj_comp_map (DiagonalToric.grades ℂ I) (entry ℂ i j) (entry_mem ℂ i j)
-    (laurent i) hf (gradedTranspose ℂ) (transpose_irrelevant_le ℂ) (reversed i) hg
-    invert.toRingEquiv.toRingHom he
-  have hscale := specToProj_rescale (DiagonalToric.grades ℂ I) (entry ℂ i j)
-    (gradedTranspose ℂ (entry ℂ i j)) (entry_mem ℂ i j)
-    ((gradedTranspose ℂ).map_mem (entry_mem ℂ i j)) (laurent i) (reversed i) hf hg (rescale hij)
-  rw [← hscale, ← on_overlap hij] at hc
-  change (projectiveLinePuncturedChart ℂ ≫ chartMap hij) ≫ transpose ℂ =
-    (projectiveLineInversionIso ℂ).hom ≫ projectiveLinePuncturedChart ℂ ≫ chartMap hij at hc
-  rw [← cancel_mono (transposeIso (I := I) ℂ).hom]
-  change _ ≫ transpose ℂ = _ ≫ transpose ℂ
-  rw [hc, Category.assoc, Category.assoc, Category.assoc, transpose_twice, Category.comp_id]
+  refine overlap_of_rescale (chartMap hij) (laurent i) (reversed i) hf
+    (comp_chart (evaluate i) (evaluate_forward hij) Polynomial.toLaurent _ hf (fun _ ↦ rfl))
+    ?_ (rescale hij)
+  intro x
+  change invert (laurent i (gradedTranspose ℂ (gradedTranspose ℂ x))) = _
+  rw [← GradedRingHom.comp_apply, gradedTranspose_twice, GradedRingHom.id_apply]
 
 def onChart (t : (projectiveLineGluingData ℂ).J) :
     Spec (.of (Polynomial ℂ)) ⟶ variety ℂ I :=
@@ -169,23 +215,8 @@ def onChart (t : (projectiveLineGluingData ℂ).J) :
 def withCharts :
     {f : projectiveLine ℂ ⟶ variety ℂ I //
       ∀ t : (projectiveLineGluingData ℂ).J,
-        (projectiveLineGluingData ℂ).ι t ≫ f = onChart hij t} := by
-  let D := projectiveLineGluingData ℂ
-  have rev : projectiveLinePuncturedChart ℂ ≫ chartMap hij ≫ transpose ℂ =
-      (projectiveLineInversionIso ℂ).inv ≫ projectiveLinePuncturedChart ℂ ≫ chartMap hij := by
-    rw [overlap hij, Iso.inv_hom_id_assoc]
-  refine ⟨Multicoequalizer.desc D.toGlueData.diagram _ (onChart hij) ?_,
-    fun t ↦ Multicoequalizer.π_desc (I := D.toGlueData.diagram) _ _ _ t⟩
-  rintro ⟨⟨a⟩, ⟨b⟩⟩
-  change D.f ⟨a⟩ ⟨b⟩ ≫ onChart hij ⟨a⟩ =
-    D.t ⟨a⟩ ⟨b⟩ ≫ D.f ⟨b⟩ ⟨a⟩ ≫ onChart hij ⟨b⟩
-  cases a <;> cases b
-  · simp [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f', projectiveLineGluingData']
-  · simpa [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f',
-      projectiveLineGluingData', onChart, CategoryTheory.eqToHom_comp_iff] using overlap hij
-  · simpa [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f',
-      projectiveLineGluingData', onChart, CategoryTheory.eqToHom_comp_iff] using rev
-  · simp [D, projectiveLineGluingData, GlueData.ofGlueData', GlueData'.f', projectiveLineGluingData']
+        (projectiveLineGluingData ℂ).ι t ≫ f = onChart hij t} :=
+  glueOpposites (chartMap hij) (overlap hij)
 
 /-- Compactify the one-parameter subgroup by the opposite affine chart. -/
 def curve : projectiveLine ℂ ⟶ variety ℂ I := (withCharts hij).val
