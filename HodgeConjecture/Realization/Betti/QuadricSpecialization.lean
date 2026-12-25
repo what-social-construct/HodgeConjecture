@@ -84,14 +84,22 @@ theorem specialize_kernel : LinearMap.ker specialize = Submodule.span ℚ {delta
   ext z
   exact specialize_zero_iff z
 
-/-- This is the kernel of an actual map on singular homology. -/
+/-- Pinch descent and evaluation identify the kernel directly. Subtract
+the graph reading times the first ruling class to obtain a class from
+the cone. No basis of the ambient cohomology is needed in this step. -/
 theorem sp_kernel : LinearMap.ker sp = Submodule.span ℚ {vanishingCycle} := by
   ext x
-  obtain ⟨z,rfl⟩ := rulings.surjective x
-  change z ∈ LinearMap.ker specialize ↔ _
-  rw [specialize_kernel, Submodule.mem_span_singleton, Submodule.mem_span_singleton,
-    ← rulings_delta]
-  simp only [← map_smul, rulings.injective.eq_iff]
+  rw [LinearMap.mem_ker, Submodule.mem_span_singleton]
+  constructor
+  · intro hx
+    refine ⟨evaluation ProductSpace 2 firstClass x, ?_⟩
+    apply SingularHomologyEvaluation.ext
+    intro z
+    have hz := (sp_zero_iff x).mp hx (z - test pointMap z • firstClass) (by simp)
+    rw [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, sub_eq_zero] at hz
+    rw [map_smul, evaluation_vanishingCycle, hz, smul_eq_mul, smul_eq_mul, mul_comm]
+  · rintro ⟨a, rfl⟩
+    rw [map_smul, sp_vanishingCycle, smul_zero]
 
 /-- Pushforward by the change of Segre chart around one turn. -/
 def T : Module.End ℚ SmoothH2 := push monodromyMap 2

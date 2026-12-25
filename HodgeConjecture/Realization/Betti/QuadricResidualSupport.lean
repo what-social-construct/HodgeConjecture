@@ -62,10 +62,11 @@ private theorem boundary_of_chart_zero (z : ProductH2) (hz : (restrictCharts z).
   rw [ha, map_smul] at he
   exact ⟨a,he.symm⟩
 
-/-- The anti-invariant part has no nonzero element vanishing on this chart. -/
-theorem anti_chart_zero (z : ProductH2) (h : swap z = -z)
+/-- The overlap leaves at most the first ruling invisible on this chart. -/
+private theorem chart_zero_span (z : ProductH2)
     (hz : SingularCochains.cohomologyPullback
-      (SingularSubcomplexes.subsetInclusion ProductSpace U) 2 z = 0) : z = 0 := by
+      (SingularSubcomplexes.subsetInclusion ProductSpace U) 2 z = 0) :
+    ∃ a : ℚ, z = a • firstClass := by
   obtain ⟨a,ha⟩ := boundary_of_chart_zero firstClass
     (by rw [restrictCharts, restriction_apply]; exact chart_firstClass_eq_zero false)
   obtain ⟨b,hb⟩ := boundary_of_chart_zero z
@@ -74,13 +75,32 @@ theorem anti_chart_zero (z : ProductH2) (h : swap z = -z)
     intro hzero
     rw [hzero, zero_smul] at ha
     exact firstClass_ne_zero ha
-  have e : z = (b / a) • firstClass := by
-    rw [ha, smul_smul, div_mul_cancel₀ _ hn]
-    exact hb
+  refine ⟨b / a, ?_⟩
+  rw [ha, smul_smul, div_mul_cancel₀ _ hn]
+  exact hb
+
+/-- Classes whose restriction to the shrinking sphere vanishes lie on
+the ruling-sum line. Compute the chart coefficient before using the graph. -/
+theorem graph_kernel_span (z : ProductH2) (hz : test pointMap z = 0) :
+    ∃ a : ℚ, z = a • (firstClass + secondClass) := by
+  obtain ⟨a, ha⟩ := chartH2_generated false (SingularCochains.cohomologyPullback
+    (SingularSubcomplexes.subsetInclusion ProductSpace U) 2 z)
+  obtain ⟨b, hb⟩ := chart_zero_span (z - a • (firstClass + secondClass)) (by
+    rw [map_sub, map_smul, map_add, chart_firstClass_eq_zero false, zero_add, ha, sub_self])
+  have h := congrArg (test pointMap) hb
+  have hzero : b = 0 := by simpa [hz] using h.symm
+  rw [hzero, zero_smul] at hb
+  exact ⟨a, sub_eq_zero.mp hb⟩
+
+/-- The anti-invariant part has no nonzero element vanishing on this chart. -/
+theorem anti_chart_zero (z : ProductH2) (h : swap z = -z)
+    (hz : SingularCochains.cohomologyPullback
+      (SingularSubcomplexes.subsetInclusion ProductSpace U) 2 z = 0) : z = 0 := by
+  obtain ⟨a, e⟩ := chart_zero_span z hz
   rw [e, map_smul, swap_first] at h
   have he := congrArg (test (𝟙 Line)) h
   simp only [map_neg, map_smul, test_second, degree_id, test_first, smul_eq_mul, mul_one] at he
-  have hb0 : b / a = 0 := by linarith
+  have hb0 : a = 0 := by linarith
   rw [e, hb0, zero_smul]
 
 /-- Restriction to the chart detects every anti-invariant class. There

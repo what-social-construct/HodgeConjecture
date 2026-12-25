@@ -3,6 +3,7 @@
 
 .PHONY: build-galois-residual check-galois-residual
 .PHONY: build-quadric-specialization check-quadric-specialization
+.PHONY: build-toric-fixed check-toric-fixed
 .PHONY: build-clopen-chow check-clopen-chow build-ambient-cycle-class check-ambient-cycle-class
 .PHONY: build-p1-square-fiber check-p1-square-fiber
 .PHONY: build-p1-finite-support-gysin check-p1-finite-support-gysin
@@ -93,6 +94,7 @@ help:
 	@echo "build-projective-line-product-chow-realization  Actual P1 square Chow-to-Betti map"
 	@echo "build-galois-residual  Optional local Galois decomposition and residual probes"
 	@echo "build-quadric-specialization  Quadric degeneration and the two ruling classes"
+	@echo "build-toric-fixed  Toric fixed families and signed Chow correspondences"
 	@echo "build-circle-orientation  Actual positive cycle and generator pairing"
 	@echo "build-projective-line-period-comparison  Actual boundary periods and ordinary cycle maps"
 	@echo "build-hodge-filtration  Actual derived degree filtration and P1 H2 calculation"
@@ -142,6 +144,7 @@ help:
 	@echo "check-projective-line-product-chow-realization  Focused product Chow-to-Betti map and axiom audit"
 	@echo "check-galois-residual  Verify the Galois import, residual generation and exclusion"
 	@echo "check-quadric-specialization  Vanishing cycle, comparison squares and axiom audit"
+	@echo "check-toric-fixed  Fixed families, signed projections and quadric tests"
 	@echo "check-circle-orientation  Native connecting representatives and positive-loop pairing"
 	@echo "check-projective-line-period-comparison  Tensor extension, actual periods and ordinary Chow square"
 	@echo "check-hodge-filtration  Brutal truncation, actual derived images and characteristic-two checks"
@@ -333,7 +336,14 @@ build-galois-residual:
 
 build-quadric-specialization:
 	$(LAKE) build HodgeConjecture.Realization.Betti.QuadricVanishingCycle \
-	  HodgeConjecture.Realization.Betti.QuadricRulingTransport
+	  HodgeConjecture.Realization.Betti.QuadricRulingTransport \
+	  HodgeConjecture.Realization.QuadricCommonFixed \
+	  HodgeConjecture.Realization.Betti.QuadricRestricted \
+	  HodgeConjecture.MathlibCompat.DeclarationDependencies
+
+build-toric-fixed:
+	$(LAKE) build HodgeConjecture.Realization.ToricFixedHodge \
+	  HodgeConjecture.Realization.Betti.QuadricRestricted
 
 build-circle-orientation:
 	$(LAKE) build HodgeConjecture.Realization.Betti.Examples.CircleOrientedPairing
@@ -531,6 +541,9 @@ check-galois-residual: check-layers
 
 check-quadric-specialization: check-layers build-quadric-specialization
 	$(LAKE) env lean research/QuadricSpecializationVerification.lean
+
+check-toric-fixed: check-layers build-toric-fixed
+	$(LAKE) env lean research/ToricFixedVerification.lean
 
 check-circle-orientation: check-layers build-circle-orientation
 	$(LAKE) env lean research/ConnectingRepresentativeVerification.lean

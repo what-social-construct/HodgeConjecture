@@ -446,6 +446,9 @@ RULES["HodgeConjecture.Realization.Chow.FilteredTateGraphProjector"] = (
 # filtration and statement free of proof strategies and modeled targets.
 RULES["HodgeConjecture.Realization.GeometricHodgeStatement"] = (
     "HodgeConjecture.Realization.GeometricHodgeBridge",
+    "HodgeConjecture.Realization.CommonFixedTarget",
+    "HodgeConjecture.Realization.RestrictedHodgeVariations",
+    "HodgeConjecture.Realization.ToricFixedHodge",
     "HodgeConjecture.Realization.Chow",
     "HodgeConjecture.Realization.HodgeClasses",
     "HodgeConjecture.Realization.HodgeTarget",
@@ -757,9 +760,34 @@ for mod in ("ProjectiveLineSupported", "ProjectiveLineResidues"):
         "HodgeConjecture.Realization.DeRham.ProjectiveLineClopenNaturality"
     ]
 
-RULES["HodgeConjecture.LinearAlgebra.InvolutionSplitting"] = RULES[
-    "HodgeConjecture.LinearAlgebra.Harmonic.Cohomology"
-]
+for mod in (
+    "InvolutionSplitting", "ResidualTransport", "SpecializationCoverage",
+    "CommonFixed", "RestrictedVariations",
+):
+    RULES[f"HodgeConjecture.LinearAlgebra.{mod}"] = RULES[
+        "HodgeConjecture.LinearAlgebra.Harmonic.Cohomology"
+    ]
+RULES["HodgeConjecture.Realization.CommonFixedTarget"] = (
+    "HodgeConjecture.Realization.GeometricHodgeBridge",
+    "HodgeConjecture.Realization.Betti.QuadricCoverage",
+    "HodgeConjecture.Realization.Chow.Examples",
+    "HodgeConjecture.Realization.QuadricHodgeTarget",
+    "HodgeConjecture.Realization.QuadricCommonFixed",
+)
+RULES["HodgeConjecture.Realization.Chow.ToricSignedCorrespondence"] = (
+    "HodgeConjecture.Realization.GeometricHodgeStatement",
+    "HodgeConjecture.Realization.Betti",
+    "HodgeConjecture.Realization.DeRham",
+)
+RULES["HodgeConjecture.Realization.ToricFixedHodge"] = (
+    "HodgeConjecture.Realization.Betti.QuadricRestricted",
+    "HodgeConjecture.Realization.QuadricHodgeTarget",
+)
+RULES["HodgeConjecture.Realization.RestrictedHodgeVariations"] = (
+    "HodgeConjecture.Realization.GeometricHodgeBridge",
+    "HodgeConjecture.Realization.Betti.QuadricRestricted",
+    "HodgeConjecture.Realization.QuadricCommonFixed",
+)
 RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
     "HodgeConjecture.Boundary",
     "HodgeConjecture.Collision",
@@ -767,12 +795,13 @@ RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
     "HodgeConjecture.Cycles",
     "HodgeConjecture.Realization",
 )
-RULES["HodgeConjecture.Realization.Betti.QuadricVanishingCycle"] = RULES[
-    "HodgeConjecture.Realization.Betti"
-]
-RULES["HodgeConjecture.Realization.Betti.QuadricRulingTransport"] = RULES[
-    "HodgeConjecture.Realization.Betti"
-]
+for mod in (
+    "QuadricVanishingCycle", "QuadricRulingTransport", "QuadricResidualTransport",
+    "SpecializationCoverage", "CommonFixed", "QuadricCoverage", "QuadricRestricted",
+):
+    RULES[f"HodgeConjecture.Realization.Betti.{mod}"] = RULES[
+        "HodgeConjecture.Realization.Betti"
+    ]
 
 
 def without_comments(source):

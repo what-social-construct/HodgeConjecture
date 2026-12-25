@@ -1,16 +1,21 @@
-module
-
-public import HodgeConjecture.Realization.Betti.QuadricVanishingCycle
-public import HodgeConjecture.Realization.Betti.QuadricRulingTransport
-public import Lean.Util.CollectAxioms
+-- Load private proof bodies for the transitive dependency checks below.
+import HodgeConjecture.MathlibCompat.DeclarationDependencies
+import HodgeConjecture.Realization.Betti.QuadricVanishingCycle
+import HodgeConjecture.Realization.Betti.QuadricRulingTransport
+import HodgeConjecture.Realization.Betti.QuadricResidualTransport
+import HodgeConjecture.Realization.QuadricCommonFixed
+import HodgeConjecture.Realization.Betti.QuadricRestricted
+import Lean.Util.CollectAxioms
 
 /-!
 Regression examples and axiom audit for the quadric specialization, its
 two graph tests and the comparison with the split Chow operators. Check
 each public definition and theorem from the focused modules by name.
+Audit the geometric kernel and the projected cycle map separately from
+the full comparison using the ambient ruling identification.
 -/
 
-@[expose] public section
+section
 
 set_option autoImplicit false
 
@@ -75,6 +80,168 @@ example (z : ProductH2) :
     betti (fromGraphs z) = z ∧
     cycle (fromGraphs z) = ProjectiveLineProductFiberPairedWitness.fiberCycle z :=
   ⟨realize_fromGraphs z, cycle_fromGraphs z⟩
+
+-- The comparison holds even with a nonzero kernel and a proper cycle image.
+-- Here the model cycle map and both projectors are projection to the first axis.
+open LinearMap in
+example :
+    let Q : Module.End ℚ (ℚ × ℚ) := (inl ℚ ℚ ℚ).comp (fst ℚ ℚ ℚ)
+    (ker (1 - Q) = range Q ∧ range Q = (range Q).map Q) ∧
+      ¬ Function.Injective Q ∧ ¬ Function.Surjective Q := by
+  intro Q
+  have h : IsIdempotentElem Q := by
+    apply LinearMap.ext
+    intro x
+    rfl
+  refine ⟨⟨(LinearMap.IsIdempotentElem.range_eq_ker_one_sub h).symm,
+    (ResidualTransport.range_eq_map_iff h (cl := Q) (P := Q) (fun _ ↦ rfl)).mpr le_rfl⟩,
+    fun hi ↦ ?_, fun hs ↦ ?_⟩
+  · have eq := hi (show Q (0, 1) = Q (0, 0) from rfl)
+    exact one_ne_zero (congrArg Prod.snd eq : (1 : ℚ) = 0)
+  · obtain ⟨x, hx⟩ := hs (0, 1)
+    exact zero_ne_one (congrArg Prod.snd hx : (0 : ℚ) = 1)
+
+-- A zero cycle map also commutes, but misses every nonzero projected class.
+open LinearMap in
+example {V : Type*} [AddCommGroup V] [Module ℚ V] {Q : Module.End ℚ V}
+    (hQ : IsIdempotentElem Q) (hne : Q ≠ 0) :
+    ker (1 - Q) ≠ (range Q).map (0 : Module.End ℚ V) := by
+  have h : ∀ v, (0 : Module.End ℚ V) (Q v) = Q ((0 : Module.End ℚ V) v) := by simp
+  rw [← LinearMap.IsIdempotentElem.range_eq_ker_one_sub hQ, Ne,
+    ResidualTransport.range_eq_map_iff hQ h]
+  simpa [LinearMap.range_eq_bot] using hne
+
+open InvolutionSplitting QuadricResidualTransport ProjectiveLineProductChowFiberRealization in
+example :
+    LinearMap.ker sp = (LinearMap.range (sign QuadricRulingPush.push)).map
+      (rulings.toLinearMap.comp ordinaryChowCycleClass) :=
+  sp_comparison.1.trans sp_comparison.2
+
+-- Vanishing modulo cycle classes on the projected part.
+open InvolutionSplitting QuadricResidualTransport ProjectiveLineProductChowFiberRealization in
+example : (LinearMap.range ordinaryChowCycleClass).mkQ.comp (sign swap) = 0 :=
+  (ResidualTransport.ker_eq_map_iff (projections swap_involutive).2.1 square
+    specialize_comparison.1).mp (specialize_comparison.1.trans specialize_comparison.2)
+
+-- The reverse inclusion fails on the full plane and holds after projection.
+open QuadricRulingRepresentatives QuadricResidualTransport InvolutionSplitting in
+example :
+    ¬ Plane.map betti ≤ LinearMap.ker specialize ∧
+      (Submodule.span ℚ {QuadricResidualPairs.alt}).map betti =
+        (SplitResidualProbes.residual ℂ Bool).map ((sign swap).comp betti) := by
+  refine ⟨full_not_le_kernel, ?_⟩
+  rw [projected_image, ← alternating_source]
+  exact (restricted_image _).symm
+
+-- The ordinary cycle map realizes both directed edges after projection.
+open QuadricRulingRepresentatives QuadricResidualTransport InvolutionSplitting
+  ProjectiveLineProductChowFiberRealization in
+example : SplitResidualObstruction.Vanishes ℂ ordinaryChowCycleClass ((sign swap).comp betti) :=
+  (kernel_iff_vanishes _).mp (specialize_comparison.1.le.trans coverage)
+
+-- The known algebraic line and the surviving direction both matter.
+open QuadricCoverage in
+example : delta ∉ Submodule.span ℚ {firstClass + secondClass} ∧
+    ⊤ ≤ Submodule.span ℚ {firstClass + secondClass} ⊔ LinearMap.ker specialize :=
+  ⟨signed_outside, specialization_cover⟩
+
+-- One class descending from the cone cannot escape the ruling-sum test.
+open QuadricCoverage in
+example : IsCompl (Submodule.span ℚ {horizontal + vertical}) (LinearMap.ker sp) :=
+  homology_split
+
+open AlgebraicGeometry ProjectiveLineProductChowFiberRealization in
+example : GeometricHodge.At (projectiveLineProductStructureMorphism ℂ) 2 1
+    ordinaryChowCycleClass :=
+  QuadricHodgeTarget.target
+
+-- The sums can agree even if one specialization loses more than its variation.
+open CommonFixed LinearMap in
+example :
+    let S : Bool → Module.End ℚ ℚ := fun _ ↦ 0
+    let U : Bool → Module.End ℚ ℚ := fun b ↦ if b then 1 else 0
+    fixedDual U = (⨅ i, range (S i).dualMap) ∧
+      ker (S true) ≠ range (1 - U true) := by
+  intro S U
+  constructor
+  · rw [fixedDual_eq_pullbacks_iff (F := fun _ : Bool ↦ ℚ) U S]
+    simp [variations, S, U, iSup_bool_eq, show range (1 : Module.End ℚ ℚ) = ⊤ from range_id]
+  · simp [S, U]
+
+-- Actual split Chow on three labels. Either single flip misses an edge,
+-- whereas flipping labels zero and one separately detects every edge.
+open CommonFixed SplitCommonFixed SplitResidualProbes in
+example :
+    (∀ a : Fin 3, fixedDual (action ℚ (fun _ : Unit ↦ SplitDiagonalAction.flip a)) ≠
+      LinearMap.range (restrictDiagonal ℚ (Fin 3)).dualMap) ∧
+    fixedDual (action ℚ (fun b : Bool ↦ SplitDiagonalAction.flip (if b then (1 : Fin 3) else 0))) =
+      LinearMap.range (restrictDiagonal ℚ (Fin 3)).dualMap := by
+  constructor
+  · intro a
+    rw [Ne, flips_iff ℚ (fun _ : Unit ↦ a)]
+    revert a
+    decide
+  · rw [flips_iff ℚ (fun b : Bool ↦ if b then (1 : Fin 3) else 0)]
+    decide
+
+-- A single known class initiates a genuine step to a second direction.
+open CommonFixed in
+example {V A : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup A] [Module ℚ A]
+    (T : Bool → Module.End ℚ V) (δ : Bool → V) (ℓ : Bool → Module.Dual ℚ V)
+    (hT : ∀ i x, T i x = x + ℓ i x • δ i)
+    (cl : A →ₗ[ℚ] V) (P : Bool → Module.End ℚ A)
+    (square : ∀ i a, cl (P i a) = T i (cl a))
+    (a : A) (ha : ℓ false (cl a) ≠ 0) (hstep : ℓ true (δ false) ≠ 0) :
+    variations T ≤ LinearMap.range cl := by
+  apply variations_le_range T δ ℓ hT cl P square
+  intro j
+  refine ⟨false, a, ha, ?_⟩
+  cases j
+  · exact .refl
+  · exact .single hstep
+
+open AlgebraicGeometry ProjectiveLineProductChowFiberRealization in
+example : GeometricHodge.At (projectiveLineProductStructureMorphism ℂ) 2 1
+    ordinaryChowCycleClass :=
+  QuadricCommonFixed.target
+
+-- A different map per edge always works here. A single simultaneous
+-- factor would force the nonzero difference to be zero for the zero map.
+open QuadricRulingRepresentatives SplitResidualProbes SplitResidualObstruction in
+example :
+    let c : Module.End ℚ ProductH2 := 0
+    let w := test (𝟙 Line)
+    (∀ i j : Bool, i ≠ j → ∃ g : ℚ →ₗ[ℚ] ProductH2 ⧸ LinearMap.range c,
+      obstruction ℂ c betti (edge ℂ i j) = g (w (betti (edge ℂ i j)))) ∧
+    ¬ ∃ g : ℚ →ₗ[ℚ] ProductH2 ⧸ LinearMap.range c, ∀ i j : Bool, i ≠ j →
+      obstruction ℂ c betti (edge ℂ i j) = g (w (betti (edge ℂ i j))) := by
+  intro c w
+  constructor
+  · intro i j hij
+    have h : w (betti (edge ℂ i j)) = 1 := by
+      cases i <;> cases j
+      · exact (hij rfl).elim
+      · exact QuadricRestricted.cancellation.1
+      · exact QuadricRestricted.cancellation.2.1
+      · exact (hij rfl).elim
+    refine ⟨(LinearMap.id : Module.End ℚ ℚ).smulRight (obstruction ℂ c betti (edge ℂ i j)), ?_⟩
+    rw [h, LinearMap.smulRight_apply, LinearMap.id_apply, one_smul]
+  · rw [← le_iff_edge_factor ℂ c betti w]
+    intro h
+    have hx : cubic ℂ false true ∈ residual ℂ Bool := by
+      rw [cubic_eq ℂ (by decide : false ≠ true)]
+      exact (residual ℂ Bool).sub_mem
+        (SplitDiagonalAction.edge_mem_residual ℂ (by decide : true ≠ false))
+        (SplitDiagonalAction.edge_mem_residual ℂ (by decide : false ≠ true))
+    have hz := h ⟨⟨_, hx, rfl⟩, QuadricRestricted.cancellation.2.2.2⟩
+    rw [show c = 0 from rfl, LinearMap.range_zero, Submodule.mem_bot] at hz
+    exact QuadricRestricted.cancellation.2.2.1 hz
+
+open QuadricRulingRepresentatives SplitResidualObstruction RestrictedVariations
+  ProjectiveLineProductChowFiberRealization in
+example : Vanishes ℂ ordinaryChowCycleClass
+    ((correct (test (𝟙 Line)) QuadricRestricted.liftReading).comp betti) :=
+  QuadricRestricted.corrected_vanishes
 
 end
 
@@ -625,7 +792,97 @@ run_cmd do
       `HodgeConjecture.QuadricRulingTransport.fromGraphs_coefficients,
       `HodgeConjecture.QuadricRulingTransport.realize_fromGraphs,
       `HodgeConjecture.QuadricRulingTransport.fromGraphs_betti,
-      `HodgeConjecture.QuadricRulingTransport.cycle_fromGraphs] do
+      `HodgeConjecture.QuadricRulingTransport.cycle_fromGraphs,
+      `HodgeConjecture.ResidualTransport.ker_eq_range_iff,
+      `HodgeConjecture.ResidualTransport.map_range,
+      `HodgeConjecture.ResidualTransport.range_eq_map_iff,
+      `HodgeConjecture.ResidualTransport.range_eq_map_iff_sup,
+      `HodgeConjecture.ResidualTransport.vanishing_iff,
+      `HodgeConjecture.ResidualTransport.ker_eq_map_iff,
+      `HodgeConjecture.ResidualTransport.onRange,
+      `HodgeConjecture.ResidualTransport.onRange_surjective_iff,
+      `HodgeConjecture.ResidualTransport.onRange_injective_iff,
+      `HodgeConjecture.ResidualTransport.quotientEquiv,
+      `HodgeConjecture.ResidualTransport.equiv,
+      `HodgeConjecture.QuadricResidualTransport.alg_idempotent,
+      `HodgeConjecture.QuadricResidualTransport.square,
+      `HodgeConjecture.QuadricResidualTransport.alg_range,
+      `HodgeConjecture.QuadricResidualTransport.coverage,
+      `HodgeConjecture.QuadricResidualTransport.betti_image,
+      `HodgeConjecture.QuadricResidualTransport.faithful,
+      `HodgeConjecture.QuadricResidualTransport.bettiEquiv,
+      `HodgeConjecture.QuadricResidualTransport.bettiEquiv_apply,
+      `HodgeConjecture.QuadricResidualTransport.bettiEquiv_symm,
+      `HodgeConjecture.QuadricResidualTransport.specialize_comparison,
+      `HodgeConjecture.QuadricResidualTransport.sp_comparison,
+      `HodgeConjecture.ResidualTransport.map_mkQ_le_iff,
+      `HodgeConjecture.ResidualTransport.map_mkQ_eq_iff,
+      `HodgeConjecture.ResidualTransport.cover_iff_eq_sup_inf,
+      `HodgeConjecture.ResidualTransport.le_iff_inf_le_of_cover,
+      `HodgeConjecture.ResidualTransport.le_iff_of_mutual_cover,
+      `HodgeConjecture.ResidualTransport.le_range_iff_projected_kernels,
+      `HodgeConjecture.QuadricResidualTransport.restricted_image,
+      `HodgeConjecture.QuadricResidualTransport.alternating_source,
+      `HodgeConjecture.QuadricResidualTransport.projected_image,
+      `HodgeConjecture.QuadricResidualTransport.kernel_iff_vanishes,
+      `HodgeConjecture.QuadricResidualTransport.full_not_le_kernel,
+      `HodgeConjecture.SpecializationCoverage.cover_iff_map_le,
+      `HodgeConjecture.SpecializationCoverage.cover_iff_dual,
+      `HodgeConjecture.SpecializationCoverage.cover_iff_common_descent,
+      `HodgeConjecture.SpecializationCoverage.cover_of_invariant_tests,
+      `HodgeConjecture.SingularSpecialization.descends_iff,
+      `HodgeConjecture.SingularSpecialization.cover_iff_pullbacks,
+      `HodgeConjecture.SingularSpecialization.cover_iff_pullback,
+      `HodgeConjecture.QuadricCoverage.sum_pairing,
+      `HodgeConjecture.QuadricCoverage.cone_detected,
+      `HodgeConjecture.QuadricCoverage.homology_cover,
+      `HodgeConjecture.QuadricCoverage.homology_split,
+      `HodgeConjecture.QuadricCoverage.sum_algebraic,
+      `HodgeConjecture.QuadricCoverage.remainder,
+      `HodgeConjecture.QuadricCoverage.betti_split,
+      `HodgeConjecture.QuadricCoverage.specialization_cover,
+      `HodgeConjecture.QuadricCoverage.signed_outside,
+      `HodgeConjecture.QuadricCoverage.algebraic,
+      `HodgeConjecture.QuadricHodgeTarget.product_smooth,
+      `HodgeConjecture.QuadricHodgeTarget.invariant_detected,
+      `HodgeConjecture.QuadricHodgeTarget.specialize_swap,
+      `HodgeConjecture.QuadricHodgeTarget.target,
+      `HodgeConjecture.QuadricResidualSupport.graph_kernel_span,
+      `HodgeConjecture.CommonFixed.variations,
+      `HodgeConjecture.CommonFixed.fixedDual,
+      `HodgeConjecture.CommonFixed.mem_fixedDual,
+      `HodgeConjecture.CommonFixed.fixedDual_eq,
+      `HodgeConjecture.CommonFixed.cover_iff,
+      `HodgeConjecture.CommonFixed.fixedDual_eq_pullbacks_iff,
+      `HodgeConjecture.CommonFixed.specialization_cover_iff,
+      `HodgeConjecture.CommonFixed.direction_mem,
+      `HodgeConjecture.CommonFixed.direction_of_path,
+      `HodgeConjecture.CommonFixed.variations_le,
+      `HodgeConjecture.CommonFixed.fixedDual_eq_span_annihilator,
+      `HodgeConjecture.CommonFixed.variations_le_range,
+      `HodgeConjecture.SplitCommonFixed.action,
+      `HodgeConjecture.SplitCommonFixed.edge_mem_iff,
+      `HodgeConjecture.SplitCommonFixed.variations_le_residual,
+      `HodgeConjecture.SplitCommonFixed.variations_eq_iff,
+      `HodgeConjecture.SplitCommonFixed.fixedDual_eq_diagonal_iff,
+      `HodgeConjecture.SplitCommonFixed.flips_iff,
+      `HodgeConjecture.GeometricHodge.at_of_reachable_variations,
+      `HodgeConjecture.SingularSpecialization.evaluation_mem_fixedDual,
+      `HodgeConjecture.SingularSpecialization.common_fixed_iff,
+      `HodgeConjecture.SingularSpecialization.variations_eq_kernels_iff,
+      `HodgeConjecture.QuadricCommonFixed.monodromy_from_chart,
+      `HodgeConjecture.QuadricCommonFixed.homology_fixed,
+      `HodgeConjecture.QuadricCommonFixed.betti_fixed,
+      `HodgeConjecture.QuadricCommonFixed.reflection,
+      `HodgeConjecture.QuadricCommonFixed.target_of_one,
+      `HodgeConjecture.QuadricCommonFixed.target,
+      `HodgeConjecture.QuadricRestricted.liftReading,
+      `HodgeConjecture.QuadricRestricted.liftReading_apply,
+      `HodgeConjecture.QuadricRestricted.sectionOn,
+      `HodgeConjecture.QuadricRestricted.correct_eq_sign,
+      `HodgeConjecture.QuadricRestricted.cancellation,
+      `HodgeConjecture.QuadricRestricted.restricted_image,
+      `HodgeConjecture.QuadricRestricted.corrected_vanishes] do
     unless (env.find? declaration).isSome do
       throwError "Missing declaration {declaration}"
     let axioms ← Lean.collectAxioms declaration
@@ -633,5 +890,68 @@ run_cmd do
       unless permitted.contains axiomName do
         throwError "Unexpected axiom {axiomName} in {declaration}"
     logInfo m!"PASS {declaration} with {axioms.toList}"
+  -- Fail closed if imported project proofs are unavailable to the traversal.
+  for imported in env.header.modules do
+    if (`HodgeConjecture).isPrefixOf imported.module then
+      unless imported.importAll && imported.hasData do
+        throwError "Private bodies unavailable for {imported.module}"
+  let forbidden : List Name := [
+      `HodgeConjecture.ProjectiveLineProductBetti.classes_span_of_coordinateProbe_injective,
+      `HodgeConjecture.ProjectiveLineProductBetti.classes_span_of_mayer_vietoris,
+      `HodgeConjecture.ProjectiveLineProductBetti.classes_span_of_local_cover,
+      `HodgeConjecture.ProjectiveLineProductAlmostSpanning.classes_span_of_overlapH1_generated,
+      `HodgeConjecture.ProjectiveLineProductSpanning.classes_span,
+      `HodgeConjecture.ProjectiveLineProductSpanning.coordinateSection_surjective,
+      `HodgeConjecture.ProjectiveLineProductSpanning.coordinateProbe_injective,
+      `HodgeConjecture.ProjectiveLineProductSpanning.coordinateEquiv,
+      `HodgeConjecture.ProjectiveLineProductGraph.test_eq,
+      `HodgeConjecture.ProjectiveLineProductGraph.graph_tests_injective,
+      `HodgeConjecture.ProjectiveLineProductGraph.diagonal_kernel_iff,
+      `HodgeConjecture.ProjectiveLineProductChowFiberRealization.fiberBettiRealization_surjective,
+      `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowCycleClass_surjective,
+      `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowCycleClass_injective,
+      `HodgeConjecture.ProjectiveLineProductChowFiberRealization.ordinaryChowBettiEquiv,
+      `HodgeConjecture.QuadricRulingHomology.rulings]
+  for d in forbidden do
+    unless (env.find? d).isSome do throwError "Unknown dependency exclusion {d}"
+  let checks : List (Name × List Name) := [
+    (`HodgeConjecture.QuadricSpecialization.sp_kernel,
+      [`HodgeConjecture.QuadricSpecialization.sp_zero_iff,
+       `HodgeConjecture.QuadricRulingHomology.evaluation_vanishingCycle]),
+    (`HodgeConjecture.QuadricResidualTransport.betti_image,
+      [`HodgeConjecture.QuadricResidualProbe.chow, `HodgeConjecture.QuadricRulingPush.realize_push]),
+    (`HodgeConjecture.QuadricResidualTransport.bettiEquiv_symm,
+      [`HodgeConjecture.QuadricResidualTransport.alg_range,
+       `HodgeConjecture.QuadricResidualSupport.anti_chart_zero]),
+    (`HodgeConjecture.QuadricCoverage.homology_split,
+      [`HodgeConjecture.SingularSpecialization.cover_iff_pullback,
+       `HodgeConjecture.QuadricSpecialization.cone_image,
+       `HodgeConjecture.QuadricResidualSupport.graph_kernel_span]),
+    (`HodgeConjecture.QuadricCoverage.algebraic,
+      [`HodgeConjecture.QuadricCoverage.sum_algebraic,
+       `HodgeConjecture.QuadricResidualSupport.graph_kernel_span,
+       `HodgeConjecture.QuadricResidualProbe.chow]),
+    (`HodgeConjecture.QuadricCommonFixed.homology_fixed,
+      [`HodgeConjecture.SingularSpecialization.common_fixed_iff,
+       `HodgeConjecture.QuadricCommonFixed.monodromy_from_chart,
+       `HodgeConjecture.QuadricSpecialization.cone_image]),
+    (`HodgeConjecture.QuadricCommonFixed.target,
+      [`HodgeConjecture.QuadricCommonFixed.betti_fixed,
+       `HodgeConjecture.QuadricCommonFixed.monodromy_from_chart,
+       `HodgeConjecture.QuadricResidualProbe.sign_from_chart,
+       `HodgeConjecture.CommonFixed.variations_le_range,
+       `HodgeConjecture.GeometricHodge.at_of_reachable_variations,
+       `HodgeConjecture.QuadricRulingPush.realize_push]),
+    (`HodgeConjecture.QuadricRestricted.corrected_vanishes,
+      [`HodgeConjecture.QuadricRestricted.correct_eq_sign,
+       `HodgeConjecture.QuadricCoverage.remainder,
+       `HodgeConjecture.QuadricResidualProbe.chow])]
+  for (endpoint, required) in checks do
+    let deps := HodgeConjecture.Research.declarationDependencies env endpoint
+    for d in required do
+      unless deps.contains d do throwError "Missing dependency {d} for {endpoint}"
+    for d in forbidden do
+      if deps.contains d then throwError "Unexpected dependency {d} for {endpoint}"
+    logInfo m!"Verified proof dependencies for {endpoint}"
 
 end

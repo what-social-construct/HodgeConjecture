@@ -1,16 +1,18 @@
 module
 
+public import HodgeConjecture.LinearAlgebra.SpecializationCoverage
 public import HodgeConjecture.Realization.GeometricHodgeStatement
 public import HodgeConjecture.Realization.FilteredHodgeTarget
 public import HodgeConjecture.Realization.Chow.GraphDiagonalComparison
+public import HodgeConjecture.Realization.Chow.ResidualCoverage
 public import HodgeConjecture.Realization.Chow.ToricTransposeExclusion
 
 /-!
 # From the geometric Hodge target to exclusion
 
 Only the adapter to the older model needs the type theorem for the cycle map.
-The quotient and mixed-block tests are exact reformulations. The finite split
-construction is a separate sufficient criterion with an explicit coverage input.
+The quotient and mixed-block tests are exact reformulations. The split and
+specialization tests keep coverage and the reverse inclusions explicit.
 -/
 
 @[expose] public noncomputable section
@@ -72,6 +74,35 @@ theorem at_iff_mixed_zero :
       ∃ z : Chow f d p, (1 - operator α).comp ((comparison cl).comp (operator z)) = 0 := by
   simp only [At, complement_from_graph_zero_iff]
 
+/-- Under coverage in both directions modulo cycles, the fixed Hodge target
+is equivalent to realizing each specialization kernel by its projected cycles. -/
+theorem at_iff_projected_kernels {ι : Type*} {F : ι → Type*}
+    [∀ i, AddCommGroup (F i)] [∀ i, Module ℚ (F i)]
+    {S : ∀ i, Betti f p →ₗ[ℚ] F i}
+    {P : ι → Module.End ℚ (Chow f d p)} {Q : ι → Module.End ℚ (Betti f p)}
+    (hc : hodgeClasses f d p ≤ LinearMap.range cl ⊔ ⨆ i, LinearMap.ker (S i))
+    (hr : ∀ i, LinearMap.ker (S i) ≤ LinearMap.range cl ⊔ hodgeClasses f d p)
+    (hker : ∀ i, LinearMap.ker (S i) = LinearMap.range (Q i))
+    (hq : ∀ i, IsIdempotentElem (Q i))
+    (h : ∀ i a, cl (P i a) = Q i (cl a)) :
+    At f d p cl ↔ ∀ i, LinearMap.ker (S i) = (LinearMap.range (P i)).map cl :=
+  ResidualTransport.le_range_iff_projected_kernels hc hr hker hq h
+
+/-- Obtain forward coverage from a subspace of known classes and dual
+invariants. Each specialization kills the differences for its own operator.
+The kernel lifts remain a separate geometric input. -/
+theorem at_of_invariant_tests {ι : Type*} {F : ι → Type*}
+    [∀ i, AddCommGroup (F i)] [∀ i, Module ℚ (F i)]
+    (S : ∀ i, Betti f p →ₗ[ℚ] F i) (T : ι → Module.End ℚ (Betti f p))
+    {B : Submodule ℚ (Betti f p)} (hb : B ≤ LinearMap.range cl)
+    (hs : ∀ i x, S i (T i x) = S i x)
+    (hfix : ∀ φ : Module.Dual ℚ (Betti f p), (∀ i, φ.comp (T i) = φ) →
+      (∀ x ∈ B, φ x = 0) → ∀ x ∈ hodgeClasses f d p, φ x = 0)
+    (hlift : ∀ i, LinearMap.ker (S i) ≤ LinearMap.range cl) :
+    At f d p cl :=
+  (SpecializationCoverage.cover_of_invariant_tests S T hs hfix).trans
+    (sup_le hb (iSup_le hlift))
+
 variable (K : Type) [Field K] {I : Type} [Fintype I] [DecidableEq I]
   (L : EndAlgebra K I →ₗ[ℚ] Betti f p)
 
@@ -85,6 +116,21 @@ theorem counterexample_forces_edge (hc : Covers K cl L (hodgeClasses f d p))
 theorem at_of_offDiagonal_vanishing (hc : Covers K cl L (hodgeClasses f d p))
     (hv : Vanishes K cl L) : At f d p cl :=
   fun _ h ↦ le_range_of_vanishing K cl L _ hc hv h
+
+/-- One cover and the cycle type theorem suffice when the test is taken
+on every residual combination whose image has Hodge type. -/
+theorem at_iff_residual_on_hodge (hc : Covers K cl L (hodgeClasses f d p))
+    (hType : LinearMap.range cl ≤ hodgeClasses f d p) :
+    At f d p cl ↔ ∀ x ∈ residual K I, L x ∈ hodgeClasses f d p →
+      obstruction K cl L x = 0 :=
+  le_range_iff_on_target K cl L _ hc hType
+
+/-- The reverse inclusion modulo cycles upgrades the sufficient edge
+test to an equivalence. -/
+theorem at_iff_offDiagonal_vanishing (hc : Covers K cl L (hodgeClasses f d p))
+    (hr : (residual K I).map L ≤ LinearMap.range cl ⊔ hodgeClasses f d p) :
+    At f d p cl ↔ Vanishes K cl L :=
+  le_range_iff_vanishes_of_covers K cl L _ hc hr
 
 open ToricResidualExclusion DiagonalToric
 

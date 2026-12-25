@@ -1,6 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.GeometricHodgeBridge
+public import HodgeConjecture.Realization.RestrictedHodgeVariations
 public import HodgeConjecture.Realization.Chow.ToricResidualExclusion
 public import HodgeConjecture.Geometry.ProjectiveLineSmooth
 public import HodgeConjecture.Realization.DeRham.ProjectiveLineCanonicalComparison
@@ -72,6 +73,69 @@ example : Vanishes ℚ (0 : ℚ →ₗ[ℚ] ℚ) (0 : EndAlgebra ℚ (Fin 2) →
     (show (1 : ℚ) ∈ (⊤ : Submodule ℚ ℚ) from trivial)
   obtain ⟨x,hx⟩ := h
   exact zero_ne_one hx
+
+-- The reverse inclusion can fail even though a one-sided cover is enough
+-- for vanishing on residual combinations landing in the prescribed target.
+example (L : EndAlgebra ℚ (Fin 2) →ₗ[ℚ] ℚ) :
+    ∀ x ∈ residual ℚ (Fin 2), L x ∈ (⊥ : Submodule ℚ ℚ) →
+      obstruction ℚ (0 : Module.End ℚ ℚ) L x = 0 :=
+  (le_range_iff_on_target ℚ (0 : Module.End ℚ ℚ) L ⊥ bot_le
+    (by simp)).mp bot_le
+
+-- With no vanishing summands, the cover itself must already realize the target.
+open LinearMap in
+example {A V : Type*} [AddCommGroup A] [Module ℚ A] [AddCommGroup V] [Module ℚ V]
+    (cl : A →ₗ[ℚ] V) (E : Submodule ℚ V)
+    (S : Empty → Module.End ℚ V)
+    (hc : E ≤ range cl ⊔ ⨆ i, ker (S i)) : E ≤ range cl := by
+  apply (ResidualTransport.le_range_iff_projected_kernels
+    (F := fun _ : Empty ↦ V) (S := S) (p := fun _ ↦ 0) (q := fun _ ↦ 0)
+    hc (by simp) (by simp) (by simp) (by simp)).mpr
+  simp
+
+-- A linear filtration test, independent of any variety. The two generators
+-- both fail it. The correction kills one and sends the other to their difference.
+open RestrictedVariations in
+example :
+    let w : (ℚ × ℚ) →ₗ[ℚ] ℚ := LinearMap.fst ℚ ℚ ℚ + LinearMap.snd ℚ ℚ ℚ
+    let r : ℚ →ₗ[ℚ] ℚ × ℚ := LinearMap.inl ℚ ℚ ℚ
+    let F := fun _ : ℤ ↦ LinearMap.ker (RationalComplexification.map w)
+    let E := HodgeFiltration.rationalHodgeClasses F 1
+    ((1, 0) : ℚ × ℚ) ∉ E ∧ ((0, 1) : ℚ × ℚ) ∉ E ∧
+      correct w r (1, 0) = 0 ∧ correct w r (0, 1) = (-1, 1) ∧
+      (⊤ : Submodule ℚ (ℚ × ℚ)).map (correct w r) = E := by
+  intro w r F E
+  have he : E = LinearMap.ker w := by
+    ext x
+    change x ∈ HodgeFiltration.rationalHodgeClasses F 1 ↔ _
+    rw [HodgeFiltration.mem_rationalHodgeClasses_iff]
+    change RationalComplexification.embedding _ x ∈
+      LinearMap.ker (RationalComplexification.map w) ↔ _
+    rw [LinearMap.mem_ker, RationalComplexification.map_embedding, LinearMap.mem_ker]
+    exact map_eq_zero_iff (RationalComplexification.embedding ℚ)
+      (RationalComplexification.embedding_injective ℚ)
+  have hr : SectionOn w r ⊤ := by
+    intro x _
+    exact ⟨by simp, by simp [w, r]⟩
+  rw [he, map_correct w r hr, top_inf_eq]
+  simp [correct_apply, w, r, LinearMap.mem_ker]
+
+-- The corrected lifts can be tested with any section, and a section
+-- exists independently of the cycle map.
+open GeometricHodge RestrictedVariations in
+example {X : Scheme.{0}} (f : X ⟶ Spec (.of ℂ)) (d p : ℕ)
+    [SmoothOfRelativeDimension d f] [IsNoetherian X] [LocallyOfFiniteType f]
+    (cl : GeometricHodge.Chow f d p →ₗ[ℚ] Betti f p)
+    {B : Submodule ℚ (Betti f p)} (hb : B ≤ LinearMap.range cl)
+    (ht : B ≤ hodgeClasses f d p) (L : EndAlgebra ℚ (Fin 3) →ₗ[ℚ] Betti f p)
+    (hc : hodgeClasses f d p ≤ B ⊔ (residual ℚ (Fin 3)).map L) :
+    At f d p cl ↔ ∀ r, SectionOn (filtrationReading f d p) r ((residual ℚ (Fin 3)).map L) →
+      Vanishes ℚ cl ((correct (filtrationReading f d p) r).comp L) := by
+  constructor
+  · exact fun h r hr ↦ (at_iff_corrected_edges cl hb ht ℚ L hc r hr).mp h
+  · intro h
+    obtain ⟨r, hr⟩ := exists_section (filtrationReading f d p) ((residual ℚ (Fin 3)).map L)
+    exact (at_iff_corrected_edges cl hb ht ℚ L hc r hr).mpr (h r hr)
 
 end
 
@@ -190,7 +254,39 @@ run_cmd do
       `HodgeConjecture.GeometricHodge.counterexample_forces_separation,
       `HodgeConjecture.GeometricHodge.statement_iff_forFamily,
       `HodgeConjecture.GeometricHodge.statement_iff_no_counterexample,
-      `HodgeConjecture.GeometricHodge.statement_iff_mixed_zero]
+      `HodgeConjecture.GeometricHodge.statement_iff_mixed_zero,
+      `HodgeConjecture.SplitResidualObstruction.covers_iff_map_le,
+      `HodgeConjecture.SplitResidualObstruction.map_eq_obstruction_iff,
+      `HodgeConjecture.SplitResidualObstruction.le_range_iff_vanishes_of_covers,
+      `HodgeConjecture.SplitResidualObstruction.covers_iff_eq_sup,
+      `HodgeConjecture.SplitResidualObstruction.le_range_iff_on_target,
+      `HodgeConjecture.GeometricHodge.at_iff_projected_kernels,
+      `HodgeConjecture.GeometricHodge.at_iff_residual_on_hodge,
+      `HodgeConjecture.GeometricHodge.at_iff_offDiagonal_vanishing,
+      `HodgeConjecture.GeometricHodge.at_of_invariant_tests,
+      `HodgeConjecture.RestrictedVariations.le_iff_of_cover,
+      `HodgeConjecture.RestrictedVariations.le_iff_of_fixed,
+      `HodgeConjecture.RestrictedVariations.le_iff_dual,
+      `HodgeConjecture.RestrictedVariations.SectionOn,
+      `HodgeConjecture.RestrictedVariations.exists_section,
+      `HodgeConjecture.RestrictedVariations.correct,
+      `HodgeConjecture.RestrictedVariations.correct_apply,
+      `HodgeConjecture.RestrictedVariations.correct_of_mem_ker,
+      `HodgeConjecture.RestrictedVariations.map_correct,
+      `HodgeConjecture.RestrictedVariations.le_iff_factor,
+      `HodgeConjecture.RestrictedVariations.le_iff_directions,
+      `HodgeConjecture.SplitResidualObstruction.le_iff_edge_factor,
+      `HodgeConjecture.SplitResidualObstruction.le_iff_corrected_edges,
+      `HodgeConjecture.SplitResidualObstruction.vanishes_iff_separating_actions,
+      `HodgeConjecture.GeometricHodge.FiltrationQuotient,
+      `HodgeConjecture.GeometricHodge.filtrationReading,
+      `HodgeConjecture.GeometricHodge.ker_filtrationReading,
+      `HodgeConjecture.GeometricHodge.at_iff_restricted_variations,
+      `HodgeConjecture.GeometricHodge.at_iff_corrected_directions,
+      `HodgeConjecture.GeometricHodge.at_of_reachable_corrections,
+      `HodgeConjecture.GeometricHodge.at_iff_edge_factor,
+      `HodgeConjecture.GeometricHodge.at_iff_corrected_edges,
+      `HodgeConjecture.GeometricHodge.at_iff_corrected_invariance]
   for name in declarations do
     unless (env.find? name).isSome do
       throwError "Missing declaration {name}"
