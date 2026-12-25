@@ -1,0 +1,212 @@
+# Common fixed functionals and algebraic representatives
+
+Working note, 2026-12-24. Continuation of [coverage](0078-specialization-coverage.md)
+on [d7bb5b9](https://github.com/what-social-construct/HodgeConjecture/commit/d7bb5b96ab00ded50047f6a269145e2462b90943).
+The checked Lean declarations are in [1ea3df2](https://github.com/what-social-construct/HodgeConjecture/commit/1ea3df226b42d1fe1926e758ca89541a003928fa).
+The new results separate two questions. Which functionals survive all
+the operators? When does an algebraic representative for one moving
+direction supply representatives for other directions?
+
+## Exactly which functionals survive
+
+Let $V$ be a vector space over a field $K$, and let $T_i$ be any family
+of linear endomorphisms of $V$. Write
+
+$$
+D=\sum_i\operatorname{im}(1-T_i),\qquad
+F=\{\phi\in V^*:\forall i,\ \phi T_i=\phi\}.
+$$
+
+With the algebraic dual, $F=D^\perp$. For arbitrary subspaces $B,E\subseteq V$
+and arbitrary linear maps $s_i:V\to W_i$, we have
+
+$$
+\begin{aligned}
+E\subseteq B+D &\iff B^\perp\cap F\subseteq E^\perp,\\
+F=\bigcap_i\operatorname{im}s_i^*
+&\iff D=\sum_i\ker s_i.
+\end{aligned}
+$$
+
+Thus when the two sums agree, the first line also tests coverage by the
+specialization kernels. This only requires equality of the total sums.
+For instance, take $V=\mathbf Q$, $s_0=s_1=0$, $T_0=0$, $T_1=1$.
+The sums agree even though $\operatorname{im}(1-T_1)=0\ne\ker s_1$.
+This linear example uses a noninvertible endomorphism.
+Both criteria apply without finiteness, commutation, or a chosen basis.
+
+See [`CommonFixed`](../../HodgeConjecture/LinearAlgebra/CommonFixed.lean)
+for `variations`, `fixedDual`, `mem_fixedDual`, `fixedDual_eq`, `cover_iff`,
+`fixedDual_eq_pullbacks_iff` and `specialization_cover_iff`.
+
+For continuous maps $m_i:X\to X$ and $s_i:X\to Y_i$ of spaces in
+`TopCat.{0}`, the comparison on rational singular homology in any degree
+$n$ has the following exact cohomological test.
+
+$$
+\sum_i\operatorname{im}(1-(m_i)_*)=\sum_i\ker (s_i)_*
+\iff
+\left(\forall z\in H^n(X,\mathbf Q),\
+  (\forall i,\ m_i^*z=z)\iff(\forall i,\ \exists w_i,\ s_i^*w_i=z)\right).
+$$
+
+The same $z$ must descend for every $i$. The preimages can differ.
+[`SingularSpecialization`](../../HodgeConjecture/Realization/Betti/CommonFixed.lean)
+uses `evaluation_mem_fixedDual` and `common_fixed_iff` to prove
+`variations_eq_kernels_iff` by naturality of singular evaluation.
+
+## Propagation of a representative
+
+Suppose $T_i x=x+\ell_i(x)\delta_i$ for vectors $\delta_i$ and linear
+functionals $\ell_i$. A stable subspace containing $x$ contains $\delta_i$
+whenever $\ell_i(x)\ne0$. Draw a directed edge $i\to j$ when
+$\ell_j(\delta_i)\ne0$. Membership propagates along every finite directed
+path, including a path of length zero. If all $\ell_i$ are nonzero, then
+$F=(\operatorname{span}\{\delta_i\})^\perp$.
+
+Let $c:A\to V$ be linear. Suppose there are linear endomorphisms $P_i$
+of $A$ with $cP_i=T_ic$. The lift in one step is explicit. If
+$\ell_i(c(a))\ne0$, then
+
+$$
+ c\left(\frac{P_i a-a}{\ell_i(c(a))}\right)=\delta_i.
+$$
+
+If every $j$ is reachable from some $i$ with such an $a$, then
+$D\subseteq\operatorname{im}c$. Different starting classes are allowed.
+The Lean proof uses stability of the image. See `CommonFixed.direction_mem`,
+`direction_of_path`, `variations_le`, `fixedDual_eq_span_annihilator` and
+`variations_le_range`.
+
+[`GeometricHodge.at_of_reachable_variations`](../../HodgeConjecture/Realization/CommonFixedTarget.lean)
+takes a complex scheme `X : Scheme.{0}` with structure map $f$, natural
+numbers $d,p$, `SmoothOfRelativeDimension d f`, `IsNoetherian X` and
+`LocallyOfFiniteType f`. Take $A=\mathrm{CH}_{d-p}(X)_{\mathbf Q}$,
+$V=H^{2p}(X(\mathbf C),\mathbf Q)$, $E=$ `hodgeClasses f d p` and a
+proposed $\mathbf Q$-linear cycle map $c$. In addition to the rank-one
+formula, commuting squares and reachability above, require
+$B\subseteq\operatorname{im}c$ and $B^\perp\cap F\subseteq E^\perp$.
+Then `At f d p c` holds. Indeed $E\subseteq B+D\subseteq\operatorname{im}c$.
+This application does not need a separate specialization map.
+
+## A family on split Chow correspondences
+
+Use the rational endomorphism algebra of split points over any field,
+with a finite label type $I$ with decidable equality. Choose any family
+of functions $t_s:I\to\mathbf Q^\times$ and let $T_s$ be conjugation by
+the corresponding diagonal operator. Let $r$ be diagonal restriction,
+$R=\ker r$, and $e_{ij}$ the correspondence from $i$ to $j$. Then
+
+$$
+\begin{aligned}
+e_{ij}\in D &\iff \exists s,\ t_s(i)\ne t_s(j),\\
+D=R &\iff (i\mapsto(t_s(i))_s)\text{ is injective}
+\iff F=\operatorname{im}r^* .
+\end{aligned}
+$$
+
+Indeed, $T_s e_{ij}=(t_s(j)/t_s(i))e_{ij}$. When all the weights agree
+on $i,j$, extracting entry $(j,i)$ gives an invariant functional taking
+$e_{ij}$ to $1$. For $i\ne j$ it cannot factor through $r$.
+Conversely, a single unequal weight puts that edge in $D$. The residual
+is generated by these ordered edges and every variation has zero
+diagonal.
+
+For flips of individual labels, the chosen labels may omit at most one.
+On three labels a single flip misses the two directed edges between
+the other labels. Two distinct flips detect all six edges. The criterion
+also applies when $I$ is empty or a singleton. The split operators are
+Chow correspondences. Identifying them with monodromy in a geometric
+family would require a separate construction.
+
+See [`SplitCommonFixed`](../../HodgeConjecture/Realization/Chow/Examples/SplitCommonFixed.lean)
+for `action`, `edge_mem_iff`, `variations_le_residual`, `variations_eq_iff`,
+`fixedDual_eq_diagonal_iff` and `flips_iff`.
+
+## One normalized ruling on the smooth quadric
+
+Let $X=\mathbf P^1_{\mathbf C}\times\mathbf P^1_{\mathbf C}$ and let
+$u,v$ be `firstClass` and `secondClass`. Write $t_\Delta,t_\Gamma$ for
+the diagonal and conjugation graph readings, $\delta=v-u$, and $M$ for
+the pullback in degree two under actual parameter monodromy. Let $T$ be
+the corresponding homological pushforward.
+
+The chart computation `QuadricResidualSupport.graph_kernel_span` puts
+$z-t_\Gamma(z)u$ on the line of $u+v$. The geometric parameter change
+and factor exchange agree on $u,v$, hence on $z$. The chart formula for
+the sign projection gives $Mz=z+t_\Gamma(z)\delta$.
+Thus $Mz=z$ iff $t_\Gamma(z)=0$, which is precisely descent from the
+cone. The singular comparison proves the first equality below. For the
+second, any invariant functional is determined by its value on $u+v$,
+and the invariant $t_\Delta$ takes that sum to $2$.
+
+$$
+\{\psi\in H_2(X)^*:\psi T=\psi\}=\operatorname{im}(\mathrm{sp}^*),
+\qquad
+\{\phi\in H^2(X)^*:\phi M=\phi\}=\mathbf Q\, t_\Delta .
+$$
+
+In particular $t_\Delta(u)=t_\Gamma(u)=1$. For the first zero ruling
+$C$ and the geometric exchange pushforward $P$ on rational divisor Chow,
+the two hypotheses on a proposed linear map $c$ are
+
+$$
+ c(C)=u,\qquad \forall a,\quad c(Pa)=M(c(a)).
+$$
+
+The line $B=\mathbf Q u$ detects all fixed functionals, and $c(PC-C)=\delta$.
+The resulting target is
+
+```lean
+GeometricHodge.At (projectiveLineProductStructureMorphism ℂ) 2 1 cl
+```
+
+[`QuadricCommonFixed`](../../HodgeConjecture/Realization/QuadricCommonFixed.lean)
+proves `reflection`, `monodromy_from_chart`, `betti_fixed`, `homology_fixed`,
+`target_of_one` and `target`. The last instantiates $c$ with
+`ordinaryChowCycleClass` using `ordinaryChowCycleClass_first` and
+`QuadricRulingPush.realize_push`. The existing construction of the map
+and the verification of the Chow action use the presentation by both
+fibers. The new argument covers all of rational $H^2$ and therefore
+needs no computation of the holomorphic filtration.
+
+## Remaining dependencies
+
+For a new variety the geometric tasks are to construct the operators,
+prove the commuting squares on cycles, find enough initial readings and
+paths, and control the common fixed tests on the Hodge subspace.
+The rank-one argument lifts the whole variation space. If the cycle
+map has Hodge type and some variation is non-Hodge, that conclusion
+would be too strong. The useful next test there is to isolate
+$D\cap E$ and lift combinations in this intersection, as in the
+[restricted residual criterion](0077-residual-transport.md#both-inclusions-from-a-cover).
+No general monodromy family or preservation of algebraic classes by
+monodromy is assumed for all smooth projective varieties.
+
+## Verification
+
+From the repository root, run
+
+```sh
+LEAN_NUM_THREADS=1 make LAKE='lake --no-cache' check-quadric-specialization
+```
+
+The [verification file](../QuadricSpecializationVerification.lean)
+includes all 28 new public declarations. The four new examples check
+equality of total sums with unequal individual terms, the three-label
+flip test, one directed step from a known class and the fixed Hodge
+target for the existing quadric realization.
+
+The transitive checks on `homology_fixed` and `target` require
+`monodromy_from_chart`. The former also requires the singular comparison
+and `cone_image`. The latter requires `betti_fixed`, `sign_from_chart`,
+`variations_le_range`, `at_of_reachable_variations` and `realize_push`.
+The exclusion list includes the earlier global spanning theorems,
+`QuadricRulingHomology.rulings`, and the global injectivity and
+surjectivity results for `ordinaryChowCycleClass`. The local proof still
+uses cohomology on a chart and its overlap to obtain the graph kernel.
+
+The Lean 4.35.0 run passed all 214 import checks, the 4,954-job build,
+22 examples, 626 named axiom checks and seven transitive proof checks.
+The only permitted axioms were `propext`, `Classical.choice` and
+`Quot.sound`.

@@ -14,6 +14,22 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0081-toric-fixed-vertices.md](0081-toric-fixed-vertices.md) classifies
+  simultaneous flip-fixed families and constructs the signed Chow
+  projector on the split scheme of pairs. It records the stability and
+  transport needed to use the projector at the Hodge target.
+- [0080-restricted-variations.md](0080-restricted-variations.md) generates
+  the intersection with the Hodge subspace by correcting the directions.
+  It gives an exact ordered-edge test and a quadric cancellation example.
+- [0079-common-fixed.md](0079-common-fixed.md) computes common fixed
+  functionals and propagates algebraic lifts. It gives the exact separation
+  test on split Chow correspondences and a one-ruling proof on the quadric.
+- [0078-specialization-coverage.md](0078-specialization-coverage.md) tests
+  coverage by common pullbacks and uses the ruling sum and cone contraction
+  at the fixed Hodge target of the smooth quadric.
+- [0077-residual-transport.md](0077-residual-transport.md) gives an exact
+  criterion for a specialization kernel to equal the realized projector
+  image. It proves the comparison and a restricted inverse on the quadric.
 - [0076-quadric-ruling-transport.md](0076-quadric-ruling-transport.md) identifies
   the full two-sheet residual plane with divisor Chow, supported cohomology
   and absolute cohomology on the quadric. It computes transport on raw

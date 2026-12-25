@@ -88,6 +88,48 @@ putative surviving edge. Two different points supporting opposite directions
 do not suffice. If the residual is empty the edge test is vacuous and
 coverage already asks for $E\subseteq A$.
 
+### When coverage gives an equivalence
+
+The [two inclusions](working/0077-residual-transport.md#both-inclusions-from-a-cover)
+give $q(E)=qL(R)$ exactly when coverage holds and $L(R)\subseteq A+E$.
+Under both conditions, `at_iff_offDiagonal_vanishing` makes the ordered
+edge test equivalent to `At`. With just coverage and the cycle type
+theorem $A\subseteq E$, one has $E=A+(L(R)\cap E)$. In that case
+`at_iff_residual_on_hodge` tests all residual combinations landing in $E$.
+For a family of specialization kernels, `at_iff_projected_kernels` records
+the separate coverage, type and projector hypotheses.
+
+The [common pullback criterion](working/0078-specialization-coverage.md)
+tests coverage against the functionals factoring through every specialization.
+If $s_i T_i=s_i$, it suffices to test the common fixed functionals for the
+dual actions. With a known algebraic subspace and lifts for the kernels,
+`at_of_invariant_tests` proves `At`. The [smooth quadric application](../HodgeConjecture/Realization/QuadricHodgeTarget.lean)
+uses the sum of the two rulings and the contraction to the cone. It proves
+the fixed target in codimension one for the product's existing cycle map.
+Run `make check-quadric-specialization` to check this example.
+
+The [common fixed space calculation](working/0079-common-fixed.md) gives
+the converse criterion. The fixed tests equal the common pullbacks iff
+the variation images and specialization kernels have the same total span.
+For rank-one differences, `at_of_reachable_variations` propagates lifts
+along nonzero pairings given intertwining actions on Chow. On the smooth
+quadric, `QuadricCommonFixed.target_of_one` uses just one normalization
+and the geometric action. For split Chow correspondences, the fixed tests
+factor through diagonal restriction exactly when the weights separate
+the labels. Realizing such a family on a general variety remains open.
+
+### When only combinations have Hodge type
+
+The [restricted variation calculation](working/0080-restricted-variations.md)
+uses a rational map $w$ to the filtration quotient with kernel $E$. For
+$B\subseteq A\cap E$ and $E\subseteq B+D$, it suffices to realize
+$D\cap E$. Choose a linear lift $r$ of the readings $w(D)$ into $D$.
+Then $(1-rw)(D)=D\cap E$. For $D=L(R)$ the ordinary ordered-edge test
+is exact on $(1-rw)L$. Equivalently one linear map must recover the
+obstruction on every edge from its filtration reading. The lift exists
+by linear algebra. Finding algebraic representatives of the corrected
+classes is still a geometric problem.
+
 ### Transpose on the toric variety
 
 [The toric support calculation](TORIC_RESIDUES.md) explains the
@@ -126,6 +168,26 @@ excludes both probes. No transpose on the Betti quotient is required.
   exchange of factors. `meetsTranspose_of_reparametrization` gives one
   sufficient law on the parameter scheme.
 
+### Fixed families and the Hodge subspace
+
+The [fixed-family calculation](working/0081-toric-fixed-vertices.md)
+identifies simultaneous flip-fixed maps over $\mathbf Q$ with locally
+constant choices of an ordered pair of distinct labels, for at least
+two labels. This holds on nonreduced test schemes. On a connected
+source a surviving signed probe therefore gives a unique vertex.
+
+Suppose $U=R\cap L^{-1}E$ is stable under label flips and transpose.
+A Chow correspondence on the split scheme of ordered pairs projects
+onto exactly $U$. For a suitable section $r$ its action $P_U$ satisfies
+$(1-rw)Lx=L(P_U x)$ on $R$. With the coverage above, the remaining test
+is algebraicity on $X$ of the signed probes of Hodge type. A geometric
+intersection argument on just those probes would suffice. A constant
+vertex already satisfies the basic support laws, so an independent
+transport argument is essential for this route.
+
+Run `make check-toric-fixed` for the
+[examples and axiom checks](ToricFixedVerification.lean).
+
 ### Verification
 
 The [scheme and action proofs](https://github.com/what-social-construct/HodgeConjecture/commit/52747980c406ca9a719c71dcd500f96a641219bc)
@@ -136,12 +198,15 @@ are checked at `3fa02a8`.
 The [Lean checks](GeometricHodgeVerification.lean) specialize `At` to the
 existing projective line cycle map in codimension one and test nonzero
 edges and signed probes, the empty residual, and failure of coverage for a
-zero comparison.
-The audit checks 111 named declarations against the standard Lean axioms.
+zero comparison. They also test the restricted comparison and an empty
+family of specialization kernels, cancellation in a model filtration
+and independence of the section used in the corrected edge test.
+The audit checks 143 named declarations against the standard Lean axioms.
 Run from the repository root.
 
 ```sh
 lake build HodgeConjecture.Realization.GeometricHodgeBridge \
+  HodgeConjecture.Realization.RestrictedHodgeVariations \
   HodgeConjecture.Realization.DeRham.ProjectiveLineCanonicalComparison \
   HodgeConjecture.Realization.DeRham.ProjectiveLineHodgeCycleClass \
   HodgeConjecture.Geometry.ProjectiveLineSmooth
