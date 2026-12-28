@@ -14,6 +14,24 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0086-graph-flips.md](0086-graph-flips.md) realizes non-scalar label
+  flips using the graph of a quadric retraction and reduces descent
+  on the product to a projection-degree test on dominant carriers.
+- [0085-algebraic-stability.md](0085-algebraic-stability.md) tests flips
+  and reversal modulo the cycle image, recovers signed representatives
+  under exact comparison and checks the two raw ruling cycles.
+- [0084-toric-readings.md](0084-toric-readings.md) descends signed
+  coordinates through a stable comparison kernel, identifies the
+  graph readings on the quadric and tests a single corrected sample
+  under stability of the algebraic preimage.
+- [0083-alternating-lift.md](0083-alternating-lift.md) cuts out the
+  alternating Chow correspondence and tests its image by exchange and
+  linear readings. On the quadric the resulting lift agrees with the
+  original representative before passing to rational equivalence.
+- [0082-vertex-transport.md](0082-vertex-transport.md) determines
+  transport within the fixed locus and joins opposite vertices by a
+  finite rational curve. It computes the resulting Chow realization
+  of both signs and tests its limitation on the quadric.
 - [0081-toric-fixed-vertices.md](0081-toric-fixed-vertices.md) classifies
   simultaneous flip-fixed families and constructs the signed Chow
   projector on the split scheme of pairs. It records the stability and

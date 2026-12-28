@@ -68,6 +68,10 @@ RULES["HodgeConjecture.Correspondence.GraphChowBaseComparison"] = (
     "HodgeConjecture.Collision",
     "HodgeConjecture.Realization",
 )
+for mod in ("EndomorphismGraph", "GraphProjectionDegree"):
+    RULES[f"HodgeConjecture.Correspondence.{mod}"] = RULES[
+        "HodgeConjecture.Correspondence.GraphChowBaseComparison"
+    ]
 RULES["HodgeConjecture.Realization.DeRham.PositiveDegree"] = (
     "HodgeConjecture.Boundary",
     "HodgeConjecture.Collision",
@@ -449,6 +453,21 @@ RULES["HodgeConjecture.Realization.GeometricHodgeStatement"] = (
     "HodgeConjecture.Realization.CommonFixedTarget",
     "HodgeConjecture.Realization.RestrictedHodgeVariations",
     "HodgeConjecture.Realization.ToricFixedHodge",
+    "HodgeConjecture.Realization.ToricVertexTransport",
+    "HodgeConjecture.Realization.ToricAlternatingHodge",
+    "HodgeConjecture.Realization.ToricReadingHodge",
+    "HodgeConjecture.Realization.ToricGeometricStability",
+    "HodgeConjecture.Realization.QuadricIncidenceComparison",
+    "HodgeConjecture.Realization.QuadricGraphOperators",
+    "HodgeConjecture.Realization.QuadricExchangeGraph",
+    "HodgeConjecture.Realization.Betti.QuadricRetraction",
+    "HodgeConjecture.Correspondence.EndomorphismGraph",
+    "HodgeConjecture.Correspondence.GraphProjectionDegree",
+    "HodgeConjecture.Realization.CycleOperators",
+    "HodgeConjecture.Realization.Betti.QuadricAlgebraicActions",
+    "HodgeConjecture.Realization.Betti.QuadricSampleCycles",
+    "HodgeConjecture.Realization.Betti.QuadricPairReadings",
+    "HodgeConjecture.Realization.Betti.QuadricAlternatingLift",
     "HodgeConjecture.Realization.Chow",
     "HodgeConjecture.Realization.HodgeClasses",
     "HodgeConjecture.Realization.HodgeTarget",
@@ -730,7 +749,10 @@ RULES["HodgeConjecture.Realization.ClopenCycleClass"] = (
 RULES["HodgeConjecture.Realization.Betti.SupportedRestriction"] = RULES[
     "HodgeConjecture.Realization.Betti.Clopen"
 ]
-for mod in ("OpenCycleClass", "ClopenNaturality"):
+for mod in (
+    "OpenCycleClass", "ClopenNaturality", "ClopenReflection",
+    "InvolutionCycleClass", "CycleOperators",
+):
     RULES[f"HodgeConjecture.Realization.{mod}"] = RULES[
         "HodgeConjecture.Realization.ClopenCycleClass"
     ]
@@ -762,7 +784,7 @@ for mod in ("ProjectiveLineSupported", "ProjectiveLineResidues"):
 
 for mod in (
     "InvolutionSplitting", "ResidualTransport", "SpecializationCoverage",
-    "CommonFixed", "RestrictedVariations",
+    "CommonFixed", "RestrictedVariations", "ExchangeReadings",
 ):
     RULES[f"HodgeConjecture.LinearAlgebra.{mod}"] = RULES[
         "HodgeConjecture.LinearAlgebra.Harmonic.Cohomology"
@@ -778,6 +800,54 @@ RULES["HodgeConjecture.Realization.Chow.ToricSignedCorrespondence"] = (
     "HodgeConjecture.Realization.GeometricHodgeStatement",
     "HodgeConjecture.Realization.Betti",
     "HodgeConjecture.Realization.DeRham",
+)
+for mod in (
+    "ToricSignedExchange", "ToricAlternatingProjector", "ToricAlternatingLift",
+    "ToricPairReading", "ToricReadingDescent", "ToricSignedSample",
+    "ToricAlgebraicStability", "ToricSampleCycles", "ToricIncidenceFlip",
+):
+    RULES[f"HodgeConjecture.Realization.Chow.{mod}"] = RULES[
+        "HodgeConjecture.Realization.Chow.ToricSignedCorrespondence"
+    ]
+# The glued line uses Cycles.FiniteTypeSchemeDimension. Its geometry
+# must remain independent of the Chow quotient and of realizations.
+for mod in ("DiagonalVertexCurveFinite", "ProjectiveLineProper"):
+    RULES[f"HodgeConjecture.Geometry.{mod}"] = (
+        "HodgeConjecture.Cycles.RationalChow",
+        "HodgeConjecture.Cycles.ChowPushforward",
+        "HodgeConjecture.Cycles.FiniteChowPushforward",
+        "HodgeConjecture.Realization",
+    )
+RULES["HodgeConjecture.Realization.ToricVertexTransport"] = (
+    "HodgeConjecture.Realization.Betti.QuadricRestricted",
+    "HodgeConjecture.Realization.QuadricHodgeTarget",
+)
+RULES["HodgeConjecture.Realization.ToricReadingHodge"] = (
+    "HodgeConjecture.Realization.Betti.QuadricPairReadings",
+    "HodgeConjecture.Realization.Betti.QuadricRulingTransport",
+    "HodgeConjecture.Realization.QuadricHodgeTarget",
+)
+RULES["HodgeConjecture.Realization.QuadricExchangeGraph"] = (
+    "HodgeConjecture.Realization.DeRham",
+    "HodgeConjecture.Realization.ToricGeometricStability",
+)
+for mod in ("QuadricIncidenceComparison", "QuadricGraphOperators"):
+    RULES[f"HodgeConjecture.Realization.{mod}"] = (
+        "HodgeConjecture.Realization.QuadricHodgeTarget",
+        "HodgeConjecture.Realization.QuadricCommonFixed",
+    )
+RULES["HodgeConjecture.Realization.ToricGeometricStability"] = (
+    "HodgeConjecture.Realization.Betti.QuadricRetraction",
+    "HodgeConjecture.Realization.QuadricExchangeGraph",
+    "HodgeConjecture.Realization.QuadricIncidenceComparison",
+    "HodgeConjecture.Realization.QuadricGraphOperators",
+    "HodgeConjecture.Realization.Betti.QuadricAlgebraicActions",
+    "HodgeConjecture.Realization.Betti.QuadricSampleCycles",
+) + RULES["HodgeConjecture.Realization.ToricReadingHodge"]
+RULES["HodgeConjecture.Realization.ToricAlternatingHodge"] = (
+    "HodgeConjecture.Realization.Betti.QuadricAlternatingLift",
+    "HodgeConjecture.Realization.Betti.QuadricRulingTransport",
+    "HodgeConjecture.Realization.QuadricHodgeTarget",
 )
 RULES["HodgeConjecture.Realization.ToricFixedHodge"] = (
     "HodgeConjecture.Realization.Betti.QuadricRestricted",
@@ -798,6 +868,8 @@ RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
 for mod in (
     "QuadricVanishingCycle", "QuadricRulingTransport", "QuadricResidualTransport",
     "SpecializationCoverage", "CommonFixed", "QuadricCoverage", "QuadricRestricted",
+    "QuadricAlternatingLift", "QuadricPairReadings",
+    "QuadricAlgebraicActions", "QuadricSampleCycles", "QuadricRetraction",
 ):
     RULES[f"HodgeConjecture.Realization.Betti.{mod}"] = RULES[
         "HodgeConjecture.Realization.Betti"

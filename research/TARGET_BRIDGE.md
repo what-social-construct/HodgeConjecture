@@ -185,6 +185,61 @@ intersection argument on just those probes would suffice. A constant
 vertex already satisfies the basic support laws, so an independent
 transport argument is essential for this route.
 
+The [factor-exchange calculation](working/0082-vertex-transport.md)
+shows that a flip-fixed family can intertwine transpose with a parameter
+map precisely when the corresponding ordered labels reverse. Some such
+family exists exactly when the parameter map exchanges a clopen subset
+with its complement. A different construction joins any vertex to its
+opposite by a finite rational curve through the torus identity. All
+ordered vertices thus have the same rational zero-cycle class $v$.
+Sending ordered edges to these classes kills the alternating probes
+and sends every symmetric probe to $-2v$. Applying this calculation to
+$X$ requires comparison modulo algebraic classes on the selected lines.
+
+The [alternating Chow projector](working/0083-alternating-lift.md)
+cuts out exactly the selected cubic span. A linear reading on a
+subspace $D$ detects the moving part if its kernel in $D$ is fixed by
+exchange $T$. On selected differences $x$ with $x+Tx$ algebraic, it
+suffices to match the reading of $x$ with that of an algebraic class
+whose exchange is also algebraic. A scalar test needs one such sample
+with nonzero reading. On the quadric this recovers the difference of
+two actual cycles.
+
+[The toric readings](working/0084-toric-readings.md) use the two
+endpoint flips to isolate a pair and reversal to separate its signs.
+If $U\cap\ker L$ is stable, these operations descend to $L(U)$ and
+the alternating readings vanish exactly on the fixed subspace.
+On the quadric the descended reading is $-1/2$ times restriction
+to the conjugation graph.
+
+A separate criterion assumes stability of
+$U\cap L^{-1}(\operatorname{im}\mathrm{cl})$. A single input in $R$,
+chosen before $L$, then suffices
+for the covered Hodge target. One must realize its image after the
+compatible filtration correction. The two stability conditions concern
+different subspaces. For general $X$ neither stability nor a geometric
+representative of the corrected sample follows from the toric action.
+
+[Operators on cycles](working/0085-algebraic-stability.md) give a way
+to prove the second stability. Suppose the raw, Chow and Betti
+operators commute with passage to Chow and realization. For each
+generator $g$ it suffices that $P_{g,H}Lb-Lgb$ be algebraic on the
+selected signed probes $b$. Exact equality gives kernel stability as
+well and recovers both signed cycles from one full sample. On the
+quadric the two flips are negation and scheme exchange sends the
+vertical fiber $v$ to $h$. The recovered cycles are $-(v+h)$ and
+$h-v$ before taking Chow classes.
+
+[Three-label flips](working/0086-graph-flips.md) use the two symmetric
+readings at $ij$ and $jk$ as ruling coordinates on the quadric. Reversal
+fixes both. Flipping $i$ negates only the first. The retraction
+$r(x,y)=(x,0)$ gives the Betti operator $1-2r^*$, compatible with the
+corresponding divisor Chow projection and a chosen cycle lift. The
+graph cycle is $\Delta-2\Gamma_r$. To read the two weights from
+projection degrees on the product modulo rational equivalence, it
+suffices to prove the degree-zero identity for principal divisors
+on threefolds dominating the first factor. This remains open here.
+
 Run `make check-toric-fixed` for the
 [examples and axiom checks](ToricFixedVerification.lean).
 

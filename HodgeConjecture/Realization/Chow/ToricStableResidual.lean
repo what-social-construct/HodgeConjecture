@@ -26,7 +26,7 @@ universe u
 
 variable (K : Type u) [Field K] {I : Type u} [Fintype I] [DecidableEq I]
 
-private theorem double_difference (x : EndAlgebra K I) {i j : I} (hij : i ≠ j) :
+theorem double_difference (x : EndAlgebra K I) {i j : I} (hij : i ≠ j) :
     let y := x - conjugate K (SplitDiagonalAction.flip j) x
     y - conjugate K (SplitDiagonalAction.flip i) y =
       (4 : ℚ) • (matrixAlgEquiv K I x j i • edge K i j +

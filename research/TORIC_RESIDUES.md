@@ -311,6 +311,27 @@ allows any test support containing the preimage and that point.
 Showing the required nonzero intersection for the relevant loci is open.
 If every test vanishes, this calculation alone does not decide the sign.
 
+The [vertex curves](working/0082-vertex-transport.md) give a second
+degree-two test with the same inversion law. The exponent now uses both
+labels, so the two ends land at individual opposite vertices for every
+number of labels. Their finite Chow pushforward identifies the classes
+of those vertices. The curve interior leaves the simultaneous fixed locus.
+
+The [alternating comparison](working/0083-alternating-lift.md)
+works directly with the difference of the ordered realizations on $X$.
+It uses a linear reading whose kernel on the tested subspace is fixed
+by exchange. On the quadric, restriction to the conjugation graph and
+one ruling with its scheme pushforward recover the raw signed cycle.
+The general comparison requires independent detection and algebraic
+samples. Equality of the vertex classes alone supplies neither.
+
+[Two endpoint flips and reversal](working/0084-toric-readings.md)
+give a complementary test on the split Chow inputs. Stability of the
+selected comparison kernel lets their alternating coordinates detect
+the part moved by reversal in the Betti image. This is a linear
+construction. Identifying the resulting operator with a geometric
+symmetry requires a separate comparison, proved for the smooth quadric.
+
 ### Consequence for ordered edges
 
 Write $a_{ij}$ for the image of the ordered edge under the comparison

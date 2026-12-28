@@ -342,7 +342,9 @@ build-quadric-specialization:
 	  HodgeConjecture.MathlibCompat.DeclarationDependencies
 
 build-toric-fixed:
-	$(LAKE) build HodgeConjecture.Realization.ToricFixedHodge \
+	$(LAKE) build HodgeConjecture.Realization.QuadricGraphOperators \
+	  HodgeConjecture.Realization.Chow.ToricFixedExchange \
+	  HodgeConjecture.Realization.Betti.QuadricSampleCycles \
 	  HodgeConjecture.Realization.Betti.QuadricRestricted
 
 build-circle-orientation:
