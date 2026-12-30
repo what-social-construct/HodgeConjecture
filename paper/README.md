@@ -42,7 +42,9 @@ on the two sites and in the two realizations. The
 transition gives the normalization on both rulings. The
 [collision test](../research/working/0091-quadric-collision.md)
 reduces the surface estimate to one equality on restrictions of
-classes in the diagonal kernel. The
+classes in the diagonal kernel. The [Kummer coordinates](../research/working/0092-kummer-charts.md)
+identify the signed line inside the chart kernel at every finite level,
+on the inverse limit and after scalar extension. The
 [parity table](../research/working/0005-semantic-parity-cleanup.md#toric-vertices-graph-degrees-and-the-étale-diagonal)
 separates the checked small-site criterion from the classical calculation
 of the remaining surface bound by finite-coefficient comparison. Section 6 links common

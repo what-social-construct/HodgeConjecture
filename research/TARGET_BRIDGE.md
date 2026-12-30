@@ -143,6 +143,14 @@ or to vanishing of the image of $j^*x$ in
 $H^2(\mathbf A^2_{\mathrm{ét}},\mathbf G_m)[\ell]$.
 The latter criterion only uses classes restricted from the diagonal kernel.
 
+[The Kummer and chart comparison](working/0092-kummer-charts.md) proves
+that the signed class generates the intersection of the diagonal kernel
+with the four chart kernels, without a surface estimate. This holds
+modulo $\ell^n$ for all $n$, integrally and over $\mathbf Q_\ell$.
+For the rational line alone, `EtaleRuling.kernel_iff_rationalCorner`
+reduces the remaining equality to $j^*x=0$ for every $x\in E(X)$
+with $d^*x=0$. The rational criterion is still open in Lean.
+
 The [common fixed space calculation](working/0079-common-fixed.md) gives
 the converse criterion. The fixed tests equal the common pullbacks iff
 the variation images and specialization kernels have the same total span.

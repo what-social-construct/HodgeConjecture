@@ -6968,6 +6968,9 @@ statement of the Hodge conjecture.
 | Four product charts in §5.5 | $K$ and $J$ denote the joint restriction kernels on the line and surface. $\#K=\ell$, $J=p_1^*K\oplus p_2^*K$, $\#J=\ell^2$. | `EtaleRuling.lineKernel_card`, `chartZero_iff`, `chartPair_injective`, `chartZero_card` | FORMAL for every prime via Mayer–Vietoris, UFD descent and Laurent units. | ROUTE |
 | Signed classes trivial on the four charts | $J\cap\ker d^*=\{p_2^*a-p_1^*a:a\in K\}$ of order $\ell$ | `EtaleRuling.signedChart_iff`, `signedChart_card`, `primeBound_iff_diagonal_card` | FORMAL including $\ell=2$. Equality of this intersection with the whole diagonal kernel is equivalent to the surface bound. | ROUTE |
 | Collision test in §5.5 | For $d^*x=0$ test $q_1^*j^*x=q_2^*j^*x$ on $D^2\times_D D^2$. | `EtaleRuling.collision_iff_zero`, `kummerPair_surjective_iff_residualCollision`, `primeBound_iff_planeObstruction` | FORMAL equivalences. The vanishing of the obstruction in $H^2(D^2,\mathbf G_m)[\ell]$ on these restrictions is OPEN. | ROUTE |
+| Kummer coordinates in the chart kernels | $K=\langle\eta_1\rangle$ and $J_n=\langle p_1^*\eta_n\rangle\oplus\langle p_2^*\eta_n\rangle$ | `EtaleLine.hyperplane_mem_lineKernel`, `EtaleRuling.range_signedKummer`, `detect_torsion`, `chartZeroAt_iff_unique`, `signedKummerAt_iff` | FORMAL at every level. The subgroup identification does not specify a sign for the separate Mayer–Vietoris generator. | ROUTE |
+| Signed chart line | $\ker d^*\cap\bigcap_{a,b}\ker j_{ab}^*=\mathbf Q_\ell v$ | `EtaleRuling.integral_signed_iff`, `clear_chart_denominators`, `rational_signed_iff` | FORMAL without line or surface order bounds. The integral classes have a unique coefficient in $\mathbf Z_\ell$. | ROUTE |
+| Rational criterion for the full line | $\ker d^*=\mathbf Q_\ell v$ iff $j^*x=0$ on $\ker d^*$ in $E(X)$ | `EtaleRuling.kernel_iff_rationalCorner`, `normalized_vanishing_line_of_rationalCorner` | FORMAL equivalence. The single rational chart test remains OPEN. | ROUTE |
 | Surface estimate over $\mathbf C$ | $\#B_1(X)=\ell^2$ | The proof of `PrimeQuadricBound ℓ` remains open in Lean. | PAPER via [Milne, Theorem 1.4 and Section 21](https://www.jmilne.org/math/CourseNotes/LEC.pdf), a primitive $\ell$th root and cellular cohomology. | ROUTE |
 | Ruling comparison | $C_u(\delta)=v$, $C_u^{-1}(\ker d^*)=\ker(\mathrm{sp}\circ R)$ | `QuadricBettiEtale.normalized_delta`, `normalized_preimage_kernel`, `normalized_injective`, `normalized_bijective` | FORMAL on the ruling basis. Injective after scalar extension. Bijectivity uses `PrimeQuadricBound ℓ`. No étale specialization to the cone is claimed. | ROUTE |
 | Projected cycles | $\ker s=\operatorname{im}Q=c(\operatorname{im}P)$ | `ResidualTransport.map_range`, `ResidualTransport.vanishing_iff` | FORMAL criterion given $cP=Qc$ and $Q^2=Q$. Requires $sQ=0$, injectivity on $\ker Q$ and algebraic coverage of $\operatorname{im}Q$. | ROUTE |
@@ -6994,8 +6997,10 @@ the [comparison of sites](0089-etale-sites.md) at `e4cd71b`. The
 estimate to the small site of the product at level one. The
 [collision test](0091-quadric-collision.md) reduces it to the first
 product chart on the diagonal kernel. Both Lean calculations are at
-`34c2f3a`. The [quadric audit](../QuadricSpecializationVerification.lean) verifies
-1,153 declarations and 13 proof dependencies. These include the
-UFD calculation, the Mayer–Vietoris boundary, chart exchange and the
-Kummer obstruction. No identification of the diagonal
+`34c2f3a`. The [Kummer coordinates](0092-kummer-charts.md) at `67c6914` identify
+the signed chart line at all levels. The
+[quadric audit](../QuadricSpecializationVerification.lean) checks
+obstruction naturality, torsion detection, compatible coefficients
+and denominator clearing. It excludes the four line and surface
+bounds from the proof of the rational intersection. No identification of the diagonal
 kernel with a general obstruction to algebraicity is used.

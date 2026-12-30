@@ -158,13 +158,12 @@ $\ell^n$ and fixes a nonzero rational normalization. For the finite
 collision test, the signed chart map directly describes $J\cap\ker d^*$.
 These two uses can be compared without assuming the surface bound.
 
-A smaller **open comparison goal** is to show $\eta_1\in K$ by proving
-that its restrictions to both affine line charts vanish. The exact
-order of $\eta_1$ and the count $\#K=\ell$ would then give
-$\langle\eta_1\rangle=K$. Applying $p_2^*-p_1^*$ would identify the
-two signed subgroups modulo $\ell$. This would leave the choice of a
-specific chart generator up to a unit, and the exclusion of any further
-classes in $\ker d^*$ would still be open.
+[The chart comparison](0092-kummer-charts.md) proves $\eta_1\in K$ by
+vanishing on both affine charts. Thus $\langle\eta_1\rangle=K$ and the
+two signed subgroups agree modulo $\ell$. The result extends to all
+finite levels, compatible families and rational coefficients within the
+joint chart kernel. The exclusion of further classes in $\ker d^*$ remains
+open in Lean.
 
 ## Verification
 
@@ -175,11 +174,11 @@ back through the collision test, chart exchange, Mayer–Vietoris boundary
 and UFD calculation. A separate check traces the sufficient torsion
 criterion through Kummer exactness.
 
-On 2026-12-30 the complete Lean 4.35.0 target passed 320 layer checks,
+At `34c2f3a` on 2026-12-30 the Lean 4.35.0 target passed 320 layer checks,
 a 5,096-job build, 57 examples, 1,153 distinct named declaration audits
 and 13 proof-dependency checks. The permitted axioms were `propext`,
 `Classical.choice` and `Quot.sound`. The 163 additions to the audit
 cover the 16 new modules and `EtaleLine.cechOneTrivial_of_ufd`.
-The [manuscript](../../paper/main.pdf) built with `latexmk -pdf main.tex`.
+The [manuscript at this checkpoint](https://github.com/what-social-construct/HodgeConjecture/blob/ad33d4d1fd5a5a45d508c105146bf7c3ed6f1d20/paper/main.pdf) built with `latexmk -pdf main.tex`.
 The chart argument appears on pages 69–70 and the declaration table
 on page 117 in this build.

@@ -5678,6 +5678,50 @@ equivalent to vanishing of the image of \(j^*x\) in
 \(H^2((D^2)_{\mathrm{\acute et}},\mathbf G_m)[\ell]\), since
 \(\operatorname{Pic}(D^2)=0\).
 
+\paragraph{Which class generates the chart kernel?}
+Write \(J_n\subseteq B_n(X)\) for the four-chart kernel, so \(J_1=J\).
+Before invoking the surface bound one already has
+\[
+ J_n=\langle p_1^*\eta_n\rangle\oplus\langle p_2^*\eta_n\rangle,
+ \qquad J_n\cap\ker d^*=\langle p_2^*\eta_n-p_1^*\eta_n\rangle .
+\]
+Indeed the obstruction
+\(b_n:B_n(Y)\to H^2(Y_{\mathrm{\acute et}},\mathbf G_m)\)
+is induced by the inclusion of roots into units and commutes with
+pullback. Kummer exactness identifies its kernel with the image of
+\(\partial_{\ell^n}\) and its image with the \(\ell^n\)-torsion.
+On the affine charts of \(L\) and \(X\) the Picard group vanishes,
+so \(b_n\) is injective there. Thus \(\eta_1\) belongs to \(K\)
+and generates it by its order. This identifies the cyclic subgroup
+without choosing a sign for the interchange of the two boundary maps.
+
+On \(X\) it follows that \(J_1=\ker b_1\). Consequently the four
+charts detect \(\ell\)-torsion in \(H^2(X_{\mathrm{\acute et}},\mathbf G_m)\).
+Indeed, lift a class trivial on the charts through \(b_1\). Its lift
+belongs to \(J_1\) by chart injectivity, so the original class is zero.
+Applying this argument successively to multiples by \(\ell\) gives
+detection on all \(\ell\)-primary torsion. Hence \(J_n=\ker b_n\).
+The group \(H^1(X_{\mathrm{\acute et}},\mathbf G_m)\) has \(\ell^2\)
+residue classes modulo \(\ell\). Repeatedly subtracting a representative
+and dividing the difference by \(\ell\) gives at most \(\ell^{2n}\)
+classes modulo \(\ell^n\). The two ruling pullbacks already attain this
+bound by the sections. Diagonal restriction adds their coefficients.
+
+The unique signed coefficients reduce compatibly and thus determine a
+single element of \(\mathbf Z_\ell\). Let \(j_{ab}\) range over the four
+product charts. Clearing denominators in \(E(X)\) gives
+\[
+  \ker d^*\cap\bigcap_{a,b}\ker j_{ab}^*=\Q_\ell A(u).
+\]
+Here a common denominator first gives an integral representative.
+Each of its five restrictions is torsion, so a further nonzero integral scalar
+kills them simultaneously. The integral signed calculation now applies.
+In particular \(\ker d^*=\Q_\ell A(u)\) in \(E(X)\) is equivalent to
+\(j^*x=0\) for every class over \(\Q_\ell\) in \(\ker d^*\). For sufficiency,
+apply the test to \(A(a)\) and pull back along \(v\mapsto(v,1)\)
+to get \(i^*a=0\). Then apply it to \(x-p_2^*d^*x\)
+for arbitrary \(x\) and exchange charts as before.
+
 \paragraph{The surface bound over \(\mathbf C\).}
 The comparison theorem for finite coefficients
 \cite[Theorem~1.4 and \S\,21]{MilneLEC} gives the order on \(X\).
@@ -9369,6 +9413,23 @@ Four charts and residual collision &
 \leanpath{Realization/Etale/SignedChart.lean};
 \leanpath{Realization/Etale/QuadricCollision.lean};
 \leanpath{Realization/Etale/PlaneObstruction.lean}\\
+Kummer coordinates on the chart kernels &
+\leanpath{EtaleLine.hyperplane_mem_lineKernel};
+\leanpath{EtaleRuling.range_signedKummer};
+\leanpath{EtaleRuling.detect_torsion};
+\leanpath{EtaleRuling.signedKummerAt_iff}\newline
+\leanpath{Realization/Etale/KummerRestriction.lean};
+\leanpath{Realization/Etale/KummerChart.lean};
+\leanpath{Realization/Etale/QuadricObstruction.lean};
+\leanpath{Realization/Etale/KummerChartTower.lean}\\
+Integral and rational signed line &
+\leanpath{EtaleRuling.integral_signed_iff};
+\leanpath{EtaleRuling.clear_chart_denominators};
+\leanpath{EtaleRuling.rational_signed_iff};
+\leanpath{EtaleRuling.kernel_iff_rationalCorner}\newline
+\leanpath{Realization/Etale/IntegralChartKernel.lean};
+\leanpath{Realization/Etale/ChartDenominators.lean};
+\leanpath{Realization/Etale/RationalChartKernel.lean}\\
 Comparison on a chosen ruling basis &
 \leanpath{QuadricBettiEtale.preimage_kernel};
 \leanpath{QuadricBettiEtale.extended_injective};

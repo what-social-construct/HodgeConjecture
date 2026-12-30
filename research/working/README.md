@@ -14,6 +14,9 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0092-kummer-charts.md](0092-kummer-charts.md) identifies the two signed
+  subgroups and computes the intersection of the chart and diagonal kernels
+  at every finite level, integrally and over $\mathbf Q_\ell$.
 - [0091-quadric-collision.md](0091-quadric-collision.md) counts the
   four-chart kernel and its signed part. Generation modulo $\ell$ is
   equivalent to one collision equality for classes in the diagonal kernel.
