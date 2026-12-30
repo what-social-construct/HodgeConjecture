@@ -118,6 +118,15 @@ onto its image is unconditional. The proof that the entire étale
 kernel is one-dimensional takes two finite-level inputs, compatible
 cyclic coordinates for the line and a cardinality bound for the product.
 
+[The site comparison](working/0089-etale-sites.md) identifies the
+big-site Ext groups with small-site sheaf cohomology in all degrees,
+naturally in the coefficients. It respects the roots-of-unity power
+maps and gives integral and rational equivalences. The theorem
+`QuadricEtale.vanishing_line_of_small` now accepts both inputs directly
+on the small sites. The finite-coefficient argument after Corollary 5.13
+in the [manuscript](../paper/main.tex) is a classical proof on paper.
+The two finite-level computations remain Lean dependencies.
+
 The [common fixed space calculation](working/0079-common-fixed.md) gives
 the converse criterion. The fixed tests equal the common pullbacks iff
 the variation images and specialization kernels have the same total span.

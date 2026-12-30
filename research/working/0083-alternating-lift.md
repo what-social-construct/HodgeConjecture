@@ -2,7 +2,7 @@
 
 Working note, 2026-12-26. This continues [the vertex comparison](0082-vertex-transport.md).
 The base commit is [950fc10](https://github.com/what-social-construct/HodgeConjecture/commit/950fc107d8fd5012e984c0d15865584c66bfad0f).
-The transport results following that commit and the results here are local.
+The transport results following that commit and the results here are at [0e1142f](https://github.com/what-social-construct/HodgeConjecture/commit/0e1142f8afe843ef45cd169d4316eef94b73dd25).
 
 The ordered toric vertices all represent one zero-cycle class. As a result
 the vertex realization sends every $C_{ij}=E_{ji}-E_{ij}$ to zero.

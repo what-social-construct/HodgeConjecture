@@ -1,6 +1,6 @@
 # The fixed diagonal and `aVanishingCycle`
 
-Working note, 2026-12-30. Local follow-up to
+Working note, 2026-12-30. Signed ruling at [5c473b1](https://github.com/what-social-construct/HodgeConjecture/commit/5c473b1b6a4709de7061578e3d9197e47fa416d3). Follow-up to
 [the generic-fiber calculation](0087-generic-fiber.md) on
 [e02b875](https://github.com/what-social-construct/HodgeConjecture/commit/e02b875dd4c008bfe174f9e830fcf15f29b1d255).
 Lean names below omit the prefix `HodgeConjecture`.
@@ -54,8 +54,9 @@ The shift starting at $n=0$ includes a trivial stage.
   and after extension of scalars.
 
 These are actual groups and pullbacks built on Mathlib's
-`Scheme.etaleTopology`. No comparison with the small site or with
-Mathlib's pro-étale `Scheme.EllAdicCohomology` has been formalized here.
+`Scheme.etaleTopology`. The subsequent [comparison of sites](0089-etale-sites.md) proves
+the small-site comparison and compatibility with the power maps.
+Comparison with Mathlib's pro-étale `Scheme.EllAdicCohomology` remains open.
 
 ## What vanishes
 

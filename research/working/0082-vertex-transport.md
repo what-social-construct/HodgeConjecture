@@ -7,7 +7,7 @@ and recorded in [498e951](https://github.com/what-social-construct/HodgeConjectu
 The finite curves, their endpoint classes, and signed Chow exchange are in
 [950fc10](https://github.com/what-social-construct/HodgeConjecture/commit/950fc107d8fd5012e984c0d15865584c66bfad0f).
 The subsequent fixed-family transport criterion, Betti and Hodge
-applications and expanded verification are local.
+applications and expanded verification are at [0e1142f](https://github.com/what-social-construct/HodgeConjecture/commit/0e1142f8afe843ef45cd169d4316eef94b73dd25).
 
 There are two different questions about the vertices. Can the support
 move between them while remaining flip-fixed? Can one move a zero-cycle

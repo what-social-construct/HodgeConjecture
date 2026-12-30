@@ -1,6 +1,6 @@
 # Projection degrees on the Chow group of the quadric square
 
-Working note, 2026-12-28. Local follow-up to
+Working note, 2026-12-28. Projection degrees at [e02b875](https://github.com/what-social-construct/HodgeConjecture/commit/e02b875dd4c008bfe174f9e830fcf15f29b1d255). Follow-up to
 [the graph flips](0086-graph-flips.md), committed and pushed at
 [0e1142f](https://github.com/what-social-construct/HodgeConjecture/commit/0e1142f8afe843ef45cd169d4316eef94b73dd25).
 All declarations below are under `HodgeConjecture`.

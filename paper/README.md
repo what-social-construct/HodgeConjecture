@@ -32,6 +32,16 @@ from the local sign calculation in Theorem 5.8 to the
 in Theorem 5.9. The [parity table](../research/working/0005-semantic-parity-cleanup.md#residual-generation-and-quadric-specialization)
 links these results to the [optional Galois import](../research/GaloisResidual/README.md)
 and its separate checks.
+Section 5.4 follows the [fixed toric vertices](../research/working/0081-toric-fixed-vertices.md)
+through their [rational curves](../research/working/0082-vertex-transport.md)
+to the [graph operators](../research/working/0086-graph-flips.md)
+and [two projection degrees](../research/working/0087-generic-fiber.md).
+Section 5.5 compares the [fixed diagonal](../research/working/0088-etale-diagonal.md)
+on the two sites and in the two realizations. The
+[parity table](../research/working/0005-semantic-parity-cleanup.md#toric-vertices-graph-degrees-and-the-étale-diagonal)
+separates the checked small-site criterion from the classical calculation
+of its inputs by finite-coefficient comparison. Section 6 links common
+fixed functionals to [corrected variations](../research/working/0080-restricted-variations.md).
 
 The target section includes finite harmonic class certificates and their
 normalized-descent corollary. The realization section retains the actual

@@ -1,6 +1,6 @@
 # When flips and reversal preserve algebraicity
 
-Working note, 2026-12-27. Local follow-up to the
+Working note, 2026-12-27. Stability test at [0e1142f](https://github.com/what-social-construct/HodgeConjecture/commit/0e1142f8afe843ef45cd169d4316eef94b73dd25). Follow-up to the
 [toric readings](0084-toric-readings.md) on base
 [950fc10](https://github.com/what-social-construct/HodgeConjecture/commit/950fc107d8fd5012e984c0d15865584c66bfad0f).
 

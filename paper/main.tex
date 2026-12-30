@@ -131,7 +131,10 @@ of two projective lines, the two zero fibers give a Chow basis and their
 Thom classes realize a Betti basis. We also recover the component negated by
 factor exchange directly from the graph of conjugation. This graph
 contracts to the vertex in a quadric degeneration and generates the
-specialization kernel on rational \(H_2\). For finite separable extensions
+specialization kernel on rational \(H_2\). In \'{e}tale cohomology the
+difference of the two ruling pullbacks vanishes on the fixed diagonal,
+and restriction to a ruling recovers the input.
+For finite separable extensions
 in characteristic different from two, quadratic and cubic products of
 tensor differences span the two parts of the residual under reversal. Finite cellular
 harmonic representatives certify class equality and feed normalized cycle
@@ -223,9 +226,15 @@ pair reversal. Section~\ref{subsec:residual-detection} asks which
 measurements distinguish classes in a projected summand and which
 readings can be matched by cycles in that summand.
 Section~\ref{subsec:quadric} answers both questions for the exchange of
-rulings on a quadric. Here the Galois construction supplies a projector
-comparison. We make no identification of rational Hodge classes with
-Galois-invariant \(\ell\)-adic classes.
+rulings on a quadric. Section~\ref{subsec:toric-graphs} shows what
+projection degrees can detect on the square of that surface. They
+agree on the diagonal and the graph of factor exchange, although
+the two pullbacks act differently on the rulings.
+Section~\ref{subsec:etale-diagonal} uses the fixed diagonal to isolate
+the signed direction in both Betti and \'{e}tale cohomology.
+The Galois construction supplies a projector comparison. We make no
+identification of rational Hodge classes with Galois-invariant
+\(\ell\)-adic classes.
 
 \subsection{Upstairs generation and descent}
 \label{subsec:upstairs-generation}
@@ -5274,6 +5283,317 @@ fiber. The calculation of this singular homology kernel
 requires neither surjectivity of \(q_*\) nor a
 specialization map on Chow groups.
 
+\subsection{Toric vertices and the two projection degrees}
+\label{subsec:toric-graphs}
+
+Reversal distinguishes the two signs on each unordered pair.
+To distinguish different pairs of the same sign, change the sign
+at a single label. We compare two ways of recording the resulting
+action, first by points of a toric variety and then by graphs on
+the quadric.
+
+\paragraph{Flips on ordered pairs.}
+For a finite label set \(I\) write \(Q_{ij}=d_i d_j\) and
+\(C_{ij}=d_i^2d_j\) for the classes in
+Proposition~\ref{prop:split-residual}, with \(i\ne j\).
+The diagonal pushforward of \(d_t^2\) from the scheme of ordered
+pairs acts by local intersection with \(d_t^2\). This gives a
+projector \(P_t\) retaining exactly the pairs with one endpoint at
+\(t\). Thus the reflection \(F_t=1-2P_t\) acts on both \(Q_{ij}\)
+and \(C_{ij}\) by \(\epsilon_{ij}(t)\), equal to \(-1\) for
+\(t\in\{i,j\}\) and \(1\) otherwise. On the zero-diagonal subspace
+\((1-F_i)(1-F_j)/4\) selects the two orientations of \(\{i,j\}\).
+Adding and subtracting the reversal of the result separates the
+two signs. Consequently every subspace of the residual stable under
+the flips and reversal is spanned by the \(Q_{ij},C_{ij}\) it contains.
+
+\paragraph{Fixed families and rational curves.}
+Assume \(\#I\ge2\). Over a field \(k\) put
+\[
+ M_I=\langle(1,e_b-e_a):a,b\in I\rangle_{\mathbf N},
+ \qquad T_{I,k}=\operatorname{Proj} k[M_I].
+\]
+Write \(X_{ab}\) for the indicated monomials and \(h=X_{aa}\).
+Diagonal conjugation gives the weight \(e_b-e_a\), so a sign
+change at \(t\) acts on \(X_{ab}\) for \(a\ne b\) by the same
+\(\epsilon_{ab}(t)\).
+
+For a \(\Q\)-scheme \(Y\), a \(\Q\)-map \(Y\to T_{I,\Q}\)
+fixed by every flip amounts to
+a locally constant choice on \(Y\) of an ordered pair \(a\ne b\).
+Indeed the charts \(X_{ab}\ne0\) for \(a\ne b\) cover, since
+\(X_{ab}X_{ba}=h^2\). On such a chart the flip at \(a\) negates
+\(X_{ib}/X_{ab}\) for \(i\ne a\), and that at \(b\) negates
+\(X_{aj}/X_{ab}\) for \(j\ne b\). Their pullbacks vanish as sections,
+even on a nonreduced scheme. The relations
+\(X_{ab}X_{ij}=X_{aj}X_{ib}\) force the map to be the coordinate
+vertex \(v_{ab}\) there. The inverse construction glues these vertices
+on the clopen fibers of the label map. Transposition exchanges
+\(v_{ab}\) and \(v_{ba}\). Thus for a \(\Q\)-endomorphism \(d\) of
+\(Y\), such a family \(f\) satisfying \(f d=f^{\mathsf T}\) exists
+exactly when \(d^{-1}U=Y\setminus U\) for some clopen \(U\).
+Order the labels and take the locus where the first precedes the
+second. Conversely, assign opposite pairs on the two pieces.
+
+Over \(\mathbf C\) all the vertices have the same class \(v\) in
+\(\CH_0(T_{I,\mathbf C})_{\Q}\). To see this, send the monomial
+of degree and weight \((n,m)\) to \(t^{2n+m_i-m_j}\) for \(i\ne j\).
+The exponents are nonnegative on the generators, and
+\((X_{ij},h,X_{ji})\) maps to \((1,t^2,t^4)\). The transposed
+chart at \(t^{-1}\) agrees after rescaling by \(t^{4n}\) in degree
+\(n\). This gives a curve \(g_{ij}:\mathbf P^1\to T_{I,\mathbf C}\)
+from \(v_{ij}\) to \(v_{ji}\). It is locally quasi-finite since each
+chart ring maps onto a subring containing the square of its parameter.
+Properness of the source and separatedness of the target make the
+map proper, hence finite. All these curves take the same value at
+\(1\). Pushing forward the equivalence of \(0\) and \(1\) on each
+line proves the assertion, since the residue degrees are one.
+Thus the linear map \(E_{ij}\mapsto[v_{ij}]\) on the residual sends
+\(C_{ij}\) to zero and every \(Q_{ij}\) to \(-2v\).
+
+\paragraph{From two labels to two rulings.}
+The encoding \(B(z)\) of Section~\ref{subsec:quadric} places
+the diagonal reading on the diagonal of a matrix. Here we use
+both off-diagonal entries as independent inputs. Write \(x=aE_{01}+bE_{10}\).
+The first label assigns the raw cycle \(Z(x)=aV+bH\). Passing
+to Chow, taking the corresponding Thom classes on \(V\cup H\),
+or taking \(L_2 x=a u_1+b u_2\) gives three isomorphisms out
+of the residual by the respective basis calculations.
+The cycle class and forgetting support both give \(L_2 x\).
+Simultaneous exchange of the labels acts as reversal on this
+subspace and exchanges the two fibers already as cycles.
+Consequently the two graph readings are \(a+b\) and \(a-b\),
+and the alternating part has raw representative
+\((b-a)(H-V)/2\). In particular \(Q_{01}\) gives \(-V-H\)
+and \(C_{01}\) gives \(H-V\). This choice of two fibers is
+different from sending the vertices to their point classes.
+
+\paragraph{Distinguishing two symmetric pairs.}
+On the complex quadric \(X\) take \(r_0(x,y)=(x,0)\). Its pullback
+fixes \(u_1\) and kills \(u_2\). For distinct labels \(i,j,k\) over
+\(\mathbf C\), set
+\[
+ s_{ab}(x)=-\tfrac12(x_{ab}+x_{ba}),\qquad
+ Lx=s_{ij}(x)u_1+s_{jk}(x)u_2,\qquad
+ W(a,b)=b\,1+(a-b)r_0^* .
+\]
+Then \(LQ_{ij}=u_1\), \(LQ_{jk}=u_2\), and
+\[
+ L(x^{\mathsf T})=Lx,\qquad
+ L(F_t x)=W(\epsilon_{ij}(t),\epsilon_{jk}(t))Lx .
+\]
+In particular \(F_i\) gives \(1-2r_0^*\), which distinguishes the two
+pairs although reversal fixes both. Projection to the first coordinate
+in the divisor Chow basis \([V],[H]\) realizes \(r_0^*\). Taking the
+corresponding multiple of the zero fiber \(V\) lifts this projection
+to cycles. The same formulas for \(W\) therefore commute with passage
+to Chow and with \(\operatorname{cl}_{\mathrm{fib}}\).
+
+\begin{proposition}[Projection degrees on the quadric square]
+\label{prop:quadric-degrees}
+Let \(X=\mathbf P^1_k\times_k\mathbf P^1_k\) over any field \(k\).
+For either projection \(\pi_\nu:X\times_k X\to X\), the rule on
+integral surfaces
+\[
+ D_\nu[Z]=
+ \begin{cases}
+ [k(Z):k(X)]&\text{if }\pi_\nu|_Z\text{ is dominant},\\
+ 0&\text{otherwise}
+ \end{cases}
+\]
+descends to \(\CH_2(X\times_k X)_{\Q}\). Over \(\mathbf C\) the map
+\(D=(D_1,D_2)\) has the section
+\[
+ s(a,b)=b[\Delta_X]+(a-b)[\Gamma_{r_0}],\qquad
+ \CH_2(X\times X)_{\Q}\simeq\Q^2\oplus\ker D .
+\]
+\end{proposition}
+\begin{proof}
+Consider a principal relation on an integral threefold \(B\) in the
+square. If \(B\) does not dominate \(X\) every term has weight zero.
+Otherwise put \(K=k(X)\). The generic fiber \(C\) of \(B\to X\) is
+an integral curve closed in \(\mathbf P^1_K\times_K\mathbf P^1_K\),
+by the transcendence degree formula and base change. Its closed points
+correspond by closure to the prime divisors of \(B\) dominating \(X\).
+Localization at the generic point of the base preserves their local
+rings and residue fields. Thus the weighted sum on
+\(\operatorname{div}_B(u)\) is the degree over \(K\) of
+\(\operatorname{div}_C(u)\).
+
+At least one projection \(g:C\to\mathbf P^1_K\) is dominant, since
+a product of two closed points is finite over \(K\). It is proper
+with finite fibers, hence finite. By the residue degree tower law
+and the norm formula for finite pushforward,
+\[
+ \deg_K\operatorname{div}_C(u)
+ =\deg_K g_*\operatorname{div}_C(u)
+ =\deg_K\operatorname{div}_{\mathbf P^1_K}(N_g u)=0 .
+\]
+The last equality counts each monic irreducible polynomial with its
+degree and infinity with weight one. This proves descent for both
+projections. Finally \(D[\Delta_X]=(1,1)\) and
+\(D[\Gamma_{r_0}]=(1,0)\), giving \(Ds=1\). The splitting sends
+\(z\) to \((Dz,z-s(Dz))\).
+\end{proof}
+
+The linear assignment \(z\mapsto W(D_1z,D_2z)\) now realizes the
+flip at \(i\) on \([\Delta_X]-2[\Gamma_{r_0}]\). Its dependence
+on the two degrees is significant. For the factor exchange \(\tau\)
+both projections of \(\Gamma_\tau\) are isomorphisms. Hence
+\([\Gamma_\tau]-[\Delta_X]\in\ker D\), whereas the difference of
+the geometric pullbacks sends \(u_1\) to \(u_2-u_1=\delta\).
+
+\subsection{The fixed diagonal in two cohomology theories}
+\label{subsec:etale-diagonal}
+
+Write \(L=\mathbf P^1_{\mathbf C}\), \(X=L\times_{\mathbf C} L\),
+\(d(t)=(t,t)\) and \(s(t)=(0,t)\). The diagonal \(d\) is the
+scheme-theoretic fixed locus of exchange \(\tau\). Indeed, a map
+to \(X\) is fixed precisely when its two components agree, on every
+test scheme. On rational singular cohomology,
+Theorem~\ref{thm:quadric-kernel} gives
+\[
+ \ker d_B^*=\ker t_\Delta=\Q\delta
+ =\operatorname{im}(S-1)=\ker(\mathrm{sp}\circ R).
+\]
+We use the same fixed locus to test classes in a second realization.
+The second map \(s\) recovers the coefficient
+of a class that disappears on \(d\).
+
+\paragraph{Changing sites.}
+Let \(\mathcal A\) be the category of abelian sheaves on the big
+\'{e}tale site of schemes in a fixed universe. Write \(\mathbf Z[h_Y]\)
+for the sheafified free abelian presheaf on the functor of points of
+\(Y\). This convention gives pullbacks by precomposition in \(\Ext\).
+
+\begin{lemma}[Comparison over a scheme]
+\label{lem:etale-sites}
+For each scheme \(Y\), abelian sheaf \(F\) in \(\mathcal A\) and
+\(i\geq 0\), there is an isomorphism natural in \(F\)
+\[
+ \Ext^i_{\mathcal A}(\mathbf Z[h_Y],F)
+ \simeq H^i(Y_{\mathrm{\acute et}},F|_{Y_{\mathrm{\acute et}}}).
+\]
+For \(F=\mu_{\ell^n}\) the restriction identifies with the
+small-site sheaf of roots of unity, compatibly with raising to the
+\(\ell\)th power.
+\end{lemma}
+\begin{proof}
+Factor restriction through the big site over \(Y\)
+(cf.~\cite{Stacks03YX}). Both restrictions are exact. They preserve
+finite limits and commute with sheafification since covers of the
+underlying scheme lift to the slice, and \'{e}tale covers of an
+\'{e}tale \(Y\)-scheme remain \'{e}tale over \(Y\).
+
+The left adjoint from the slice to \(\mathcal A\) sheafifies the rule
+\[
+ G\longmapsto\left(T\longmapsto
+ \bigoplus_{f:T\to Y}G(T\xrightarrow{f}Y)\right).
+\]
+A map out of the sum specifies a map on each structure morphism,
+giving the adjunction. Direct sums and sheafification preserve
+monomorphisms, so this left adjoint is exact. For the inclusion of
+the small site in the slice the left adjoint sheafifies a left Kan
+extension of presheaves. Its pointwise colimits are filtered since
+the inclusion preserves finite limits. Hence this left adjoint too
+is exact.
+
+The composite left adjoint sends the constant sheaf \(\mathbf Z\)
+to \(\mathbf Z[h_Y]\), since both objects represent \(F\mapsto F(Y)\)
+after adjunction. Applying the exact adjunction to \(\Ext^i\)
+proves the formula. Restricting the presheaf of roots in
+\(\Gamma(T,\mathcal O_T)^\times\) before sheafification gives the
+same coefficient sheaf on the small site. Naturality applies to
+all the power maps.
+\end{proof}
+
+Fix a prime \(\ell\) and put
+\[
+ B_n(Y)=H^2(Y_{\mathrm{\acute et}},\mu_{\ell^n}),\qquad
+ E(Y)=\Q_\ell\otimes_{\mathbf Z_\ell}\varprojlim_n B_n(Y).
+\]
+The comparison acts on compatible families one coordinate at a time,
+as does its inverse. In particular it identifies the two limits
+before and after scalar extension. We take the pullbacks on \(E\)
+from the big site.
+
+\begin{proposition}[The signed ruling map \texttt{aVanishingCycle}]
+\label{prop:etale-signed}
+For the projections \(p_j:X\to L\), set
+\[
+ A(a)=p_2^*a-p_1^*a,\qquad
+ U=\operatorname{im}p_1^*+\operatorname{im}p_2^*\subseteq E(X).
+\]
+Then \(d^*A=0\), \(s^*A=1\), and
+\[
+ U\cap\ker d^*=\operatorname{im}A
+ \subseteq\operatorname{im}(\tau^*-1)\subseteq\ker d^*.
+\]
+The operator \(P_\ell=A(s^*-s^*\tau^*)/2\) is a projector onto
+\(\operatorname{im}A\) commuting with exchange. The equality
+\(\ker d^*=\operatorname{im}A\) holds precisely when \(U=E(X)\).
+\end{proposition}
+\begin{proof}
+Both projections restrict to the identity on \(d\). On \(s\) the
+second is the identity and the first factors through \(\Spec\mathbf C\).
+Every covering sieve of that point contains its identity, so evaluation
+there is exact and positive cohomology vanishes. This proves the two
+restriction formulas. A sum \(p_1^*a+p_2^*b\) restricts to \(a+b\)
+on the diagonal. The inclusions follow from \(A=(\tau^*-1)p_1^*\)
+and \(\tau d=d\). Since \(\tau^*A=-A\), the map
+\((s^*-s^*\tau^*)/2\) is a left inverse of \(A\) and changes sign
+under exchange, proving the projector identities. Finally
+\(z-p_1^*d^*z\) always lies in \(\ker d^*\), so containment of this
+kernel in \(U\) implies generation.
+\end{proof}
+
+\begin{corollary}[A criterion for the full vanishing line]
+\label{cor:etale-line}
+Suppose that \(B_n(L)\simeq\mathbf Z/\ell^n\) compatibly with
+reduction, and that \(B_n(X)\) is finite of order at most
+\(\ell^{2n}\) for every \(n\). If \(u\in E(L)\) has coordinate one,
+then
+\[
+ \operatorname{im}(\tau^*-1)=\ker d^*=\Q_\ell A(u),
+ \qquad A(u)\ne0.
+\]
+\end{corollary}
+\begin{proof}
+At level \(n\), restriction along \(\tau s\) and \(s\) splits the map
+from \(B_n(L)^2\) given by the sum of the two pullbacks. Comparing
+orders proves surjectivity. Thus every class has the formula
+\(z=p_1^*d^*z+A(s^*z)\) at that level. It passes to compatible
+families and then to rational coefficients. The line coordinates
+give \(E(L)\simeq\Q_\ell\), so the proposition applies.
+\end{proof}
+
+\paragraph{The two inputs over \(\mathbf C\).}
+One classical way to evaluate these orders uses the comparison
+theorem for finite coefficients \cite[Theorem~1.4 and \S\,21]{MilneLEC}.
+Choose the compatible roots \(\exp(2\pi\mathrm i/\ell^n)\) to identify
+the coefficient maps with reduction. The sphere has one cell in
+dimensions zero and two. Its square has two cells in dimension two
+and no odd cells. Cellular cohomology thus gives the required
+coordinates on \(L\) and order \(\ell^{2n}\) on \(X\).
+This use of comparison concerns only the finite groups and their
+coefficient maps.
+
+\paragraph{Comparison on the rulings.}
+For any \(a\ne0\) in \(E(L)\) send \(u_j\) to \(p_j^*a\), defining
+\(C_a:H^2_B(X,\Q)\to E(X)\). Restricting to \(\tau s\) and \(s\)
+shows that the map stays injective after scalar extension to
+\(\Q_\ell\). It intertwines exchange and satisfies
+\[
+ C_a(\delta)=A(a),\qquad
+ C_a^{-1}(\ker d^*)=\ker(\mathrm{sp}\circ R).
+\]
+Indeed \(d^*C_a(z)=t_\Delta(z)a\). Under the hypotheses of
+Corollary~\ref{cor:etale-line}, \(C_u\) becomes an isomorphism after
+scalar extension. Its normalization depends on the chosen coordinate.
+The specialization in this formula is the singular contraction of
+Theorem~\ref{thm:quadric-kernel}. The \'{e}tale test is restriction
+on the smooth fiber, without a specialization map to the cone.
+
 \section{Residual realization and coverage}
 \label{sec:coverage}
 
@@ -5393,6 +5713,73 @@ class whenever an ordinary graph lift exists. It is used in the reverse
 \(\mathrm{HC}_{\Q}\Rightarrow\operatorname{Cov}_{\mathrm{Gal}}\) implication.
 The marked witness records its projector and extension data.
 
+\subsection{Which combinations of variations need cycles?}
+\label{subsec:corrected-variations}
+
+First consider a single linear test \(s:V\to W\). Let \(P\)
+act on the source of \(c=\operatorname{cl}\) and let \(Q\)
+act on \(V\), with \(cP=Qc\) and \(Q^2=Q\). Then
+\[
+ c(\operatorname{im}P)=\operatorname{im}Q\cap\operatorname{im}c .
+\]
+Indeed, the square gives one inclusion and \(ca=Qca=cPa\)
+gives the other whenever \(ca\in\operatorname{im}Q\).
+Consequently
+\[
+ \ker s=\operatorname{im}Q=c(\operatorname{im}P)
+\]
+holds precisely when \(sQ=0\), \(s\) is injective on \(\ker Q\),
+and \(\operatorname{im}Q\subseteq\operatorname{im}c\). For the
+first equality decompose \(x=Qx+(x-Qx)\) and apply \(s\).
+Thus even a complete description of a vanishing kernel leaves
+the question of its algebraic representatives.
+
+For a family of tests, let \(E=V_{\mathrm{Hdg}}\),
+\(A_{\mathrm{alg}}=\operatorname{im}\operatorname{cl}\), and
+\(B\subseteq E\cap A_{\mathrm{alg}}\) be a space of known classes.
+For linear endomorphisms \(T_i\) of \(V\) put
+\[
+ D=\sum_i\operatorname{im}(1-T_i),\qquad
+ F=\{\phi\in V^*:\phi T_i=\phi\ \text{for all }i\}.
+\]
+Annihilators below use the algebraic dual. Since \(F=D^\perp\),
+\[
+ E\subseteq B+D\quad\Longleftrightarrow\quad
+ B^\perp\cap F\subseteq E^\perp.
+\]
+For linear maps \(s_i:V\to W_i\) the equality
+\(F=\bigcap_i\operatorname{im}s_i^*\) is equivalent to
+\(D=\sum_i\ker s_i\), by taking annihilators. This tests the total
+span even when individual images and kernels differ.
+
+\begin{proposition}[Correction before lifting]
+\label{prop:corrected-variations}
+Assume the coverage condition above and take \(w:V\to W\) with
+\(\ker w=E\). Choose a linear map \(r:W\to V\) whose restriction
+to \(w(D)\) is a section of \(w:D\to w(D)\) with values in \(D\).
+For any generating family \((v_j)\) of \(D\),
+\[
+ E\subseteq A_{\mathrm{alg}}\quad\Longleftrightarrow\quad
+ v_j-rw(v_j)\in A_{\mathrm{alg}}\quad\text{for all }j .
+\]
+\end{proposition}
+\begin{proof}
+Choose a section on \(w(D)\) and extend linearly. The map \(1-rw\)
+takes \(D\) into \(D\cap E\) and fixes this intersection, so the
+corrected generators span it. Since \(B\subseteq E\) and
+\(E\subseteq B+D\), we have \(E=B+(D\cap E)\).
+Now use \(B\subseteq A_{\mathrm{alg}}\).
+\end{proof}
+
+In degree \(2p\) take \(w(x)=[1\otimes x]\) in
+\(V_{\mathbf C}/F^p\), viewed over \(\Q\). Its kernel is the
+rational Hodge subspace by conjugation. For
+\(T_i x=x+\lambda_i(x)\delta_i\) with every \(\lambda_i\ne0\),
+one may take the directions \(\delta_i\) as generators. This
+formulation retains combinations of Hodge type even when none of
+the individual directions has that type. It still requires coverage
+and algebraic representatives for the corrections.
+
 \subsection*{Conclusion}
 
 For a rational Hodge cycle-class model with construction and lower-left
@@ -5415,7 +5802,11 @@ open.
 On the quadric, graph restriction detects the sign summand and
 the difference of the two rulings matches its readings. The local
 argument of Theorem~\ref{thm:quadric-sign} avoids a spanning theorem
-for the ambient cohomology. In general,
+for the ambient cohomology. The fixed diagonal kills that same
+direction, and a ruling recovers its coefficient in the \'{e}tale
+construction. Proposition~\ref{prop:corrected-variations} specifies
+which combinations of a family of moving directions would require
+cycle witnesses once coverage is known. In general,
 Proposition~\ref{prop:exclusion} separates matching the measurements
 from realizing classes in their common kernel.
 The class-dependent witness for an arbitrary smooth
@@ -8761,6 +9152,115 @@ Algebraicity of the sign summand &
 \leanpath{GaloisResidual.sign_algebraic};
 \leanpath{GaloisResidual.vanishing_iff}\newline
 \leanpath{research/GaloisResidual/GaloisResidual/Comparison.lean}\\
+Incidence and signed pair selection &
+\leanpath{ToricTransport.incidenceProjector_idempotent};
+\leanpath{ToricTransport.action_flipCorrespondence};
+\leanpath{SplitResidualProbes.stable_eq_span}\newline
+\leanpath{Realization/Chow/ToricIncidenceFlip.lean};
+\leanpath{Realization/Chow/ToricStableResidual.lean}\\
+Fixed vertices and transposition &
+\leanpath{ToricResidualExclusion.fixedFamilyEquiv};
+\leanpath{ToricResidualExclusion.exists_transport_iff_clopen}\newline
+\leanpath{Realization/Chow/ToricFixedVertex.lean};
+\leanpath{Realization/Chow/ToricFixedExchange.lean}\\
+Curves between vertices &
+\leanpath{DiagonalVertexCurve.curve};
+\leanpath{DiagonalVertexCurve.curve_finite};
+\leanpath{ToricVertexClasses.vertexClass_eq};
+\leanpath{ToricVertexClasses.realize_residual}\newline
+\leanpath{Geometry/DiagonalVertexCurve.lean};
+\leanpath{Geometry/DiagonalVertexCurveFinite.lean};
+\leanpath{Realization/Chow/ToricVertexClasses.lean}\\
+Label flips on the two rulings &
+\leanpath{QuadricRetraction.realize_chow};
+\leanpath{QuadricIncidenceComparison.intertwines};
+\leanpath{QuadricIncidenceComparison.beyond_reversal}\newline
+\leanpath{Realization/Betti/QuadricRetraction.lean};
+\leanpath{Realization/QuadricIncidenceComparison.lean}\\
+Principal divisors on the generic curve &
+\leanpath{GenericFiberDegree.degree_principal_fiber};
+\leanpath{GenericFiberDegree.principal_of_finite};
+\leanpath{GenericFiberDegree.projectiveLine_principal_degree}\newline
+\leanpath{Correspondence/GenericFiberPrincipal.lean};
+\leanpath{Correspondence/FiniteProjectionDegree.lean};
+\leanpath{Correspondence/ProjectiveLineWeightedDegree.lean}\\
+Projection degrees and graph classes &
+\leanpath{QuadricGenericFiber.killsPrincipal_fst};
+\leanpath{QuadricGenericFiber.killsPrincipal_snd};
+\leanpath{QuadricGraphDescent.decompose};
+\leanpath{QuadricGraphDescent.class_flip};
+\leanpath{QuadricGraphDescent.exchange_difference_mem_ker}\newline
+\leanpath{Correspondence/QuadricGenericFiber.lean};
+\leanpath{Realization/QuadricGraphDescent.lean}\\
+Scheme equalizer and Betti kernel &
+\leanpath{QuadricFixedDiagonal.fixed_isLimit};
+\leanpath{QuadricDiagonalBetti.pullback_kernel_specialize};
+\leanpath{QuadricDiagonalBetti.pullback_kernel_collision}\newline
+\leanpath{Geometry/QuadricFixedDiagonal.lean};
+\leanpath{Realization/Betti/QuadricDiagonal.lean}\\
+Restriction and its exact left adjoint &
+\leanpath{EtaleCohomology.overSumAdj};
+\leanpath{EtaleCohomology.extendSmall_preservesFiniteLimits};
+\leanpath{EtaleCohomology.bigSmallAdj}\newline
+\leanpath{Realization/Etale/OverSum.lean};
+\leanpath{Realization/Etale/SmallSite.lean};
+\leanpath{Realization/Etale/OverExtension.lean}\\
+Comparison in all degrees &
+\leanpath{EtaleCohomology.extendedZIso};
+\leanpath{EtaleCohomology.bigSmall};
+\leanpath{EtaleCohomology.bigSmall_natural}\newline
+\leanpath{Realization/Etale/BigSmall.lean}\\
+Power maps and the two limits &
+\leanpath{EtaleTate.restrictMuIso_natural};
+\leanpath{EtaleTate.stageEquiv_step};
+\leanpath{EtaleTate.integralEquiv};
+\leanpath{EtaleTate.rationalEquiv}\newline
+\leanpath{Realization/Etale/SmallRoots.lean};
+\leanpath{Realization/Etale/TowerComparison.lean}\\
+Signed ruling and its left inverse &
+\leanpath{EtaleCohomology.point_subsingleton};
+\leanpath{QuadricEtale.aVanishingCycle};
+\leanpath{QuadricEtale.ruling_kernel};
+\leanpath{QuadricEtale.probe_signed}\newline
+\leanpath{Realization/Etale/PointVanishing.lean};
+\leanpath{Realization/Etale/QuadricDiagonal.lean};
+\leanpath{Realization/Etale/QuadricReconstruction.lean}\\
+Projector and conditional line criterion &
+\leanpath{QuadricEtale.signedProjector_range};
+\leanpath{QuadricEtale.vanishing_line};
+\leanpath{QuadricEtale.vanishing_line_of_small}\newline
+\leanpath{Realization/Etale/QuadricProjector.lean};
+\leanpath{Realization/Etale/QuadricVanishingLine.lean};
+\leanpath{Realization/Etale/QuadricSmallSite.lean}\\
+Comparison on a chosen ruling basis &
+\leanpath{QuadricBettiEtale.preimage_kernel};
+\leanpath{QuadricBettiEtale.extended_injective};
+\leanpath{QuadricBettiEtale.rulingEquiv_delta}\newline
+\leanpath{Realization/Etale/QuadricBettiComparison.lean};
+\leanpath{Realization/Etale/QuadricScalarExtension.lean}\\
+Raw cycles and graph readings &
+\leanpath{QuadricRulingRepresentatives.chow_square};
+\leanpath{QuadricRulingTransport.cycle_exchange};
+\leanpath{QuadricPairReadings.representative_eq};
+\leanpath{QuadricSampleCycles.sample_cubic}\newline
+\leanpath{Realization/Betti/QuadricRulingRepresentatives.lean};
+\leanpath{Realization/Betti/QuadricRulingTransport.lean};
+\leanpath{Realization/Betti/QuadricPairReadings.lean};
+\leanpath{Realization/Betti/QuadricSampleCycles.lean}\\
+Projected algebraic image and specialization &
+\leanpath{ResidualTransport.map_range};
+\leanpath{ResidualTransport.vanishing_iff};
+\leanpath{SpecializationCoverage.cover_iff_dual}\newline
+\leanpath{LinearAlgebra/ResidualTransport.lean};
+\leanpath{LinearAlgebra/SpecializationCoverage.lean}\\
+Common fixed functionals and corrections &
+\leanpath{CommonFixed.cover_iff};
+\leanpath{CommonFixed.fixedDual_eq_pullbacks_iff};
+\leanpath{RestrictedVariations.map_correct};
+\leanpath{GeometricHodge.at_iff_corrected_directions}\newline
+\leanpath{LinearAlgebra/CommonFixed.lean};
+\leanpath{LinearAlgebra/RestrictedVariations.lean};
+\leanpath{Realization/RestrictedHodgeVariations.lean}\\
 Graph-projector equivalence &
 \leanpath{rationalHodgeConjectureAt_iff_everyHodgeClassHasGraphProjectorLift}\newline
 \leanpath{Realization/Chow/TateGraphProjector.lean}\\

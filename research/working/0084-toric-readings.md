@@ -3,7 +3,7 @@
 Working note, 2026-12-27. The base is
 [950fc10](https://github.com/what-social-construct/HodgeConjecture/commit/950fc107d8fd5012e984c0d15865584c66bfad0f).
 These results and the preceding [alternating lift](0083-alternating-lift.md)
-are local.
+are at [0e1142f](https://github.com/what-social-construct/HodgeConjecture/commit/0e1142f8afe843ef45cd169d4316eef94b73dd25).
 
 Two different stability questions arise for a comparison $L$.
 

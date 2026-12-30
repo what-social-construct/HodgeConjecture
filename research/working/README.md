@@ -14,6 +14,9 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0089-etale-sites.md](0089-etale-sites.md) compares the big and small
+  étale sites in all degrees and transports the two quadric hypotheses
+  through the power maps to the small sites.
 - [0088-etale-diagonal.md](0088-etale-diagonal.md) proves the signed
   étale ruling map is killed by diagonal restriction and split by a
   section. It compares the Betti vanishing line and isolates the two

@@ -1,8 +1,10 @@
 # A non-scalar label flip on the quadric
 
-Working note, 2026-12-27. Local follow-up to
+Working note, 2026-12-27. Graph flips at [0e1142f](https://github.com/what-social-construct/HodgeConjecture/commit/0e1142f8afe843ef45cd169d4316eef94b73dd25). Follow-up to
 [algebraic stability](0085-algebraic-stability.md) on base
 [950fc10](https://github.com/what-social-construct/HodgeConjecture/commit/950fc107d8fd5012e984c0d15865584c66bfad0f).
+
+The subsequent [generic-fiber calculation](0087-generic-fiber.md) settles the projection-degree test left open in this note.
 
 On $X=\mathbb P^1_{\mathbb C}\times\mathbb P^1_{\mathbb C}$, the
 retraction $r(x,y)=(x,0)$ gives an explicit sign change
