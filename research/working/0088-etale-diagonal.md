@@ -134,7 +134,10 @@ graph difference on Betti cohomology has the nonzero image above.
 Neither the full degree kernel in Chow nor a general Hodge obstruction
 space is identified with that line.
 
-## Two remaining geometric computations
+## The two original geometric inputs
+
+[Note 0090](0090-kummer-line.md) now constructs a particular nonzero input
+and derives both computations below from the single surface bound modulo $\ell$.
 
 For a fixed prime, `QuadricEtale.vanishing_line` in
 [QuadricVanishingLine](../../HodgeConjecture/Realization/Etale/QuadricVanishingLine.lean)

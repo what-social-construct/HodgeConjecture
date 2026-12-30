@@ -114,18 +114,34 @@ ruling comparison for every nonzero choice of étale line class.
 The map `aVanishingCycle` takes the difference of the two projection
 pullbacks with a common input. Diagonal restriction kills it and
 restriction to a ruling recovers the input. The equivariant projector
-onto its image is unconditional. The proof that the entire étale
-kernel is one-dimensional takes two finite-level inputs, compatible
-cyclic coordinates for the line and a cardinality bound for the product.
+onto its image is unconditional.
 
-[The site comparison](working/0089-etale-sites.md) identifies the
-big-site Ext groups with small-site sheaf cohomology in all degrees,
-naturally in the coefficients. It respects the roots-of-unity power
-maps and gives integral and rational equivalences. The theorem
-`QuadricEtale.vanishing_line_of_small` now accepts both inputs directly
-on the small sites. The finite-coefficient argument after Corollary 5.13
-in the [manuscript](../paper/main.tex) is a classical proof on paper.
-The two finite-level computations remain Lean dependencies.
+[The site comparison](working/0089-etale-sites.md) identifies big-site Ext
+with small-site sheaf cohomology in all degrees and respects coefficient
+transitions. [The Kummer calculation](working/0090-kummer-line.md)
+constructs a compatible class of exact order $\ell^n$ from the Laurent
+transition on the projective line. Its rational image $u$ and the signed
+class $v=p_2^*u-p_1^*u$ are nonzero. On the smooth quadric $X$,
+$d^*v=0$ and $s^*v=u$ for $s(t)=(0,t)$.
+
+For every fixed prime, `QuadricEtale.normalized_vanishing_line_of_prime`
+identifies the entire diagonal kernel with $\mathbf Q_\ell v$ assuming
+only that $H^2(X_{\mathrm{ét}},\mu_\ell)$ is finite of order at most
+$\ell^2$. Equivalently it suffices to show surjectivity of
+`QuadricEtale.kummerPair ℓ 1`. The finite-coefficient argument after
+Corollary 5.13 in the [manuscript](../paper/main.tex) proves this
+estimate on paper. Its Lean proof remains open.
+
+[The collision criterion](working/0091-quadric-collision.md) isolates the
+remaining Lean goal. The four chart restrictions have joint kernel of
+order $\ell^2$, with exactly $\ell$ classes killed by diagonal restriction.
+For a global class $x$ with $d^*x=0$, it suffices to prove
+$j^*x=0$ on the first product chart $j:\mathbf A^2\to X$.
+This is equivalent to agreement of the two pullbacks of $j^*x$ to
+$\mathbf A^2\times_{\mathbf A^1}\mathbf A^2$ over one coordinate,
+or to vanishing of the image of $j^*x$ in
+$H^2(\mathbf A^2_{\mathrm{ét}},\mathbf G_m)[\ell]$.
+The latter criterion only uses classes restricted from the diagonal kernel.
 
 The [common fixed space calculation](working/0079-common-fixed.md) gives
 the converse criterion. The fixed tests equal the common pullbacks iff

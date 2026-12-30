@@ -38,9 +38,14 @@ to the [graph operators](../research/working/0086-graph-flips.md)
 and [two projection degrees](../research/working/0087-generic-fiber.md).
 Section 5.5 compares the [fixed diagonal](../research/working/0088-etale-diagonal.md)
 on the two sites and in the two realizations. The
+[Kummer class](../research/working/0090-kummer-line.md) of the Laurent
+transition gives the normalization on both rulings. The
+[collision test](../research/working/0091-quadric-collision.md)
+reduces the surface estimate to one equality on restrictions of
+classes in the diagonal kernel. The
 [parity table](../research/working/0005-semantic-parity-cleanup.md#toric-vertices-graph-degrees-and-the-étale-diagonal)
 separates the checked small-site criterion from the classical calculation
-of its inputs by finite-coefficient comparison. Section 6 links common
+of the remaining surface bound by finite-coefficient comparison. Section 6 links common
 fixed functionals to [corrected variations](../research/working/0080-restricted-variations.md).
 
 The target section includes finite harmonic class certificates and their

@@ -6959,9 +6959,17 @@ statement of the Hodge conjecture.
 | Lemma 5.11 | $\operatorname{Ext}^i(\mathbf Z[h_Y],F)\simeq H^i(Y_{\mathrm{ét}},F_{\mathrm{small}})$ | `EtaleCohomology.bigSmallAdj`, `EtaleCohomology.extendedZIso`, `EtaleCohomology.bigSmall`, `EtaleCohomology.bigSmall_natural` | FORMAL for every `Scheme.{0}`, big étale abelian sheaf in `Ab.{1}` and degree. Natural in coefficients. | ROUTE |
 | Tate coefficients | $\mu_{\ell^{n+1}}\to\mu_{\ell^n}$, $z\mapsto z^\ell$ | `EtaleTate.restrictMuIso_natural`, `EtaleTate.stageEquiv_step`, `EtaleTate.integralEquiv`, `EtaleTate.rationalEquiv` | FORMAL including level zero, integral limit and extension of scalars. Pullbacks used in the application are defined on the big site. | ROUTE |
 | Proposition 5.12 | $A=p_2^*-p_1^*$, $d^*A=0$, $s^*A=1$ | `QuadricEtale.aVanishingCycle`, `QuadricEtale.restrict_aVanishingCycle`, `QuadricEtale.probe_signed`, `QuadricEtale.kernel_eq_signed_iff`, `QuadricEtale.signedProjector_range`, `QuadricEtale.signedProjector_commute` | FORMAL for the twist-one rational limit, every prime. The image is a direct summand. Nonvanishing follows for each nonzero input. | ROUTE |
-| Corollary 5.13 | $\operatorname{im}(\tau^*-1)=\ker d^*=\mathbf Q_\ell A(u)$, $A(u)\ne0$ | `QuadricEtale.vanishing_line_of_small`, `QuadricEtale.lineCoordinatesOfSmall`, `QuadricEtale.quadricBound_of_small` | CONDITIONAL on `SmallLineCoordinates` and `SmallQuadricBound` at every level. The latter includes finiteness. | ROUTE |
-| Two inputs over $\mathbf C$ | $B_n(L)\simeq\mathbf Z/\ell^n$ compatibly, $\# B_n(X)=\ell^{2n}$ | No Lean proof of these two inputs here. | PAPER via [Milne, Theorem 1.4 and Section 21](https://www.jmilne.org/math/CourseNotes/LEC.pdf), compatible roots and cellular cohomology. | ROUTE |
-| Ruling comparison | $C_a^{-1}(\ker d^*)=\ker(\mathrm{sp}\circ R)$ | `QuadricBettiEtale.preimage_kernel`, `QuadricBettiEtale.extended_injective`, `QuadricBettiEtale.rulingEquiv_delta` | FORMAL for $a\ne0$ on the chosen basis. Surjectivity uses the two inputs. No étale specialization to the cone or normalization by cycle classes is claimed. | ROUTE |
+| Kummer sequence | $\partial_{\ell^n}x=0\iff x\in\ell^nH^1(Y,\mathbf G_m)$ | `EtaleTate.kummerSequence_exact`, `EtaleTate.kummer_zero_iff`, `EtaleTate.kummer_step`, `EtaleTate.firstChern` | FORMAL on complex schemes in the specified universe. Boundaries respect the power maps. | ROUTE |
+| Chart descent | $H^1((\operatorname{Spec}R)_{\mathrm{ét}},\mathbf G_m)=0$ | `EtaleCohomology.affine_lift`, `EtaleTate.UnitDescent.exists_unit_of_cocycle`, `EtaleLine.affine_pid` | FORMAL for a principal ideal domain $R$ in `CommRingCat.{0}`. | ROUTE |
+| Laurent normalization | $k\eta_n=0\iff\ell^n\mid k$, $u=1\otimes(\eta_n)_n\ne0$ | `EtaleLine.dvd_of_nsmul_hyperplane`, `EtaleLine.hyperplane_order`, `EtaleLine.rationalHyperplane_ne_zero` | FORMAL for the coordinate on the overlap, first restriction minus second. An independent identification with the Picard class of $\mathcal O(1)$ remains open. | ROUTE |
+| Signed class | $v=p_2^*u-p_1^*u\ne0$, $d^*v=0$, $s^*v=u$, $\tau^*v=-v$, $P_\ell v=v$ | `QuadricEtale.normalizedCycle_ne_zero`, `QuadricEtale.normalizedCycle_properties`, `QuadricEtale.kummerPair_injective` | FORMAL without a size bound. The two Kummer pullbacks give an injection at every finite level. | ROUTE |
+| Reduction modulo $\ell$ | $\#H^i(Y,\mu_\ell)\le b\Rightarrow\#H^i(Y,\mu_{\ell^n})\le b^n$ | `EtaleTate.rootsSequence_exact`, `EtaleTate.smallH_bound`, `QuadricEtale.smallQuadricBound_iff_prime`, `QuadricEtale.primeBound_iff_kummerPair_surjective` | FORMAL including finiteness. On the quadric the estimate is equivalent to generation by the pair modulo $\ell$. | ROUTE |
+| Corollary 5.13 | $\operatorname{im}(\tau^*-1)=\ker d^*=\mathbf Q_\ell v$ | `QuadricEtale.lineBound_of_quadric`, `EtaleLine.coordinates_symm_one`, `QuadricEtale.normalized_vanishing_line_of_prime` | CONDITIONAL only on `PrimeQuadricBound ℓ`. The surface estimate supplies the compatible line coordinates. | ROUTE |
+| Four product charts in §5.5 | $K$ and $J$ denote the joint restriction kernels on the line and surface. $\#K=\ell$, $J=p_1^*K\oplus p_2^*K$, $\#J=\ell^2$. | `EtaleRuling.lineKernel_card`, `chartZero_iff`, `chartPair_injective`, `chartZero_card` | FORMAL for every prime via Mayer–Vietoris, UFD descent and Laurent units. | ROUTE |
+| Signed classes trivial on the four charts | $J\cap\ker d^*=\{p_2^*a-p_1^*a:a\in K\}$ of order $\ell$ | `EtaleRuling.signedChart_iff`, `signedChart_card`, `primeBound_iff_diagonal_card` | FORMAL including $\ell=2$. Equality of this intersection with the whole diagonal kernel is equivalent to the surface bound. | ROUTE |
+| Collision test in §5.5 | For $d^*x=0$ test $q_1^*j^*x=q_2^*j^*x$ on $D^2\times_D D^2$. | `EtaleRuling.collision_iff_zero`, `kummerPair_surjective_iff_residualCollision`, `primeBound_iff_planeObstruction` | FORMAL equivalences. The vanishing of the obstruction in $H^2(D^2,\mathbf G_m)[\ell]$ on these restrictions is OPEN. | ROUTE |
+| Surface estimate over $\mathbf C$ | $\#B_1(X)=\ell^2$ | The proof of `PrimeQuadricBound ℓ` remains open in Lean. | PAPER via [Milne, Theorem 1.4 and Section 21](https://www.jmilne.org/math/CourseNotes/LEC.pdf), a primitive $\ell$th root and cellular cohomology. | ROUTE |
+| Ruling comparison | $C_u(\delta)=v$, $C_u^{-1}(\ker d^*)=\ker(\mathrm{sp}\circ R)$ | `QuadricBettiEtale.normalized_delta`, `normalized_preimage_kernel`, `normalized_injective`, `normalized_bijective` | FORMAL on the ruling basis. Injective after scalar extension. Bijectivity uses `PrimeQuadricBound ℓ`. No étale specialization to the cone is claimed. | ROUTE |
 | Projected cycles | $\ker s=\operatorname{im}Q=c(\operatorname{im}P)$ | `ResidualTransport.map_range`, `ResidualTransport.vanishing_iff` | FORMAL criterion given $cP=Qc$ and $Q^2=Q$. Requires $sQ=0$, injectivity on $\ker Q$ and algebraic coverage of $\operatorname{im}Q$. | ROUTE |
 | Coverage and Proposition 6.3 | $F=D^\perp$, $(1-rw)D=D\cap E$ | `SpecializationCoverage.cover_iff_dual`, `CommonFixed.fixedDual_eq_pullbacks_iff`, `RestrictedVariations.map_correct`, `GeometricHodge.ker_filtrationReading`, `GeometricHodge.at_iff_corrected_directions` | FORMAL criterion. In the Hodge application the cycle map, known classes and coverage are supplied. The direction test assumes rank-one variations with nonzero readings. | ROUTE |
 
@@ -6982,9 +6990,12 @@ See the [toric](../ToricFixedVerification.lean) and
 
 The [signed ruling](0088-etale-diagonal.md) is at `5c473b1` and
 the [comparison of sites](0089-etale-sites.md) at `e4cd71b`. The
-[quadric audit](../QuadricSpecializationVerification.lean) covers
-854 declarations and eight proof-dependency checks. The remaining
-finite computations are stated on the small sites of the glued line
-and its product. This does not assume equality of the Betti and
-étale specializations or identify either kernel with a general
-obstruction to algebraicity.
+[Kummer calculation](0090-kummer-line.md) reduces the open Lean
+estimate to the small site of the product at level one. The
+[collision test](0091-quadric-collision.md) reduces it to the first
+product chart on the diagonal kernel. Both Lean calculations are at
+`34c2f3a`. The [quadric audit](../QuadricSpecializationVerification.lean) verifies
+1,153 declarations and 13 proof dependencies. These include the
+UFD calculation, the Mayer–Vietoris boundary, chart exchange and the
+Kummer obstruction. No identification of the diagonal
+kernel with a general obstruction to algebraicity is used.

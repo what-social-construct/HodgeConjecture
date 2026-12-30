@@ -5547,36 +5547,146 @@ under exchange, proving the projector identities. Finally
 kernel in \(U\) implies generation.
 \end{proof}
 
+\paragraph{A class of exact order.}
+Let \(t\) be the Laurent coordinate on the overlap of the two
+standard charts of \(L\). Write \(h\in H^1(L_{\mathrm{\acute et}},\mathbf G_m)\)
+for its Mayer--Vietoris boundary, using the first restriction minus
+the second. For \(m=\ell^n\) let \(\eta_n=\partial_m h\in B_n(L)\),
+where \(\partial_m\) is the boundary of the Kummer sequence
+\[
+ 1\longrightarrow\mu_m\longrightarrow\mathbf G_m
+ \xrightarrow{\,z\mapsto z^m\,}\mathbf G_m\longrightarrow 1 .
+\]
+Adjoining an \(m\)th root of a unit gives a finite \'{e}tale
+surjection, proving local surjectivity. The maps from the sequence
+for \(\ell m\) to that for \(m\) raise roots and source units
+to the \(\ell\)th power and fix target units. Thus the \(\eta_n\)
+form a compatible family.
+
+For primitivity we work on the big site via Lemma~\ref{lem:etale-sites}.
+For a unique factorization
+domain \(R\), a class in \(H^1((\Spec R)_{\mathrm{\acute et}},\mathbf G_m)\)
+is represented on a surjective \'{e}tale affine cover \(\Spec S\)
+by a unit cocycle \(c\in(S\otimes_R S)^\times\). Indeed, take a local
+lift in an injective presentation, pass to a finite affine refinement
+and take the disjoint union. For
+\(M=\{x\in S: c(x\otimes 1)=1\otimes x\}\), flatness identifies
+\(S\otimes_R M\) with the kernel of the base-changed difference map.
+The cocycle identity \(c_{12}c_{23}=c_{13}\) puts \(c\) in this kernel.
+Multiplication therefore shows that \(M\) generates the unit ideal
+of \(S\). The same holds for \(M'\) defined using \(c^{-1}\).
+Faithfully flat descent gives \(MM'\subseteq R\). This ideal
+extends to the unit ideal of \(S\), so \(MM'=R\). Thus \(M\) is
+invertible. Since \(R\) is factorial, its Picard group is trivial.
+A generator of \(M\) is a unit of \(S\), so the cocycle is a
+coboundary and the chart group vanishes.
+
+For \(k\ge0\), if \(k\eta_n=0\), exactness gives \(kh=mz\). Both charts have
+coordinate ring \(\mathbf C[t]\), so \(z\) is the boundary of a
+Laurent unit \(f\). Chart units are constant, whence \(f^m=b t^k\)
+for \(b\in\mathbf C^\times\). Clearing monomial denominators and
+taking degrees gives \(m\mid k\). The converse follows from the
+Kummer sequence. Thus \(\eta_n\) has order \(\ell^n\), and the family
+has zero annihilator in \(\mathbf Z_\ell\). In particular
+\(u=1\otimes(\eta_n)_n\ne0\) in \(E(L)\). By
+Proposition~\ref{prop:etale-signed}, \(A(u)\ne0\) and \(d^*A(u)=0\).
+
 \begin{corollary}[A criterion for the full vanishing line]
 \label{cor:etale-line}
-Suppose that \(B_n(L)\simeq\mathbf Z/\ell^n\) compatibly with
-reduction, and that \(B_n(X)\) is finite of order at most
-\(\ell^{2n}\) for every \(n\). If \(u\in E(L)\) has coordinate one,
-then
+Suppose that \(B_1(X)\) is finite of order at most \(\ell^2\).
+Then the Kummer class \(u\) above satisfies
 \[
  \operatorname{im}(\tau^*-1)=\ker d^*=\Q_\ell A(u),
  \qquad A(u)\ne0.
 \]
 \end{corollary}
 \begin{proof}
-At level \(n\), restriction along \(\tau s\) and \(s\) splits the map
-from \(B_n(L)^2\) given by the sum of the two pullbacks. Comparing
-orders proves surjectivity. Thus every class has the formula
-\(z=p_1^*d^*z+A(s^*z)\) at that level. It passes to compatible
-families and then to rational coefficients. The line coordinates
-give \(E(L)\simeq\Q_\ell\), so the proposition applies.
+The sequence
+\[
+ 1\longrightarrow\mu_\ell\longrightarrow\mu_{\ell^{n+1}}
+ \xrightarrow{\,z\mapsto z^\ell\,}\mu_{\ell^n}\longrightarrow1
+\]
+is exact by the same local root construction. Thus
+\(B_1(X)\to B_{n+1}(X)\to B_n(X)\) is exact at the middle term.
+Starting with \(B_0(X)=0\), induction gives finiteness and
+\(\#B_{n+1}(X)\le\#B_1(X)\,\#B_n(X)\), hence
+\(\#B_n(X)\le\ell^{2n}\).
+
+Restriction along \(\tau s\) and \(s\) splits the sum of the
+two pullbacks \(B_n(L)^2\to B_n(X)\). Thus \(B_n(L)\) is finite of
+order at most \(\ell^n\). The multiples of \(\eta_n\) already attain
+this bound. They give compatible cyclic coordinates on the line,
+and the two pullbacks exhaust \(B_n(X)\). Hence every class has
+the formula \(z=p_1^*d^*z+A(s^*z)\) at that level. It passes to
+compatible families and then to rational coefficients, giving
+\(E(L)=\Q_\ell u\) and the asserted kernel.
 \end{proof}
 
-\paragraph{The two inputs over \(\mathbf C\).}
-One classical way to evaluate these orders uses the comparison
-theorem for finite coefficients \cite[Theorem~1.4 and \S\,21]{MilneLEC}.
-Choose the compatible roots \(\exp(2\pi\mathrm i/\ell^n)\) to identify
-the coefficient maps with reduction. The sphere has one cell in
-dimensions zero and two. Its square has two cells in dimension two
-and no odd cells. Cellular cohomology thus gives the required
-coordinates on \(L\) and order \(\ell^{2n}\) on \(X\).
-This use of comparison concerns only the finite groups and their
-coefficient maps.
+\paragraph{A collision test on one chart.}
+There is a way to isolate the surface estimate in the diagonal kernel
+before using comparison. Let \(K\subseteq B_1(L)\) be the kernel of
+restriction to both affine charts. Let \(J\subseteq B_1(X)\) be the
+joint kernel for the four product charts. Then
+\[
+ \#K=\ell,\qquad J=p_1^*K\oplus p_2^*K,\qquad
+ J\cap\ker d^*=\{p_2^*a-p_1^*a:a\in K\}.
+\]
+In particular \(J\) has order \(\ell^2\) and its diagonal kernel
+has order \(\ell\), also for \(\ell=2\).
+
+Indeed, write \(D=\mathbf A^1\) and \(T=\mathbf G_m\).
+In degree one with coefficients \(\mu_\ell\), the group on \(D\)
+vanishes and those on \(T\) and \(T\times D\) have order \(\ell\).
+Kummer exactness gives these counts from units modulo powers, since
+all three coordinate rings are factorial. Projection from \(T\times D\)
+has a section and hence induces an isomorphism in degree one.
+Restriction to \(T\times T\) is therefore injective. The cover
+of \(T\times L\) by two cylinders gives an injection in degree one
+into the first cylinder by Mayer--Vietoris, since the roots of unity
+on the overlap are constant and extend.
+
+The Mayer--Vietoris boundary identifies the degree-one group on \(T\)
+with \(K\).
+For \(B=D,L\), the two-chart kernel on \(B\times L\) has order
+at most \(\ell\) by the calculation on \(B\times T\). Pullback of
+\(K\) already attains this bound by a section. Thus a class in \(J\)
+restricts on each strip \(L\times D\) to a pullback from \(K\).
+The two inputs coincide by evaluation at \(1\) on the overlap.
+Subtracting this first pullback leaves a second pullback from \(K\).
+The sections split their sum and diagonal restriction adds the inputs.
+
+Now let \(j:D^2\to X\) be the first product chart, ordered so that
+\(j(v,u)=(u,v)\) in affine coordinates. Let \(\pi(v,u)=v\) and
+let \(q_1,q_2:D^2\times_D D^2\to D^2\) be the projections for \(\pi\).
+The hypothesis of Corollary~\ref{cor:etale-line} is equivalent to
+\[
+   q_1^*j^*x=q_2^*j^*x\qquad
+   (x\in B_1(X),\ d^*x=0).
+\]
+Indeed, the surface bound forces \(J=B_1(X)\). Conversely,
+\(x-p_2^*d^*x\) lies in the diagonal kernel and the subtracted term
+already equalizes the two maps. Thus the test holds for every \(x\).
+Evaluating on \(((v,u),(v,v))\) gives \(j^*x=\pi^*i^*d^*x\)
+for the first chart \(i:D\to L\). Taking \(x=p_1^*a\) and setting
+\(u=1\) gives \(i^*a=0\) by vanishing at the point. Hence \(j^*x=0\)
+for all \(x\). Exchanging the charts independently on each factor
+gives \(J=B_1(X)\).
+
+For an individual \(x\) with \(d^*x=0\), evaluation on the same pairs
+makes the test equivalent to \(j^*x=0\). By Kummer exactness this is
+equivalent to vanishing of the image of \(j^*x\) in
+\(H^2((D^2)_{\mathrm{\acute et}},\mathbf G_m)[\ell]\), since
+\(\operatorname{Pic}(D^2)=0\).
+
+\paragraph{The surface bound over \(\mathbf C\).}
+The comparison theorem for finite coefficients
+\cite[Theorem~1.4 and \S\,21]{MilneLEC} gives the order on \(X\).
+Choose a primitive \(\ell\)th root of unity to identify
+\(\mu_\ell\) with the constant sheaf \(\mathbf Z/\ell\). The sphere
+has one cell in each of dimensions zero and two. Its square has two
+cells in dimension two and no odd cells. Cellular cohomology gives
+\(\#B_1(X)=\ell^2\). Equivalently, the two classes \(p_j^*\eta_1\)
+span \(B_1(X)\), since the sections already detect their independence.
 
 \paragraph{Comparison on the rulings.}
 For any \(a\ne0\) in \(E(L)\) send \(u_j\) to \(p_j^*a\), defining
@@ -5587,9 +5697,10 @@ shows that the map stays injective after scalar extension to
  C_a(\delta)=A(a),\qquad
  C_a^{-1}(\ker d^*)=\ker(\mathrm{sp}\circ R).
 \]
-Indeed \(d^*C_a(z)=t_\Delta(z)a\). Under the hypotheses of
+Indeed \(d^*C_a(z)=t_\Delta(z)a\). Taking \(a=u\) fixes the
+normalization by the Laurent transition. Under the surface bound of
 Corollary~\ref{cor:etale-line}, \(C_u\) becomes an isomorphism after
-scalar extension. Its normalization depends on the chosen coordinate.
+scalar extension.
 The specialization in this formula is the singular contraction of
 Theorem~\ref{thm:quadric-kernel}. The \'{e}tale test is restriction
 on the smooth fiber, without a specialization map to the cone.
@@ -9225,19 +9336,47 @@ Signed ruling and its left inverse &
 \leanpath{Realization/Etale/PointVanishing.lean};
 \leanpath{Realization/Etale/QuadricDiagonal.lean};
 \leanpath{Realization/Etale/QuadricReconstruction.lean}\\
-Projector and conditional line criterion &
+Kummer boundary and chart vanishing &
+\leanpath{EtaleTate.kummerSequence_exact};
+\leanpath{EtaleTate.kummer_step};
+\leanpath{EtaleTate.kummer_zero_iff};
+\leanpath{EtaleLine.affine_ufd}\newline
+\leanpath{Realization/Etale/KummerSequence.lean};
+\leanpath{Realization/Etale/KummerClass.lean};
+\leanpath{Realization/Etale/AffineUnitUFD.lean}\\
+Laurent transition and its order &
+\leanpath{EtaleLine.dvd_of_nsmul_hyperplane};
+\leanpath{EtaleLine.hyperplane_order};
+\leanpath{EtaleLine.rationalHyperplane_ne_zero}\newline
+\leanpath{Realization/Etale/LineClutch.lean};
+\leanpath{Realization/Etale/LineKummer.lean}\\
+Signed class and conditional line criterion &
 \leanpath{QuadricEtale.signedProjector_range};
-\leanpath{QuadricEtale.vanishing_line};
-\leanpath{QuadricEtale.vanishing_line_of_small}\newline
+\leanpath{QuadricEtale.normalizedCycle_ne_zero};
+\leanpath{QuadricEtale.lineBound_of_quadric};
+\leanpath{EtaleTate.smallH_bound};
+\leanpath{QuadricEtale.normalized_vanishing_line_of_prime}\newline
 \leanpath{Realization/Etale/QuadricProjector.lean};
-\leanpath{Realization/Etale/QuadricVanishingLine.lean};
-\leanpath{Realization/Etale/QuadricSmallSite.lean}\\
+\leanpath{Realization/Etale/QuadricKummer.lean};
+\leanpath{Realization/Etale/TowerBound.lean};
+\leanpath{Realization/Etale/QuadricPrime.lean}\\
+Four charts and residual collision &
+\leanpath{EtaleRuling.chartZero_card};
+\leanpath{EtaleRuling.signedChart_card};
+\leanpath{EtaleRuling.primeBound_iff_residualCollision};
+\leanpath{EtaleRuling.primeBound_iff_planeObstruction}\newline
+\leanpath{Realization/Etale/QuadricCharts.lean};
+\leanpath{Realization/Etale/SignedChart.lean};
+\leanpath{Realization/Etale/QuadricCollision.lean};
+\leanpath{Realization/Etale/PlaneObstruction.lean}\\
 Comparison on a chosen ruling basis &
 \leanpath{QuadricBettiEtale.preimage_kernel};
 \leanpath{QuadricBettiEtale.extended_injective};
-\leanpath{QuadricBettiEtale.rulingEquiv_delta}\newline
+\leanpath{QuadricBettiEtale.normalized_delta};
+\leanpath{QuadricBettiEtale.normalized_bijective}\newline
 \leanpath{Realization/Etale/QuadricBettiComparison.lean};
-\leanpath{Realization/Etale/QuadricScalarExtension.lean}\\
+\leanpath{Realization/Etale/QuadricScalarExtension.lean};
+\leanpath{Realization/Etale/QuadricKummerComparison.lean}\\
 Raw cycles and graph readings &
 \leanpath{QuadricRulingRepresentatives.chow_square};
 \leanpath{QuadricRulingTransport.cycle_exchange};

@@ -77,7 +77,7 @@ a separately defined small-site inverse image along arbitrary scheme
 maps, pro-étale cohomology or a specialization to the singular cone
 is used here.
 
-## What remains
+## The two inputs at this checkpoint
 
 [QuadricSmallSite](../../HodgeConjecture/Realization/Etale/QuadricSmallSite.lean)
 proves `QuadricEtale.vanishing_line_of_small`. For
@@ -97,17 +97,15 @@ $$
  \qquad A(u)\ne0,\quad A=\texttt{aVanishingCycle}.
 $$
 
-The two inputs are still open in Lean. The classical calculation after
-Corollary 5.13 uses compatible complex roots, the finite-coefficient
-comparison in [Milne, Theorem 1.4 and Section 21](https://www.jmilne.org/math/CourseNotes/LEC.pdf)
-and the cells of the sphere and its square. The alternative sources in
+[Note 0090](0090-kummer-line.md) constructs a compatible Kummer
+class of exact order, so the normalized kernel theorem now needs only
+the surface estimate modulo $\ell$. The classical calculation after
+Corollary 5.13 applies the finite-coefficient comparison at that level.
+The alternative sources in
 [the Axiom audit](0088-etale-diagonal.md#axiom-source-audit) use a different
 Lean pin and bounded sites. The new comparison reaches Mathlib's full
 small site. Reusing those sources still requires identifying their site
-and coefficients with this one. A useful first target is the line
-coordinate at each level normalized by a common Kummer class, with
-the transition square. The normalization fixes the scale of the
-comparison on the two rulings.
+and coefficients with this one.
 
 ## Verification
 

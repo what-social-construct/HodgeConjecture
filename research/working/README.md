@@ -14,6 +14,12 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0091-quadric-collision.md](0091-quadric-collision.md) counts the
+  four-chart kernel and its signed part. Generation modulo $\ell$ is
+  equivalent to one collision equality for classes in the diagonal kernel.
+- [0090-kummer-line.md](0090-kummer-line.md) constructs the compatible
+  Kummer class on the line and a nonzero signed class on the quadric.
+  The full kernel theorem now needs just the surface estimate modulo $\ell$.
 - [0089-etale-sites.md](0089-etale-sites.md) compares the big and small
   étale sites in all degrees and transports the two quadric hypotheses
   through the power maps to the small sites.
