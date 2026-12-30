@@ -341,6 +341,7 @@ build-quadric-specialization:
 	  HodgeConjecture.Realization.Etale.QuadricKummerComparison \
 	  HodgeConjecture.Realization.Etale.PlaneObstruction \
 	  HodgeConjecture.Realization.Etale.SignedChart \
+	  HodgeConjecture.Realization.Etale.RationalChartKernel \
 	  HodgeConjecture.Realization.Betti.QuadricRulingTransport \
 	  HodgeConjecture.Realization.QuadricCommonFixed \
 	  HodgeConjecture.Realization.Betti.QuadricRestricted \

@@ -898,6 +898,8 @@ for mod in (
     "PairCohomology", "LaurentUnits", "ProductCover", "AffineOverlaps",
     "AffineCohomology", "OverlapCohomology", "RelativeLineKernel", "QuadricCharts",
     "ChartExchange", "QuadricCollision", "PlaneObstruction", "SignedChart",
+    "KummerRestriction", "KummerChart", "QuadricObstruction", "KummerChartTower",
+    "IntegralChartKernel", "ChartDenominators", "RationalChartKernel",
     "TateTower", "TateCohomology", "QuadricDiagonal", "QuadricTorsion",
     "QuadricReconstruction", "QuadricVanishingLine", "QuadricProjector",
 ):
