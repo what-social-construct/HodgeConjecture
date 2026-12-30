@@ -342,7 +342,7 @@ build-quadric-specialization:
 	  HodgeConjecture.MathlibCompat.DeclarationDependencies
 
 build-toric-fixed:
-	$(LAKE) build HodgeConjecture.Realization.QuadricGraphOperators \
+	$(LAKE) build HodgeConjecture.Realization.QuadricGraphDescent \
 	  HodgeConjecture.Realization.Chow.ToricFixedExchange \
 	  HodgeConjecture.Realization.Betti.QuadricSampleCycles \
 	  HodgeConjecture.Realization.Betti.QuadricRestricted

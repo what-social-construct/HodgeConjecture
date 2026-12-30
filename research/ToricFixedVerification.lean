@@ -1,6 +1,6 @@
 module
 
-public import HodgeConjecture.Realization.QuadricGraphOperators
+public import HodgeConjecture.Realization.QuadricGraphDescent
 public import HodgeConjecture.Realization.Betti.QuadricSampleCycles
 public import HodgeConjecture.Realization.Chow.ToricFixedExchange
 public import HodgeConjecture.Realization.Betti.QuadricRestricted
@@ -410,12 +410,36 @@ example (x : EndAlgebra ℂ (Fin 3)) :
 local notation "δ" => graphPairDimensionFunction ℂ f (𝟙 _)
 local notation "n" => graphChowDimension ℂ f (𝟙 _)
 
--- The only unproved formula in this implication is on dominant carriers.
-example (h : ∀ d : PrincipalRelationData δ n,
-    IsDominant (d.1.val.val.subschemeι ≫ pullback.fst f f) →
-    reading (pullback.fst f f) δ n (cyclesOfDegreeRationalize δ n (principalRelation δ n d)) = 0) :
-    Function.Injective (EndomorphismGraph.pair diagonalClass retractionClass) :=
-  separated_of_fst ((killsPrincipal_iff_dominant _ _ _).mpr h)
+-- No principal-degree hypothesis is needed on the quadric.
+open QuadricGraphDescent
+
+example : KillsPrincipal (pullback.fst f f) δ n ∧ KillsPrincipal (pullback.snd f f) δ n :=
+  ⟨QuadricGenericFiber.killsPrincipal_fst ℂ, QuadricGenericFiber.killsPrincipal_snd ℂ⟩
+
+example : Function.Injective (EndomorphismGraph.pair diagonalClass retractionClass) :=
+  QuadricGraphDescent.separated
+
+example (a b : ℚ) : degrees (graphSection (a,b)) = (a,b) := degrees_section _
+
+example : byClass (diagonalClass - (2 : ℚ) • retractionClass) = QuadricRetraction.flip :=
+  byClass_reflection
+
+example (x : EndAlgebra ℂ (Fin 3)) (t : Fin 3) :
+    (byClass (graphSection (weight 0 1 t, weight 1 2 t))).val.2.2 (comparison 0 1 2 x) =
+      comparison 0 1 2 (SplitChowCorrespondence.action ℂ (flipCorrespondence ℂ t) x) :=
+  class_flip (by decide) (by decide) t x
+
+example : exchangeClass - diagonalClass ∈ LinearMap.ker degrees :=
+  exchange_difference_mem_ker
+
+example : byClass exchangeClass = 1 := byClass_exchange
+
+-- Residue weights work over an arbitrary field, in particular the
+-- residue field at a generic point.
+example (K : Type) [Field K] (u : (projectiveLine K).functionFieldˣ) :
+    GenericFiberDegree.degree (projectiveLine K ↘ Spec (.of K))
+      (principalDivisor (projectiveLine K) u) = 0 :=
+  GenericFiberDegree.projectiveLine_principal_degree K u
 
 end
 
@@ -863,7 +887,101 @@ run_cmd do
       `HodgeConjecture.QuadricGraphOperators.degrees_agree,
       `HodgeConjecture.QuadricGraphOperators.degrees_descend_iff,
       `HodgeConjecture.QuadricGraphOperators.separated_of_fst,
-      `HodgeConjecture.QuadricGraphOperators.graph_flip]
+      `HodgeConjecture.QuadricGraphOperators.graph_flip,
+      `HodgeConjecture.GenericFiberDegree.degree_finitePushforward,
+      `HodgeConjecture.GenericFiberDegree.principal_of_finite,
+      `HodgeConjecture.GenericFiberDegree.dominant_iff,
+      `HodgeConjecture.GenericFiberDegree.spread,
+      `HodgeConjecture.GenericFiberDegree.ambientGenericPoint_spread,
+      `HodgeConjecture.GenericFiberDegree.mem_range_spread,
+      `HodgeConjecture.GenericFiberDegree.value_of_dominant,
+      `HodgeConjecture.GenericFiberDegree.residue_degree,
+      `HodgeConjecture.GenericFiberDegree.value_spread,
+      `HodgeConjecture.GenericFiberDegree.restrict,
+      `HodgeConjecture.GenericFiberDegree.restrict_apply,
+      `HodgeConjecture.GenericFiberDegree.degree,
+      `HodgeConjecture.GenericFiberDegree.degree_single,
+      `HodgeConjecture.GenericFiberDegree.degree_restrict,
+      `HodgeConjecture.GenericFiberDegree.PrincipalDegreeZero,
+      `HodgeConjecture.GenericFiberDegree.restrict_principal,
+      `HodgeConjecture.GenericFiberDegree.degree_principal_fiber,
+      `HodgeConjecture.GenericFiberDegree.principal_iff_fiber,
+      `HodgeConjecture.GenericFiberDegree.FiberTest,
+      `HodgeConjecture.GenericFiberDegree.killsPrincipal_iff_fiber,
+      `HodgeConjecture.GenericFiberDegree.degree_eq_weighted_sum,
+      `HodgeConjecture.GenericFiberDegree.degree_principal_eq_finsum,
+      `HodgeConjecture.GenericFiberDegree.projectiveLine_weighted_chart,
+      `HodgeConjecture.GenericFiberDegree.projectiveLine_principal_degree,
+      `HodgeConjecture.QuadricGenericFiber.product_degree,
+      `HodgeConjecture.QuadricGenericFiber.product_dimension,
+      `HodgeConjecture.QuadricGenericFiber.carrier_dimension,
+      `HodgeConjecture.QuadricGenericFiber.fiber_dimension,
+      `HodgeConjecture.QuadricGenericFiber.principal_of_projection,
+      `HodgeConjecture.QuadricGenericFiber.principal_curve,
+      `HodgeConjecture.QuadricGenericFiber.fiber_embedding,
+      `HodgeConjecture.QuadricGenericFiber.killsPrincipal_fst,
+      `HodgeConjecture.QuadricGenericFiber.killsPrincipal_snd,
+      `HodgeConjecture.SchemeCycles.fiber_residueField_trdeg_add,
+      `HodgeConjecture.SchemeCycles.fiber_point_height_add,
+      `HodgeConjecture.SchemeCycles.genericFiber_dimension,
+      `HodgeConjecture.SchemeCycles.fiberToSpecResidueField_isProper,
+      `HodgeConjecture.SchemeCycles.fiberToSpecResidueField_locallyOfFiniteType,
+      `HodgeConjecture.SchemeCycles.fiber_isNoetherian,
+      `HodgeConjecture.SchemeCycles.genericPoint_mem_range_genericFiberι,
+      `HodgeConjecture.SchemeCycles.genericFiberι_isDominant,
+      `HodgeConjecture.SchemeCycles.genericFiber_irreducible,
+      `HodgeConjecture.SchemeCycles.genericFiberι_genericPoint,
+      `HodgeConjecture.SchemeCycles.genericFiber_isReduced,
+      `HodgeConjecture.SchemeCycles.genericFiber_isIntegral,
+      `HodgeConjecture.SchemeCycles.genericFiberι_functionFieldMap_isIso,
+      `HodgeConjecture.SchemeCycles.flat_fromSpecResidueField_genericPoint,
+      `HodgeConjecture.SchemeCycles.genericFiber_flat,
+      `HodgeConjecture.SchemeCycles.genericFiber_stalkMap_isIso,
+      `HodgeConjecture.SchemeCycles.genericFiber_stalkIso,
+      `HodgeConjecture.SchemeCycles.genericFiber_stalkIso_hom,
+      `HodgeConjecture.SchemeCycles.genericFiber_residueEquiv,
+      `HodgeConjecture.SchemeCycles.genericFiber_residueEquiv_apply,
+      `HodgeConjecture.SchemeCycles.isFinite_fiber_projection,
+      `HodgeConjecture.SchemeCycles.isClosed_singleton_of_closed_coordinates,
+      `HodgeConjecture.SchemeCycles.dominant_projectiveLineProduct_projection,
+      `HodgeConjecture.ProjectiveLineCycles.residueFieldDegree_finiteDivisorPoint,
+      `HodgeConjecture.ProjectiveLineCycles.residueFieldDegree_infinityDivisorPoint,
+      `HodgeConjecture.SchemeCycles.isClosed_singleton_of_curve_ne_genericPoint,
+      `HodgeConjecture.SchemeCycles.finite_of_curve_closed_notMem_genericPoint,
+      `HodgeConjecture.SchemeCycles.isFinite_of_dominant_proper_curve,
+      `HodgeConjecture.SchemeCycles.principalDivisor_apply_of_stalkIso,
+      `HodgeConjecture.ProductFiber.square,
+      `HodgeConjecture.ProductFiber.closed_fiber,
+      `HodgeConjecture.ProjectiveLineBaseChange.chart,
+      `HodgeConjecture.ProjectiveLineBaseChange.chart_square,
+      `HodgeConjecture.ProjectiveLineBaseChange.overlap_compat,
+      `HodgeConjecture.ProjectiveLineBaseChange.overlap_compat_reverse,
+      `HodgeConjecture.ProjectiveLineBaseChange.mapWithCharts,
+      `HodgeConjecture.ProjectiveLineBaseChange.map,
+      `HodgeConjecture.ProjectiveLineBaseChange.xChart_map,
+      `HodgeConjecture.ProjectiveLineBaseChange.yChart_map,
+      `HodgeConjecture.ProjectiveLineBaseChange.preimage_xChart,
+      `HodgeConjecture.ProjectiveLineBaseChange.preimage_yChart,
+      `HodgeConjecture.ProjectiveLineBaseChange.xChart_square,
+      `HodgeConjecture.ProjectiveLineBaseChange.yChart_square,
+      `HodgeConjecture.ProjectiveLineBaseChange.square,
+      `HodgeConjecture.QuadricGraphDescent.separated,
+      `HodgeConjecture.QuadricGraphDescent.degrees_descend,
+      `HodgeConjecture.QuadricGraphDescent.degrees,
+      `HodgeConjecture.QuadricGraphDescent.degrees_class,
+      `HodgeConjecture.QuadricGraphDescent.graphSection,
+      `HodgeConjecture.QuadricGraphDescent.graphSection_apply,
+      `HodgeConjecture.QuadricGraphDescent.degrees_section,
+      `HodgeConjecture.QuadricGraphDescent.decompose,
+      `HodgeConjecture.QuadricGraphDescent.byClass,
+      `HodgeConjecture.QuadricGraphDescent.byClass_apply,
+      `HodgeConjecture.QuadricGraphDescent.byClass_class,
+      `HodgeConjecture.QuadricGraphDescent.byClass_weighted,
+      `HodgeConjecture.QuadricGraphDescent.byClass_reflection,
+      `HodgeConjecture.QuadricGraphDescent.class_flip,
+      `HodgeConjecture.QuadricGraphDescent.degrees_automorphism,
+      `HodgeConjecture.QuadricGraphDescent.exchange_difference_mem_ker,
+      `HodgeConjecture.QuadricGraphDescent.byClass_exchange]
   for name in declarations do
     unless (env.find? name).isSome do
       throwError "Missing declaration {name}"

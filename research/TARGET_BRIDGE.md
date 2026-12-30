@@ -235,10 +235,18 @@ readings at $ij$ and $jk$ as ruling coordinates on the quadric. Reversal
 fixes both. Flipping $i$ negates only the first. The retraction
 $r(x,y)=(x,0)$ gives the Betti operator $1-2r^*$, compatible with the
 corresponding divisor Chow projection and a chosen cycle lift. The
-graph cycle is $\Delta-2\Gamma_r$. To read the two weights from
-projection degrees on the product modulo rational equivalence, it
-suffices to prove the degree-zero identity for principal divisors
-on threefolds dominating the first factor. This remains open here.
+graph cycle is $\Delta-2\Gamma_r$.
+
+[Projection degrees on the quadric square](working/0087-generic-fiber.md)
+now descend modulo rational equivalence over any field. On each
+dominant threefold the generic fiber is an integral curve in the
+quadric over the function field. A finite projection to a ruling and
+the weighted product formula give degree zero on its principal divisors.
+Over $\mathbb C$ the resulting pair of degrees $D$ has the section
+$(a,b)\mapsto b[\Delta]+(a-b)[\Gamma_r]$. The degree-based operator
+realizes the label flips on this summand. It sends the exchange graph
+and the diagonal to the same operator, so the general geometric
+correspondence action requires further information.
 
 Run `make check-toric-fixed` for the
 [examples and axiom checks](ToricFixedVerification.lean).

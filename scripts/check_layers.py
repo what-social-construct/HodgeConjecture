@@ -68,8 +68,25 @@ RULES["HodgeConjecture.Correspondence.GraphChowBaseComparison"] = (
     "HodgeConjecture.Collision",
     "HodgeConjecture.Realization",
 )
-for mod in ("EndomorphismGraph", "GraphProjectionDegree"):
-    RULES[f"HodgeConjecture.Correspondence.{mod}"] = RULES[
+for mod in (
+    "Correspondence.EndomorphismGraph",
+    "Correspondence.GraphProjectionDegree",
+    "Correspondence.FiniteProjectionDegree",
+    "Correspondence.GenericFiberDegree",
+    "Correspondence.GenericFiberPrincipal",
+    "Correspondence.ProjectiveLineWeightedDegree",
+    "Correspondence.QuadricGenericFiber",
+    "Cycles.GenericFiberDimension",
+    "Cycles.GenericFiberGeometry",
+    "Cycles.GenericFiberStalk",
+    "Cycles.ProductCurveProjection",
+    "Cycles.ProjectiveLineResidueWeights",
+    "Cycles.ProperCurveFinite",
+    "Cycles.StalkIsoDivisor",
+    "Geometry.ProductFiber",
+    "Geometry.ProjectiveLineBaseChange",
+):
+    RULES[f"HodgeConjecture.{mod}"] = RULES[
         "HodgeConjecture.Correspondence.GraphChowBaseComparison"
     ]
 RULES["HodgeConjecture.Realization.DeRham.PositiveDegree"] = (
@@ -459,10 +476,12 @@ RULES["HodgeConjecture.Realization.GeometricHodgeStatement"] = (
     "HodgeConjecture.Realization.ToricGeometricStability",
     "HodgeConjecture.Realization.QuadricIncidenceComparison",
     "HodgeConjecture.Realization.QuadricGraphOperators",
+    "HodgeConjecture.Realization.QuadricGraphDescent",
     "HodgeConjecture.Realization.QuadricExchangeGraph",
     "HodgeConjecture.Realization.Betti.QuadricRetraction",
     "HodgeConjecture.Correspondence.EndomorphismGraph",
     "HodgeConjecture.Correspondence.GraphProjectionDegree",
+    "HodgeConjecture.Correspondence.QuadricGenericFiber",
     "HodgeConjecture.Realization.CycleOperators",
     "HodgeConjecture.Realization.Betti.QuadricAlgebraicActions",
     "HodgeConjecture.Realization.Betti.QuadricSampleCycles",
@@ -831,7 +850,7 @@ RULES["HodgeConjecture.Realization.QuadricExchangeGraph"] = (
     "HodgeConjecture.Realization.DeRham",
     "HodgeConjecture.Realization.ToricGeometricStability",
 )
-for mod in ("QuadricIncidenceComparison", "QuadricGraphOperators"):
+for mod in ("QuadricIncidenceComparison", "QuadricGraphOperators", "QuadricGraphDescent"):
     RULES[f"HodgeConjecture.Realization.{mod}"] = (
         "HodgeConjecture.Realization.QuadricHodgeTarget",
         "HodgeConjecture.Realization.QuadricCommonFixed",
@@ -841,6 +860,7 @@ RULES["HodgeConjecture.Realization.ToricGeometricStability"] = (
     "HodgeConjecture.Realization.QuadricExchangeGraph",
     "HodgeConjecture.Realization.QuadricIncidenceComparison",
     "HodgeConjecture.Realization.QuadricGraphOperators",
+    "HodgeConjecture.Realization.QuadricGraphDescent",
     "HodgeConjecture.Realization.Betti.QuadricAlgebraicActions",
     "HodgeConjecture.Realization.Betti.QuadricSampleCycles",
 ) + RULES["HodgeConjecture.Realization.ToricReadingHodge"]

@@ -14,6 +14,10 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0087-generic-fiber.md](0087-generic-fiber.md) proves both projection
+  degrees descend on the quadric square by the weighted product formula
+  on generic curves. It splits off the diagonal and retraction in Chow
+  and identifies the limitation of this extension on the exchange graph.
 - [0086-graph-flips.md](0086-graph-flips.md) realizes non-scalar label
   flips using the graph of a quadric retraction and reduces descent
   on the product to a projection-degree test on dominant carriers.
