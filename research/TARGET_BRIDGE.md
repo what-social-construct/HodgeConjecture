@@ -108,6 +108,16 @@ uses the sum of the two rulings and the contraction to the cone. It proves
 the fixed target in codimension one for the product's existing cycle map.
 Run `make check-quadric-specialization` to check this example.
 
+[The same fixed diagonal in étale cohomology](working/0088-etale-diagonal.md)
+detects the Betti specialization kernel by inverse image under the
+ruling comparison for every nonzero choice of étale line class.
+The map `aVanishingCycle` takes the difference of the two projection
+pullbacks with a common input. Diagonal restriction kills it and
+restriction to a ruling recovers the input. The equivariant projector
+onto its image is unconditional. The proof that the entire étale
+kernel is one-dimensional takes two finite-level inputs, compatible
+cyclic coordinates for the line and a cardinality bound for the product.
+
 The [common fixed space calculation](working/0079-common-fixed.md) gives
 the converse criterion. The fixed tests equal the common pullbacks iff
 the variation images and specialization kernels have the same total span.

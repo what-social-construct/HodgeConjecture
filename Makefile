@@ -143,7 +143,7 @@ help:
 	@echo "check-projective-line-product-fibers  Focused fiber Chow/Betti build and axiom audit"
 	@echo "check-projective-line-product-chow-realization  Focused product Chow-to-Betti map and axiom audit"
 	@echo "check-galois-residual  Verify the Galois import, residual generation and exclusion"
-	@echo "check-quadric-specialization  Vanishing cycle, comparison squares and axiom audit"
+	@echo "check-quadric-specialization  Betti and étale fixed diagonal, vanishing cycle and axiom audit"
 	@echo "check-toric-fixed  Fixed families, signed projections and quadric tests"
 	@echo "check-circle-orientation  Native connecting representatives and positive-loop pairing"
 	@echo "check-projective-line-period-comparison  Tensor extension, actual periods and ordinary Chow square"
@@ -335,7 +335,8 @@ build-galois-residual:
 	$(PYTHON) research/GaloisResidual/check.py --build-only
 
 build-quadric-specialization:
-	$(LAKE) build HodgeConjecture.Realization.Betti.QuadricVanishingCycle \
+	$(LAKE) build HodgeConjecture.Realization.Etale.QuadricScalarExtension \
+	  HodgeConjecture.Realization.Etale.QuadricProjector \
 	  HodgeConjecture.Realization.Betti.QuadricRulingTransport \
 	  HodgeConjecture.Realization.QuadricCommonFixed \
 	  HodgeConjecture.Realization.Betti.QuadricRestricted \

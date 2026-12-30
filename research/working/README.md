@@ -14,6 +14,10 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0088-etale-diagonal.md](0088-etale-diagonal.md) proves the signed
+  étale ruling map is killed by diagonal restriction and split by a
+  section. It compares the Betti vanishing line and isolates the two
+  finite-level computations for the full étale statement.
 - [0087-generic-fiber.md](0087-generic-fiber.md) proves both projection
   degrees descend on the quadric square by the weighted product formula
   on generic curves. It splits off the diagonal and retraction in Chow

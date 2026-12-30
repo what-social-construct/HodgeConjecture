@@ -477,6 +477,7 @@ RULES["HodgeConjecture.Realization.GeometricHodgeStatement"] = (
     "HodgeConjecture.Realization.QuadricIncidenceComparison",
     "HodgeConjecture.Realization.QuadricGraphOperators",
     "HodgeConjecture.Realization.QuadricGraphDescent",
+    "HodgeConjecture.Realization.Etale",
     "HodgeConjecture.Realization.QuadricExchangeGraph",
     "HodgeConjecture.Realization.Betti.QuadricRetraction",
     "HodgeConjecture.Correspondence.EndomorphismGraph",
@@ -878,6 +879,28 @@ RULES["HodgeConjecture.Realization.RestrictedHodgeVariations"] = (
     "HodgeConjecture.Realization.Betti.QuadricRestricted",
     "HodgeConjecture.Realization.QuadricCommonFixed",
 )
+RULES["HodgeConjecture.Geometry.QuadricFixedDiagonal"] = (
+    "HodgeConjecture.Realization",
+    "HodgeConjecture.Collision",
+)
+# Étale kernels are proved without a Betti comparison. Only the last
+# two modules are allowed to use the singular cohomology coordinates.
+for mod in (
+    "AdicLimit", "AdicGenerator", "BigCohomology", "PointVanishing",
+    "TateTower", "TateCohomology", "QuadricDiagonal", "QuadricTorsion",
+    "QuadricReconstruction", "QuadricVanishingLine", "QuadricProjector",
+):
+    RULES[f"HodgeConjecture.Realization.Etale.{mod}"] = (
+        "HodgeConjecture.Realization.Betti",
+        "HodgeConjecture.Realization.DeRham",
+        "HodgeConjecture.Realization.Etale.QuadricBettiComparison",
+        "HodgeConjecture.Realization.Etale.QuadricScalarExtension",
+    )
+for mod in ("QuadricBettiComparison", "QuadricScalarExtension"):
+    RULES[f"HodgeConjecture.Realization.Etale.{mod}"] = (
+        "HodgeConjecture.Realization.DeRham",
+        "HodgeConjecture.Realization.QuadricHodgeTarget",
+    )
 RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
     "HodgeConjecture.Boundary",
     "HodgeConjecture.Collision",
@@ -886,7 +909,7 @@ RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
     "HodgeConjecture.Realization",
 )
 for mod in (
-    "QuadricVanishingCycle", "QuadricRulingTransport", "QuadricResidualTransport",
+    "QuadricDiagonal", "QuadricVanishingCycle", "QuadricRulingTransport", "QuadricResidualTransport",
     "SpecializationCoverage", "CommonFixed", "QuadricCoverage", "QuadricRestricted",
     "QuadricAlternatingLift", "QuadricPairReadings",
     "QuadricAlgebraicActions", "QuadricSampleCycles", "QuadricRetraction",

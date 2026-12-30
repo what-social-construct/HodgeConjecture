@@ -1,6 +1,7 @@
 -- Load private proof bodies for the transitive dependency checks below.
 import HodgeConjecture.MathlibCompat.DeclarationDependencies
-import HodgeConjecture.Realization.Betti.QuadricVanishingCycle
+import HodgeConjecture.Realization.Etale.QuadricScalarExtension
+import HodgeConjecture.Realization.Etale.QuadricProjector
 import HodgeConjecture.Realization.Betti.QuadricRulingTransport
 import HodgeConjecture.Realization.Betti.QuadricResidualTransport
 import HodgeConjecture.Realization.QuadricCommonFixed
@@ -242,6 +243,63 @@ open QuadricRulingRepresentatives SplitResidualObstruction RestrictedVariations
 example : Vanishes ℂ ordinaryChowCycleClass
     ((correct (test (𝟙 Line)) QuadricRestricted.liftReading).comp betti) :=
   QuadricRestricted.corrected_vanishes
+
+end
+
+section
+
+open HodgeConjecture AlgebraicGeometry CategoryTheory
+open QuadricEtale
+
+-- Scheme fixed locus and the existing shrinking sphere.
+example {T : Scheme.{0}} (x : T ⟶ projectiveLineProduct ℂ) :
+    x ≫ (QuadricFixedDiagonal.exchange ℂ).hom = x ↔
+      ∃! y, y ≫ QuadricFixedDiagonal.diagonal ℂ = x :=
+  QuadricFixedDiagonal.fixed_iff_unique ℂ x
+
+example : LinearMap.ker QuadricDiagonalBetti.diagonalPullback =
+    LinearMap.ker QuadricSpecialization.specialize :=
+  QuadricDiagonalBetti.pullback_kernel_specialize
+
+example : LinearMap.ker QuadricDiagonalBetti.diagonalPullback =
+    LinearMap.ker (QuadricSquareFiber.comparison 0) :=
+  QuadricDiagonalBetti.pullback_kernel_collision
+
+variable (ℓ : ℕ) [Fact ℓ.Prime]
+
+example (a : QuadricEtale.Line ℓ) :
+    QuadricEtale.restrict ℓ (aVanishingCycle ℓ a) = 0 ∧
+    probe ℓ (aVanishingCycle ℓ a) = a :=
+  ⟨restrict_aVanishingCycle ℓ a, probe_signed ℓ a⟩
+
+example (a : QuadricEtale.Line ℓ) (ha : a ≠ 0) :
+    QuadricBettiEtale.comparison ℓ a QuadricReflection.delta ≠ 0 := by
+  rw [QuadricBettiEtale.comparison_delta]
+  exact signed_ne_zero ℓ ha
+
+example : LinearMap.ker (QuadricEtale.restrict ℓ) ⊓ QuadricEtale.rulings ℓ =
+    LinearMap.range (aVanishingCycle ℓ) := ruling_kernel ℓ
+
+example (c : LineCoordinates ℓ) (h : QuadricBound ℓ) :
+    LinearMap.range (QuadricEtale.swap ℓ - 1) = LinearMap.ker (QuadricEtale.restrict ℓ) ∧
+    LinearMap.ker (QuadricEtale.restrict ℓ) =
+      Submodule.span ℚ_[ℓ] {aVanishingCycle ℓ (generator ℓ c)} ∧
+    aVanishingCycle ℓ (generator ℓ c) ≠ 0 := vanishing_line ℓ c h
+
+-- The projector exists independently of the finite-level computations.
+example : IsIdempotentElem (signedProjector ℓ) ∧
+    Commute (signedProjector ℓ) (QuadricEtale.swap ℓ) :=
+  ⟨signedProjector_idempotent ℓ, signedProjector_commute ℓ⟩
+
+example (a : QuadricEtale.Line ℓ) (ha : a ≠ 0) :
+    Function.Injective (QuadricBettiEtale.extended ℓ a) :=
+  QuadricBettiEtale.extended_injective ℓ a ha
+
+open scoped TensorProduct in
+example (c : LineCoordinates ℓ) (h : QuadricBound ℓ) :
+    QuadricBettiEtale.rulingEquiv ℓ c h (1 ⊗ₜ[ℚ] QuadricReflection.delta) =
+      aVanishingCycle ℓ (generator ℓ c) :=
+  QuadricBettiEtale.rulingEquiv_delta ℓ c h
 
 end
 
@@ -882,7 +940,162 @@ run_cmd do
       `HodgeConjecture.QuadricRestricted.correct_eq_sign,
       `HodgeConjecture.QuadricRestricted.cancellation,
       `HodgeConjecture.QuadricRestricted.restricted_image,
-      `HodgeConjecture.QuadricRestricted.corrected_vanishes] do
+      `HodgeConjecture.QuadricRestricted.corrected_vanishes,
+      `HodgeConjecture.QuadricFixedDiagonal.diagonal,
+      `HodgeConjecture.QuadricFixedDiagonal.exchange,
+      `HodgeConjecture.QuadricFixedDiagonal.diagonal_fst,
+      `HodgeConjecture.QuadricFixedDiagonal.diagonal_snd,
+      `HodgeConjecture.QuadricFixedDiagonal.diagonal_over,
+      `HodgeConjecture.QuadricFixedDiagonal.exchange_fst,
+      `HodgeConjecture.QuadricFixedDiagonal.exchange_snd,
+      `HodgeConjecture.QuadricFixedDiagonal.exchange_over,
+      `HodgeConjecture.QuadricFixedDiagonal.exchange_comp,
+      `HodgeConjecture.QuadricFixedDiagonal.fixed_iff,
+      `HodgeConjecture.QuadricFixedDiagonal.diagonal_exchange,
+      `HodgeConjecture.QuadricFixedDiagonal.fixed_iff_unique,
+      `HodgeConjecture.QuadricFixedDiagonal.fixed_isLimit,
+      `HodgeConjecture.QuadricFixedDiagonal.diagonal_closed,
+      `HodgeConjecture.QuadricDiagonalBetti.diagonalPullback,
+      `HodgeConjecture.QuadricDiagonalBetti.graph_id,
+      `HodgeConjecture.QuadricDiagonalBetti.pullback_coordinate,
+      `HodgeConjecture.QuadricDiagonalBetti.pullback_kernel_test,
+      `HodgeConjecture.QuadricDiagonalBetti.range_difference,
+      `HodgeConjecture.QuadricDiagonalBetti.pullback_kernel_delta,
+      `HodgeConjecture.QuadricDiagonalBetti.pullback_kernel_specialize,
+      `HodgeConjecture.QuadricDiagonalBetti.pullback_kernel_collision,
+      `HodgeConjecture.QuadricDiagonalBetti.difference_first,
+      `HodgeConjecture.QuadricDiagonalBetti.difference_first_ne_zero,
+      `HodgeConjecture.QuadricDiagonalBetti.rulings_difference_first,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.representative,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.representative_dvd,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.value,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.reduce_value,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.integralEquiv,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.integralEquiv_mod,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.rationalEquiv,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.rationalEquiv_tmul,
+      `HodgeConjecture.EtaleAdic.Tower,
+      `HodgeConjecture.EtaleAdic.Tower.residueModule,
+      `HodgeConjecture.EtaleAdic.Tower.stageModule,
+      `HodgeConjecture.EtaleAdic.Tower.stage_smul,
+      `HodgeConjecture.EtaleAdic.Tower.compatible,
+      `HodgeConjecture.EtaleAdic.Tower.limit,
+      `HodgeConjecture.EtaleAdic.Tower.map,
+      `HodgeConjecture.EtaleAdic.Tower.map_apply,
+      `HodgeConjecture.EtaleAdic.Tower.map_id,
+      `HodgeConjecture.EtaleAdic.Tower.map_comp,
+      `HodgeConjecture.EtaleCohomology.SiteSheaf,
+      `HodgeConjecture.EtaleCohomology.grothendieck,
+      `HodgeConjecture.EtaleCohomology.free,
+      `HodgeConjecture.EtaleCohomology.cohomology,
+      `HodgeConjecture.EtaleCohomology.H,
+      `HodgeConjecture.EtaleCohomology.killed,
+      `HodgeConjecture.EtaleCohomology.freeSections,
+      `HodgeConjecture.EtaleCohomology.freeSections_comp,
+      `HodgeConjecture.EtaleCohomology.point_cover_id,
+      `HodgeConjecture.EtaleCohomology.point_surjective,
+      `HodgeConjecture.EtaleCohomology.point_projective,
+      `HodgeConjecture.EtaleCohomology.point_subsingleton,
+      `HodgeConjecture.QuadricBettiEtale.comparison,
+      `HodgeConjecture.QuadricBettiEtale.comparison_apply,
+      `HodgeConjecture.QuadricBettiEtale.comparison_first,
+      `HodgeConjecture.QuadricBettiEtale.comparison_second,
+      `HodgeConjecture.QuadricBettiEtale.comparison_delta,
+      `HodgeConjecture.QuadricBettiEtale.comparison_swap,
+      `HodgeConjecture.QuadricBettiEtale.restrict_comparison,
+      `HodgeConjecture.QuadricBettiEtale.preimage_kernel,
+      `HodgeConjecture.QuadricEtale.Line,
+      `HodgeConjecture.QuadricEtale.Surface,
+      `HodgeConjecture.QuadricEtale.first,
+      `HodgeConjecture.QuadricEtale.second,
+      `HodgeConjecture.QuadricEtale.restrict,
+      `HodgeConjecture.QuadricEtale.swap,
+      `HodgeConjecture.QuadricEtale.aVanishingCycle,
+      `HodgeConjecture.QuadricEtale.rulings,
+      `HodgeConjecture.QuadricEtale.restrict_first,
+      `HodgeConjecture.QuadricEtale.restrict_second,
+      `HodgeConjecture.QuadricEtale.swap_first,
+      `HodgeConjecture.QuadricEtale.swap_second,
+      `HodgeConjecture.QuadricEtale.involutive,
+      `HodgeConjecture.QuadricEtale.restrict_swap,
+      `HodgeConjecture.QuadricEtale.difference_first,
+      `HodgeConjecture.QuadricEtale.restrict_aVanishingCycle,
+      `HodgeConjecture.QuadricEtale.swap_aVanishingCycle,
+      `HodgeConjecture.QuadricEtale.image_le_kernel,
+      `HodgeConjecture.QuadricEtale.signed_le_image,
+      `HodgeConjecture.QuadricEtale.ruling_kernel,
+      `HodgeConjecture.QuadricEtale.signed_kernel,
+      `HodgeConjecture.QuadricEtale.image_eq_kernel_iff,
+      `HodgeConjecture.QuadricEtale.kernel_eq_signed_iff,
+      `HodgeConjecture.QuadricEtale.signedProjector,
+      `HodgeConjecture.QuadricEtale.signedProjector_apply,
+      `HodgeConjecture.QuadricEtale.signedProjector_signed,
+      `HodgeConjecture.QuadricEtale.signedProjector_idempotent,
+      `HodgeConjecture.QuadricEtale.signedProjector_range,
+      `HodgeConjecture.QuadricEtale.restrict_signedProjector,
+      `HodgeConjecture.QuadricEtale.signedProjector_swap,
+      `HodgeConjecture.QuadricEtale.signedProjector_commute,
+      `HodgeConjecture.QuadricEtale.signedProjector_eq_iff,
+      `HodgeConjecture.QuadricEtale.signedProjector_of_bound,
+      `HodgeConjecture.QuadricEtale.point,
+      `HodgeConjecture.QuadricEtale.zero_pull,
+      `HodgeConjecture.QuadricEtale.probe,
+      `HodgeConjecture.QuadricEtale.probe_first,
+      `HodgeConjecture.QuadricEtale.probe_second,
+      `HodgeConjecture.QuadricEtale.probe_signed,
+      `HodgeConjecture.QuadricEtale.signed_injective,
+      `HodgeConjecture.QuadricEtale.signed_ne_zero,
+      `HodgeConjecture.QuadricEtale.SizeBound,
+      `HodgeConjecture.QuadricEtale.generated_of_bound,
+      `HodgeConjecture.QuadricEtale.integral_reconstruct,
+      `HodgeConjecture.QuadricEtale.reconstruct,
+      `HodgeConjecture.QuadricEtale.kernel_of_generated,
+      `HodgeConjecture.QuadricEtale.fixed_diagonal_of_bound,
+      `HodgeConjecture.QuadricBettiEtale.Betti,
+      `HodgeConjecture.QuadricBettiEtale.extended,
+      `HodgeConjecture.QuadricBettiEtale.extended_tmul,
+      `HodgeConjecture.QuadricBettiEtale.extended_delta,
+      `HodgeConjecture.QuadricBettiEtale.extended_swap,
+      `HodgeConjecture.QuadricBettiEtale.two_coordinates,
+      `HodgeConjecture.QuadricBettiEtale.extended_injective,
+      `HodgeConjecture.QuadricBettiEtale.extended_range,
+      `HodgeConjecture.QuadricBettiEtale.rulingEquiv,
+      `HodgeConjecture.QuadricBettiEtale.rulingEquiv_delta,
+      `HodgeConjecture.QuadricTorsion.Generated,
+      `HodgeConjecture.QuadricTorsion.sections_leftInverse,
+      `HodgeConjecture.QuadricTorsion.generated_of_card,
+      `HodgeConjecture.QuadricTorsion.reconstruct,
+      `HodgeConjecture.QuadricEtale.LineCoordinates,
+      `HodgeConjecture.QuadricEtale.generator,
+      `HodgeConjecture.QuadricEtale.generator_ne_zero,
+      `HodgeConjecture.QuadricEtale.signed_generator_ne_zero,
+      `HodgeConjecture.QuadricEtale.signed_range,
+      `HodgeConjecture.QuadricEtale.QuadricBound,
+      `HodgeConjecture.QuadricEtale.sizeBound_of_coordinates,
+      `HodgeConjecture.QuadricEtale.vanishing_line,
+      `HodgeConjecture.EtaleTate.tower,
+      `HodgeConjecture.EtaleTate.stage,
+      `HodgeConjecture.EtaleTate.natural,
+      `HodgeConjecture.EtaleTate.stage_id,
+      `HodgeConjecture.EtaleTate.stage_comp,
+      `HodgeConjecture.EtaleTate.integral,
+      `HodgeConjecture.EtaleTate.integralPull,
+      `HodgeConjecture.EtaleTate.integralPull_id,
+      `HodgeConjecture.EtaleTate.integralPull_comp,
+      `HodgeConjecture.EtaleTate.rational,
+      `HodgeConjecture.EtaleTate.pull,
+      `HodgeConjecture.EtaleTate.pull_id,
+      `HodgeConjecture.EtaleTate.pull_comp,
+      `HodgeConjecture.EtaleTate.pull_pull,
+      `HodgeConjecture.EtaleTate.roots,
+      `HodgeConjecture.EtaleTate.rootPower,
+      `HodgeConjecture.EtaleTate.rootsTransition,
+      `HodgeConjecture.EtaleTate.rootsPresheaf,
+      `HodgeConjecture.EtaleTate.rootsPresheaf_killed,
+      `HodgeConjecture.EtaleTate.mu,
+      `HodgeConjecture.EtaleTate.transition,
+      `HodgeConjecture.EtaleTate.mu_killed] do
     unless (env.find? declaration).isSome do
       throwError "Missing declaration {declaration}"
     let axioms ← Lean.collectAxioms declaration
