@@ -887,6 +887,8 @@ RULES["HodgeConjecture.Geometry.QuadricFixedDiagonal"] = (
 # two modules are allowed to use the singular cohomology coordinates.
 for mod in (
     "AdicLimit", "AdicGenerator", "BigCohomology", "PointVanishing",
+    "OverSum", "SmallSite", "OverExtension", "BigSmall", "SmallRoots",
+    "TowerComparison", "QuadricSmallSite",
     "TateTower", "TateCohomology", "QuadricDiagonal", "QuadricTorsion",
     "QuadricReconstruction", "QuadricVanishingLine", "QuadricProjector",
 ):

@@ -337,6 +337,7 @@ build-galois-residual:
 build-quadric-specialization:
 	$(LAKE) build HodgeConjecture.Realization.Etale.QuadricScalarExtension \
 	  HodgeConjecture.Realization.Etale.QuadricProjector \
+	  HodgeConjecture.Realization.Etale.QuadricSmallSite \
 	  HodgeConjecture.Realization.Betti.QuadricRulingTransport \
 	  HodgeConjecture.Realization.QuadricCommonFixed \
 	  HodgeConjecture.Realization.Betti.QuadricRestricted \

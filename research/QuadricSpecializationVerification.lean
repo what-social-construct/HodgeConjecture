@@ -2,6 +2,7 @@
 import HodgeConjecture.MathlibCompat.DeclarationDependencies
 import HodgeConjecture.Realization.Etale.QuadricScalarExtension
 import HodgeConjecture.Realization.Etale.QuadricProjector
+import HodgeConjecture.Realization.Etale.QuadricSmallSite
 import HodgeConjecture.Realization.Betti.QuadricRulingTransport
 import HodgeConjecture.Realization.Betti.QuadricResidualTransport
 import HodgeConjecture.Realization.QuadricCommonFixed
@@ -266,6 +267,33 @@ example : LinearMap.ker QuadricDiagonalBetti.diagonalPullback =
   QuadricDiagonalBetti.pullback_kernel_collision
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
+
+-- Compare ordinary small-site sheaf cohomology in every degree, including
+-- the coefficient transitions that determine the two integral towers.
+open EtaleCohomology in
+attribute [local instance] EtaleCohomology.smallGrothendieck in
+example (Y : Scheme.{0}) {F G : SiteSheaf} (g : F ⟶ G) (i : ℕ) (x : H F i Y) :
+    bigSmall Y G i (((cohomology i).map g).app (Opposite.op Y) x) =
+      Sheaf.H.map ((restrictSmall Y).map g) i (bigSmall Y F i x) :=
+  bigSmall_natural Y g i x
+
+open EtaleTate in
+attribute [local instance] EtaleCohomology.smallGrothendieck in
+example (Y : Scheme.{0}) (i n : ℕ) (x : (tower ℓ i Y).obj (n + 1)) :
+    stageEquiv ℓ i Y n ((tower ℓ i Y).step n x) =
+      Sheaf.H.map (smallTransition ℓ n Y) i (stageEquiv ℓ i Y (n + 1) x) :=
+  stageEquiv_step ℓ i Y n x
+
+open EtaleTate in
+example (Y : Scheme.{0}) (i n : ℕ) (x : integral ℓ i Y) :
+    (integralEquiv ℓ i Y x).val n = stageEquiv ℓ i Y n (x.val n) :=
+  integralEquiv_apply ℓ i Y x n
+
+example (c : SmallLineCoordinates ℓ) (h : SmallQuadricBound ℓ) :
+    LinearMap.ker (QuadricEtale.restrict ℓ) =
+      Submodule.span ℚ_[ℓ] {aVanishingCycle ℓ (generator ℓ (lineCoordinatesOfSmall ℓ c))} ∧
+    aVanishingCycle ℓ (generator ℓ (lineCoordinatesOfSmall ℓ c)) ≠ 0 :=
+  (vanishing_line_of_small ℓ c h).2
 
 example (a : QuadricEtale.Line ℓ) :
     QuadricEtale.restrict ℓ (aVanishingCycle ℓ a) = 0 ∧
@@ -991,6 +1019,72 @@ run_cmd do
       `HodgeConjecture.EtaleCohomology.cohomology,
       `HodgeConjecture.EtaleCohomology.H,
       `HodgeConjecture.EtaleCohomology.killed,
+      `HodgeConjecture.EtaleCohomology.OverSum.family,
+      `HodgeConjecture.EtaleCohomology.OverSum.pull,
+      `HodgeConjecture.EtaleCohomology.OverSum.ι_pull,
+      `HodgeConjecture.EtaleCohomology.OverSum.ι_pull_assoc,
+      `HodgeConjecture.EtaleCohomology.OverSum.presheaf,
+      `HodgeConjecture.EtaleCohomology.overSum,
+      `HodgeConjecture.EtaleCohomology.overSum_preservesMonomorphisms,
+      `HodgeConjecture.EtaleCohomology.OverSum.homEquiv,
+      `HodgeConjecture.EtaleCohomology.overSumAdj,
+      `HodgeConjecture.EtaleCohomology.overSheaf,
+      `HodgeConjecture.EtaleCohomology.smallSheaf,
+      `HodgeConjecture.EtaleCohomology.flat,
+      `HodgeConjecture.EtaleCohomology.continuous,
+      `HodgeConjecture.EtaleCohomology.cocontinuous,
+      `HodgeConjecture.EtaleCohomology.restrictOver,
+      `HodgeConjecture.EtaleCohomology.overToSmall,
+      `HodgeConjecture.EtaleCohomology.restrictSmall,
+      `HodgeConjecture.EtaleCohomology.extendSmall,
+      `HodgeConjecture.EtaleCohomology.extendSmallAdj,
+      `HodgeConjecture.EtaleCohomology.restrictOver_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.restrictOver_preservesFiniteColimits,
+      `HodgeConjecture.EtaleCohomology.overToSmall_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.overToSmall_preservesFiniteColimits,
+      `HodgeConjecture.EtaleCohomology.restrictSmall_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.restrictSmall_preservesFiniteColimits,
+      `HodgeConjecture.EtaleCohomology.extendSmall_preservesFiniteColimits,
+      `HodgeConjecture.EtaleCohomology.extendSmall_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.extendOver,
+      `HodgeConjecture.EtaleCohomology.extendOverAdj,
+      `HodgeConjecture.EtaleCohomology.extendOver_preservesFiniteColimits,
+      `HodgeConjecture.EtaleCohomology.extendOver_preservesMonomorphisms,
+      `HodgeConjecture.EtaleCohomology.extendOver_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.extendToBig,
+      `HodgeConjecture.EtaleCohomology.bigSmallAdj,
+      `HodgeConjecture.EtaleCohomology.extendToBig_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.extendToBig_preservesFiniteColimits,
+      `HodgeConjecture.EtaleCohomology.extendToBig_additive,
+      `HodgeConjecture.EtaleCohomology.restrictSmall_additive,
+      `HodgeConjecture.EtaleCohomology.smallGrothendieck,
+      `HodgeConjecture.EtaleCohomology.smallZ,
+      `HodgeConjecture.EtaleCohomology.extendedSections,
+      `HodgeConjecture.EtaleCohomology.extendedSections_comp,
+      `HodgeConjecture.EtaleCohomology.extendedZIso,
+      `HodgeConjecture.EtaleCohomology.bigSmall,
+      `HodgeConjecture.EtaleCohomology.bigSmall_natural,
+      `HodgeConjecture.EtaleTate.smallSheafify,
+      `HodgeConjecture.EtaleTate.restrictSheafifyIso,
+      `HodgeConjecture.EtaleTate.smallMu,
+      `HodgeConjecture.EtaleTate.smallTransition,
+      `HodgeConjecture.EtaleTate.restrictMuIso,
+      `HodgeConjecture.EtaleTate.restrictMuIso_natural,
+      `HodgeConjecture.EtaleTate.smallMu_killed,
+      `HodgeConjecture.EtaleAdic.Tower.limitEquiv,
+      `HodgeConjecture.EtaleTate.smallH,
+      `HodgeConjecture.EtaleTate.changeCoefficients,
+      `HodgeConjecture.EtaleTate.stageEquiv,
+      `HodgeConjecture.EtaleTate.stageEquiv_step,
+      `HodgeConjecture.EtaleTate.smallTower,
+      `HodgeConjecture.EtaleTate.integralEquiv,
+      `HodgeConjecture.EtaleTate.integralEquiv_apply,
+      `HodgeConjecture.EtaleTate.rationalEquiv,
+      `HodgeConjecture.QuadricEtale.SmallLineCoordinates,
+      `HodgeConjecture.QuadricEtale.SmallQuadricBound,
+      `HodgeConjecture.QuadricEtale.lineCoordinatesOfSmall,
+      `HodgeConjecture.QuadricEtale.quadricBound_of_small,
+      `HodgeConjecture.QuadricEtale.vanishing_line_of_small,
       `HodgeConjecture.EtaleCohomology.freeSections,
       `HodgeConjecture.EtaleCohomology.freeSections_comp,
       `HodgeConjecture.EtaleCohomology.point_cover_id,
