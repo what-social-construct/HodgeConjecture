@@ -2,6 +2,7 @@
 .NOTPARALLEL:
 
 .PHONY: build-galois-residual check-galois-residual
+.PHONY: build-projective-line-transition check-projective-line-transition
 .PHONY: build-quadric-specialization check-quadric-specialization
 .PHONY: build-toric-fixed check-toric-fixed
 .PHONY: build-clopen-chow check-clopen-chow build-ambient-cycle-class check-ambient-cycle-class
@@ -72,6 +73,7 @@ help:
 	@echo "build-chow           Finite flat cycle/Chow transfer"
 	@echo "build-graph-chow     Actual graph Chow convolution and absolute-product comparison"
 	@echo "build-positive-degree  Positive-degree forms and ordinary projective-line cycle classes"
+	@echo "build-projective-line-transition  Integral de Rham and étale Chern images on P1"
 	@echo "build-scheme-comparison  Projective-line scheme de Rham comparison and cycle classes"
 	@echo "build-projective-line-betti  Actual P1 complex topology and all-degree singular cochains"
 	@echo "build-projective-line-periods  Actual analytic Laurent and scheme periods"
@@ -122,6 +124,7 @@ help:
 	@echo "check-chow           Chow build, rank and quotient regressions"
 	@echo "check-graph-chow     Graph actions, quotient projectors and axiom audits"
 	@echo "check-positive-degree  Cocycles, trivializations, nonzero H2 and axiom audits"
+	@echo "check-projective-line-transition  Transition quotient, sign, Chow compatibility and axiom audit"
 	@echo "check-scheme-comparison  Actual sheaves, derived sections and ordinary cycle compatibility"
 	@echo "check-projective-line-betti  Atlas topology, actual cochains, H0 bridge and axiom audits"
 	@echo "check-projective-line-periods  Analytic integrals, quotient descent and cycle normalization"
@@ -228,6 +231,10 @@ build-positive-degree:
 
 build-scheme-comparison:
 	$(LAKE) build HodgeConjecture.Realization.DeRham.ProjectiveLineSchemeCycleClass
+
+build-projective-line-transition:
+	$(LAKE) build HodgeConjecture.Realization.ProjectiveLineTransitionComparison \
+	  HodgeConjecture.MathlibCompat.DeclarationDependencies
 
 build-projective-line-betti:
 	$(LAKE) build HodgeConjecture.Realization.Betti.ProjectiveLine
@@ -342,6 +349,7 @@ build-quadric-specialization:
 	  HodgeConjecture.Realization.Etale.PlaneObstruction \
 	  HodgeConjecture.Realization.Etale.SignedChart \
 	  HodgeConjecture.Realization.Etale.RationalChartKernel \
+	  HodgeConjecture.Realization.Etale.KummerSign \
 	  HodgeConjecture.Realization.Betti.QuadricRulingTransport \
 	  HodgeConjecture.Realization.QuadricCommonFixed \
 	  HodgeConjecture.Realization.Betti.QuadricRestricted \
@@ -496,6 +504,9 @@ check-positive-degree: check-layers build-positive-degree
 
 check-scheme-comparison: check-layers build-scheme-comparison
 	$(LAKE) env lean research/SchemeComparisonVerification.lean
+
+check-projective-line-transition: check-layers build-projective-line-transition
+	$(LAKE) env lean research/ProjectiveLineTransitionVerification.lean
 
 check-projective-line-betti: check-layers build-projective-line-betti
 	$(LAKE) env lean research/SingularCochainsVerification.lean

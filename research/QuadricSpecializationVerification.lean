@@ -7,6 +7,7 @@ import HodgeConjecture.Realization.Etale.QuadricKummerComparison
 import HodgeConjecture.Realization.Etale.PlaneObstruction
 import HodgeConjecture.Realization.Etale.SignedChart
 import HodgeConjecture.Realization.Etale.RationalChartKernel
+import HodgeConjecture.Realization.Etale.KummerSign
 import HodgeConjecture.Realization.Betti.QuadricRulingTransport
 import HodgeConjecture.Realization.Betti.QuadricResidualTransport
 import HodgeConjecture.Realization.QuadricCommonFixed
@@ -383,6 +384,30 @@ example : PrimeQuadricBound ℓ ↔
 
 example : (EtaleLine.integralHyperplane ℓ).val 1 ∈ lineKernel ℓ :=
   EtaleLine.hyperplane_mem_lineKernel ℓ
+
+-- Compare the two connecting maps on the actual unit, including its sign.
+open EtaleLine in
+example (n : ℕ) : (integralHyperplane ℓ).val n =
+    EtalePair.boundary (mu ℓ n) EtaleLine.square (projectiveLineOverlap_isPullback ℂ)
+      charts_cover 1 (kummerUnits pG ℓ n coordinate) :=
+  integralHyperplane_clutch ℓ n
+
+open EtaleLine in
+example (n : ℕ) : (integralHyperplane ℓ).val n =
+    -clutchAt ℓ n (kummerUnits pG ℓ n coordinate) ↔ ℓ ^ n ∣ 2 :=
+  integralHyperplane_neg_clutch_iff ℓ n
+
+example : (signedChart ℓ (lineClass ℓ ⟨1, (Fact.out : ℓ.Prime).one_lt⟩)).val =
+    kummerPair ℓ 1 (-1, 1) := by
+  rw [signedChart_lineClass_val]
+  exact congrArg (kummerPair ℓ 1)
+    (Prod.ext (congrArg (fun x : ZMod (ℓ ^ 1) ↦ -x) Nat.cast_one) Nat.cast_one)
+
+open EtaleLine in
+example (n : ℕ) : (integralCycle ℓ).val n =
+    stage ℓ 2 (projectiveLineProductSnd ℂ) n (clutchAt ℓ n (kummerUnits pG ℓ n coordinate)) -
+    stage ℓ 2 (projectiveLineProductFst ℂ) n (clutchAt ℓ n (kummerUnits pG ℓ n coordinate)) :=
+  integralCycle_clutch ℓ n
 
 example : Set.range (signedKummer ℓ) = Set.range (signedChart ℓ) :=
   range_signedKummer ℓ
@@ -1560,6 +1585,30 @@ run_cmd do
       `HodgeConjecture.EtaleRuling.rationalCorner_iff_all,
       `HodgeConjecture.EtaleRuling.kernel_iff_rationalCorner,
       `HodgeConjecture.EtaleRuling.normalized_vanishing_line_of_rationalCorner,
+      `HodgeConjecture.EtaleCohomology.bigSmall_freeSections,
+      `HodgeConjecture.EtaleCohomology.bigSmall_postcomp,
+      `HodgeConjecture.EtaleCohomology.bigSmall_boundary,
+      `HodgeConjecture.EtaleCohomology.bijective_of_restrict_iso,
+      `HodgeConjecture.EtaleTate.bigKummer,
+      `HodgeConjecture.EtaleTate.bigKummer_exact,
+      `HodgeConjecture.EtaleTate.quotientToUnits,
+      `HodgeConjecture.EtaleTate.quotientToUnits_mono,
+      `HodgeConjecture.EtaleTate.bigKummer_g_quotientToUnits,
+      `HodgeConjecture.EtaleTate.restrictBigKummer,
+      `HodgeConjecture.EtaleTate.restrict_quotientToUnits,
+      `HodgeConjecture.EtaleTate.stage_bigKummer_boundary,
+      `HodgeConjecture.EtaleTate.kummer_of_quotient,
+      `HodgeConjecture.EtaleTate.kummerUnits_of_quotient,
+      `HodgeConjecture.EtaleTate.kummer_precomp,
+      `HodgeConjecture.EtaleRuling.clutchAt,
+      `HodgeConjecture.EtaleRuling.kummer_clutch,
+      `HodgeConjecture.EtaleRuling.integralHyperplane_clutch,
+      `HodgeConjecture.EtaleRuling.integralHyperplane_neg_clutch_iff,
+      `HodgeConjecture.EtaleRuling.multiples_clutch,
+      `HodgeConjecture.EtaleRuling.lineClass_eq_kummerChart,
+      `HodgeConjecture.EtaleRuling.signedChart_lineClass,
+      `HodgeConjecture.EtaleRuling.signedChart_lineClass_val,
+      `HodgeConjecture.EtaleRuling.integralCycle_clutch,
       `HodgeConjecture.EtaleCohomology.freeSections,
       `HodgeConjecture.EtaleCohomology.freeSections_comp,
       `HodgeConjecture.EtaleCohomology.point_cover_id,
@@ -1724,6 +1773,17 @@ run_cmd do
        `HodgeConjecture.EtaleRuling.plane_units_first,
        `HodgeConjecture.EtaleTate.exists_kummerObstruction_iff,
        `HodgeConjecture.EtaleTate.kummerObstruction_zero_iff]),
+    (`HodgeConjecture.EtaleRuling.integralCycle_clutch,
+      [`HodgeConjecture.EtaleRuling.integralHyperplane_clutch,
+       `HodgeConjecture.EtaleRuling.kummer_clutch,
+       `HodgeConjecture.EtaleTate.kummer_precomp,
+       `HodgeConjecture.EtaleTate.kummer_of_quotient,
+       `HodgeConjecture.EtaleTate.kummerUnits_of_quotient,
+       `HodgeConjecture.EtaleTate.bigKummer_exact,
+       `HodgeConjecture.EtaleTate.restrict_quotientToUnits,
+       `HodgeConjecture.EtaleCohomology.bigSmall_boundary,
+       `HodgeConjecture.EtaleCohomology.bigSmall_freeSections,
+       `CategoryTheory.Abelian.Ext.comp_assoc_of_second_deg_zero]),
     (`HodgeConjecture.EtaleRuling.rational_signed_iff,
       [`HodgeConjecture.EtaleRuling.clear_chart_denominators,
        `HodgeConjecture.EtaleRuling.integral_signed_iff,
@@ -1771,7 +1831,15 @@ run_cmd do
     let deps := HodgeConjecture.Research.declarationDependencies env endpoint
     for d in required do
       unless deps.contains d do throwError "Missing dependency {d} for {endpoint}"
-    if endpoint == `HodgeConjecture.EtaleRuling.rational_signed_iff then
+    if endpoint == `HodgeConjecture.EtaleRuling.integralCycle_clutch then
+      for d in [`HodgeConjecture.EtaleRuling.lineKernel_card,
+          `HodgeConjecture.EtaleRuling.kummerChart,
+          `HodgeConjecture.EtaleRuling.range_signedKummer,
+          `HodgeConjecture.EtaleLine.hyperplane_order] do
+        unless (env.find? d).isSome do throwError "Unknown declaration {d}"
+        if deps.contains d then throwError "Unexpected counting dependency {d} for {endpoint}"
+    if endpoint == `HodgeConjecture.EtaleRuling.rational_signed_iff ||
+        endpoint == `HodgeConjecture.EtaleRuling.integralCycle_clutch then
       for d in [`HodgeConjecture.QuadricEtale.PrimeQuadricBound,
           `HodgeConjecture.QuadricEtale.SmallQuadricBound,
           `HodgeConjecture.QuadricEtale.QuadricBound,

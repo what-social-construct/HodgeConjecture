@@ -891,7 +891,7 @@ for mod in (
     "TowerComparison", "QuadricSmallSite",
     "AdicOrder", "AffineLifts", "FirstCohomology", "UnitDescent",
     "KummerUnits", "UnitsSheaf", "KummerCover", "KummerKernel",
-    "KummerSequence", "KummerClass", "LineClutch", "AffineUnitCocycle",
+    "KummerSequence", "KummerClass", "LineClutch", "LineBoundaryExact", "AffineUnitCocycle",
     "AffineUnitVanishing", "LineKummer", "QuadricKummer",
     "RootsSequence", "TowerBound", "QuadricPrime",
     "UnitDescentUFD", "AffineUnitUFD", "KummerObstruction", "RootSections",
@@ -900,6 +900,7 @@ for mod in (
     "ChartExchange", "QuadricCollision", "PlaneObstruction", "SignedChart",
     "KummerRestriction", "KummerChart", "QuadricObstruction", "KummerChartTower",
     "IntegralChartKernel", "ChartDenominators", "RationalChartKernel",
+    "BigSmallZero", "BigSmallBoundary", "KummerQuotient", "KummerBoundary", "KummerSign",
     "TateTower", "TateCohomology", "QuadricDiagonal", "QuadricTorsion",
     "QuadricReconstruction", "QuadricVanishingLine", "QuadricProjector",
 ):
@@ -914,6 +915,14 @@ for mod in ("QuadricBettiComparison", "QuadricScalarExtension", "QuadricKummerCo
     RULES[f"HodgeConjecture.Realization.Etale.{mod}"] = (
         "HodgeConjecture.Realization.DeRham",
         "HodgeConjecture.Realization.QuadricHodgeTarget",
+    )
+# The common transition group uses both realizations, independently of Betti.
+for mod in ("ProjectiveLineTransition", "ProjectiveLineTransitionDegree",
+            "ProjectiveLineTransitionComparison"):
+    RULES[f"HodgeConjecture.Realization.{mod}"] = (
+        "HodgeConjecture.Realization.Betti",
+        "HodgeConjecture.Realization.QuadricHodgeTarget",
+        "HodgeConjecture.Realization.GeometricHodgeStatement",
     )
 RULES["HodgeConjecture.Geometry.QuadricRulings"] = (
     "HodgeConjecture.Boundary",
