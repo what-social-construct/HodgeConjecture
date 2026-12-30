@@ -147,6 +147,15 @@ The latter criterion only uses classes restricted from the diagonal kernel.
 that the signed class generates the intersection of the diagonal kernel
 with the four chart kernels, without a surface estimate. This holds
 modulo $\ell^n$ for all $n$, integrally and over $\mathbf Q_\ell$.
+The [sign calculation](working/0093-kummer-sign.md) identifies the
+chosen generators. Taking the Kummer boundary before or after the
+ordered cover boundary gives the same class, hence $(-1,1)$ for the
+signed cycle in the two ruling coordinates.
+The [common transition](working/0094-transition-chern.md) identifies
+the integral Chern images on the projective line. The scheme de Rham
+class of $dt/t$ corresponds to the positive Kummer family. The
+degree-one Chow class of infinity recovers the signed cycle by the
+same two pullbacks.
 For the rational line alone, `EtaleRuling.kernel_iff_rationalCorner`
 reduces the remaining equality to $j^*x=0$ for every $x\in E(X)$
 with $d^*x=0$. The rational criterion is still open in Lean.

@@ -33,9 +33,8 @@ $$
 In particular $J_n\cap\ker d^*$ consists of the unique multiples $k v_n$
 for $k\in\mathbf Z/\ell^n$. At $n=0$ the coefficient group is trivial.
 At $n=1$ this is exactly the signed chart subgroup of note 0091.
-This proves equality of subgroups. A comparison between two *chosen*
-generators would additionally have to track the conventions for composing
-the two connecting morphisms.
+The [boundary comparison](0093-kummer-sign.md) now also identifies
+the chosen generators by tracking the two connecting morphisms.
 
 ## Finite-level proof and declarations
 

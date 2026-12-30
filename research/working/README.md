@@ -14,6 +14,12 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0094-transition-chern.md](0094-transition-chern.md) identifies the
+  two-chart transition quotient with étale unit cohomology and matches
+  the scheme de Rham and integral étale Chern images on the same class.
+- [0093-kummer-sign.md](0093-kummer-sign.md) proves equality of the
+  chosen Kummer and Mayer–Vietoris generators, with the second ruling
+  minus the first on the quadric.
 - [0092-kummer-charts.md](0092-kummer-charts.md) identifies the two signed
   subgroups and computes the intersection of the chart and diagonal kernels
   at every finite level, integrally and over $\mathbf Q_\ell$.

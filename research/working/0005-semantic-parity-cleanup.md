@@ -6968,7 +6968,10 @@ statement of the Hodge conjecture.
 | Four product charts in §5.5 | $K$ and $J$ denote the joint restriction kernels on the line and surface. $\#K=\ell$, $J=p_1^*K\oplus p_2^*K$, $\#J=\ell^2$. | `EtaleRuling.lineKernel_card`, `chartZero_iff`, `chartPair_injective`, `chartZero_card` | FORMAL for every prime via Mayer–Vietoris, UFD descent and Laurent units. | ROUTE |
 | Signed classes trivial on the four charts | $J\cap\ker d^*=\{p_2^*a-p_1^*a:a\in K\}$ of order $\ell$ | `EtaleRuling.signedChart_iff`, `signedChart_card`, `primeBound_iff_diagonal_card` | FORMAL including $\ell=2$. Equality of this intersection with the whole diagonal kernel is equivalent to the surface bound. | ROUTE |
 | Collision test in §5.5 | For $d^*x=0$ test $q_1^*j^*x=q_2^*j^*x$ on $D^2\times_D D^2$. | `EtaleRuling.collision_iff_zero`, `kummerPair_surjective_iff_residualCollision`, `primeBound_iff_planeObstruction` | FORMAL equivalences. The vanishing of the obstruction in $H^2(D^2,\mathbf G_m)[\ell]$ on these restrictions is OPEN. | ROUTE |
-| Kummer coordinates in the chart kernels | $K=\langle\eta_1\rangle$ and $J_n=\langle p_1^*\eta_n\rangle\oplus\langle p_2^*\eta_n\rangle$ | `EtaleLine.hyperplane_mem_lineKernel`, `EtaleRuling.range_signedKummer`, `detect_torsion`, `chartZeroAt_iff_unique`, `signedKummerAt_iff` | FORMAL at every level. The subgroup identification does not specify a sign for the separate Mayer–Vietoris generator. | ROUTE |
+| Kummer coordinates in the chart kernels | $K=\langle\eta_1\rangle$ and $J_n=\langle p_1^*\eta_n\rangle\oplus\langle p_2^*\eta_n\rangle$ | `EtaleLine.hyperplane_mem_lineKernel`, `EtaleRuling.range_signedKummer`, `detect_torsion`, `chartZeroAt_iff_unique`, `signedKummerAt_iff` | FORMAL at every level. | ROUTE |
+| Sign of the boundaries in §5.5 | $\partial_m\delta_{\mathbf G_m}(z)=\delta_{\mu_m}(\partial_m z)$, $m=\ell^n$ | `EtaleTate.kummer_precomp`, `EtaleRuling.kummer_clutch`, `integralHyperplane_clutch`, `integralHyperplane_neg_clutch_iff`, `signedChart_lineClass_val`, `integralCycle_clutch` | FORMAL for every overlap unit and all levels. First restriction minus second gives the same generator by both paths. The signed cycle is $(-1,1)$. The opposite generator agrees exactly for $m\mid 2$. | ROUTE |
+| Common transition in §5.5 | $\mathbf Z\simeq\mathcal P\simeq H^1(L_{\mathrm{ét}},\mathbf G_m)$ | `ProjectiveLineTransition.powers`, `ker_clutchUnit`, `clutchEquiv_transitionClass`, `smallClutchEquiv` | FORMAL on the ordered cover of the complex projective line. The opposite coboundaries have the same image. | ROUTE |
+| Integral Chern images | $[dt/t]\mapsto(\eta_n)_n$ and $z\mapsto(\deg z)(\eta_n)_n$ | `ProjectiveLineTransition.chernEquiv_dlogT`, `etaleChern_stage_zero_iff`, `chernEquiv_chow`, `infinity_signed` | FORMAL for every prime. This compares additive images inside scheme de Rham and integral étale cohomology. The map from ordinary Chow is normalized by degree. | ROUTE |
 | Signed chart line | $\ker d^*\cap\bigcap_{a,b}\ker j_{ab}^*=\mathbf Q_\ell v$ | `EtaleRuling.integral_signed_iff`, `clear_chart_denominators`, `rational_signed_iff` | FORMAL without line or surface order bounds. The integral classes have a unique coefficient in $\mathbf Z_\ell$. | ROUTE |
 | Rational criterion for the full line | $\ker d^*=\mathbf Q_\ell v$ iff $j^*x=0$ on $\ker d^*$ in $E(X)$ | `EtaleRuling.kernel_iff_rationalCorner`, `normalized_vanishing_line_of_rationalCorner` | FORMAL equivalence. The single rational chart test remains OPEN. | ROUTE |
 | Surface estimate over $\mathbf C$ | $\#B_1(X)=\ell^2$ | The proof of `PrimeQuadricBound ℓ` remains open in Lean. | PAPER via [Milne, Theorem 1.4 and Section 21](https://www.jmilne.org/math/CourseNotes/LEC.pdf), a primitive $\ell$th root and cellular cohomology. | ROUTE |
@@ -6998,8 +7001,14 @@ estimate to the small site of the product at level one. The
 [collision test](0091-quadric-collision.md) reduces it to the first
 product chart on the diagonal kernel. Both Lean calculations are at
 `34c2f3a`. The [Kummer coordinates](0092-kummer-charts.md) at `67c6914` identify
-the signed chart line at all levels. The
-[quadric audit](../QuadricSpecializationVerification.lean) checks
+the signed chart line at all levels. The [sign comparison](0093-kummer-sign.md)
+identifies its chosen generator by associativity of Yoneda products.
+The [common transition](0094-transition-chern.md) relates the two integral
+Chern images. Both comparisons are at `a97dfa1`. The [transition
+audit](../ProjectiveLineTransitionVerification.lean)
+checks both restrictions, the Laurent exponent, the order calculation
+and the class of infinity.
+The [quadric audit](../QuadricSpecializationVerification.lean) checks
 obstruction naturality, torsion detection, compatible coefficients
 and denominator clearing. It excludes the four line and surface
 bounds from the proof of the rational intersection. No identification of the diagonal

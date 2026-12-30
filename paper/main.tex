@@ -5591,6 +5591,30 @@ has zero annihilator in \(\mathbf Z_\ell\). In particular
 \(u=1\otimes(\eta_n)_n\ne0\) in \(E(L)\). By
 Proposition~\ref{prop:etale-signed}, \(A(u)\ne0\) and \(d^*A(u)=0\).
 
+\paragraph{One transition for both Chern classes.}
+Write \(\mathcal P\) for the group of Laurent units modulo changes
+of the two chart trivializations. These changes are constant, and every
+constant occurs. Reversing the difference of restrictions negates the
+coboundary and preserves its image. By the chart vanishing above,
+clutching therefore gives
+\[
+ \mathbf Z\xrightarrow{\sim}\mathcal P
+ \xrightarrow{\sim} H^1(L_{\mathrm{\acute et}},\mathbf G_m),
+ \qquad j\longmapsto [t^j]\longmapsto jh.
+\]
+The first isomorphism uses the unique expression \(b t^j\) for a Laurent
+unit. In scheme de Rham cohomology the class of \(d\log(t^j)\) on the
+overlap has residue \(j\), the coefficient of \(t^{-1}dt\). This
+coefficient kills both regular chart forms and exact Laurent
+differentials. The Kummer construction sends the same transition to
+\((j\eta_n)_n\), which detects \(j\) by the orders above. Thus the
+two images of \(\mathcal P\) are additively isomorphic. For an integral
+Chow class \(z\) of zero-cycles on \(L\), both degree-normalized maps
+factor through \([t^{\deg z}]\). In particular \([\infty]\) gives
+residue one and the positive Kummer family. This comparison concerns
+the integral images inside \(H^2_{\mathrm{dR}}(L/\mathbf C)\) and
+\(\varprojlim_n B_n(L)\).
+
 \begin{corollary}[A criterion for the full vanishing line]
 \label{cor:etale-line}
 Suppose that \(B_1(X)\) is finite of order at most \(\ell^2\).
@@ -5692,8 +5716,26 @@ pullback. Kummer exactness identifies its kernel with the image of
 \(\partial_{\ell^n}\) and its image with the \(\ell^n\)-torsion.
 On the affine charts of \(L\) and \(X\) the Picard group vanishes,
 so \(b_n\) is injective there. Thus \(\eta_1\) belongs to \(K\)
-and generates it by its order. This identifies the cyclic subgroup
-without choosing a sign for the interchange of the two boundary maps.
+and generates it by its order.
+
+The ordered cover also fixes the sign. Let \(\delta_F\) be its
+Mayer--Vietoris boundary with coefficients in \(F\), using the first
+restriction minus the second. For any unit \(z\) on \(T\) and \(m=\ell^n\),
+\[
+ \partial_m\delta_{\mathbf G_m}(z)=\delta_{\mu_m}(\partial_m z).
+\]
+Indeed, in \(\mathcal A\) take the extension \(e_m\) of
+\(Q_m=\mathbf G_m/\mu_m\) by \(\mu_m\) with middle term \(\mathbf G_m\).
+The power map induces \(Q_m\to\mathbf G_m\), an isomorphism on restriction
+to each complex scheme's small site. Lift \(z\) along this isomorphism
+to \(\widetilde z:\mathbf Z[h_T]\to Q_m\). Under Lemma~\ref{lem:etale-sites}
+the Kummer boundary is postcomposition with \(e_m\), and the cover
+boundary is precomposition with the class of the cover sequence.
+Associativity of these Yoneda products gives the formula. Thus
+\(\eta_n=\delta_{\mu_m}(\partial_m t)\). The opposite sign gives the
+same class exactly when \(m\mid 2\), by the order of \(\eta_n\).
+The signed class has coefficients \((-1,1)\) in the ordered ruling
+basis of \(J_n\).
 
 On \(X\) it follows that \(J_1=\ker b_1\). Consequently the four
 charts detect \(\ell\)-torsion in \(H^2(X_{\mathrm{\acute et}},\mathbf G_m)\).
@@ -9422,6 +9464,25 @@ Kummer coordinates on the chart kernels &
 \leanpath{Realization/Etale/KummerChart.lean};
 \leanpath{Realization/Etale/QuadricObstruction.lean};
 \leanpath{Realization/Etale/KummerChartTower.lean}\\
+Sign of the two boundaries &
+\leanpath{EtaleTate.kummer_precomp};
+\leanpath{EtaleRuling.integralHyperplane_clutch};
+\leanpath{EtaleRuling.integralCycle_clutch}\newline
+\leanpath{Realization/Etale/BigSmallZero.lean};
+\leanpath{Realization/Etale/BigSmallBoundary.lean};
+\leanpath{Realization/Etale/KummerQuotient.lean};
+\leanpath{Realization/Etale/KummerBoundary.lean};
+\leanpath{Realization/Etale/KummerSign.lean}\\
+Transition quotient and Chern images &
+\leanpath{ProjectiveLineTransition.smallClutchEquiv};
+\leanpath{ProjectiveLineTransition.powers};
+\leanpath{ProjectiveLineTransition.chernEquiv_dlogT};
+\leanpath{ProjectiveLineTransition.chernEquiv_chow};
+\leanpath{ProjectiveLineTransition.infinity_signed}\newline
+\leanpath{Realization/Etale/LineBoundaryExact.lean};
+\leanpath{Realization/ProjectiveLineTransition.lean};
+\leanpath{Realization/ProjectiveLineTransitionDegree.lean};
+\leanpath{Realization/ProjectiveLineTransitionComparison.lean}\\
 Integral and rational signed line &
 \leanpath{EtaleRuling.integral_signed_iff};
 \leanpath{EtaleRuling.clear_chart_denominators};
