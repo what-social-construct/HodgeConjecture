@@ -884,11 +884,20 @@ RULES["HodgeConjecture.Geometry.QuadricFixedDiagonal"] = (
     "HodgeConjecture.Collision",
 )
 # Étale kernels are proved without a Betti comparison. Only the last
-# two modules are allowed to use the singular cohomology coordinates.
+# three modules are allowed to use the singular cohomology coordinates.
 for mod in (
     "AdicLimit", "AdicGenerator", "BigCohomology", "PointVanishing",
     "OverSum", "SmallSite", "OverExtension", "BigSmall", "SmallRoots",
     "TowerComparison", "QuadricSmallSite",
+    "AdicOrder", "AffineLifts", "FirstCohomology", "UnitDescent",
+    "KummerUnits", "UnitsSheaf", "KummerCover", "KummerKernel",
+    "KummerSequence", "KummerClass", "LineClutch", "AffineUnitCocycle",
+    "AffineUnitVanishing", "LineKummer", "QuadricKummer",
+    "RootsSequence", "TowerBound", "QuadricPrime",
+    "UnitDescentUFD", "AffineUnitUFD", "KummerObstruction", "RootSections",
+    "PairCohomology", "LaurentUnits", "ProductCover", "AffineOverlaps",
+    "AffineCohomology", "OverlapCohomology", "RelativeLineKernel", "QuadricCharts",
+    "ChartExchange", "QuadricCollision", "PlaneObstruction", "SignedChart",
     "TateTower", "TateCohomology", "QuadricDiagonal", "QuadricTorsion",
     "QuadricReconstruction", "QuadricVanishingLine", "QuadricProjector",
 ):
@@ -897,8 +906,9 @@ for mod in (
         "HodgeConjecture.Realization.DeRham",
         "HodgeConjecture.Realization.Etale.QuadricBettiComparison",
         "HodgeConjecture.Realization.Etale.QuadricScalarExtension",
+        "HodgeConjecture.Realization.Etale.QuadricKummerComparison",
     )
-for mod in ("QuadricBettiComparison", "QuadricScalarExtension"):
+for mod in ("QuadricBettiComparison", "QuadricScalarExtension", "QuadricKummerComparison"):
     RULES[f"HodgeConjecture.Realization.Etale.{mod}"] = (
         "HodgeConjecture.Realization.DeRham",
         "HodgeConjecture.Realization.QuadricHodgeTarget",

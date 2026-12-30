@@ -338,6 +338,9 @@ build-quadric-specialization:
 	$(LAKE) build HodgeConjecture.Realization.Etale.QuadricScalarExtension \
 	  HodgeConjecture.Realization.Etale.QuadricProjector \
 	  HodgeConjecture.Realization.Etale.QuadricSmallSite \
+	  HodgeConjecture.Realization.Etale.QuadricKummerComparison \
+	  HodgeConjecture.Realization.Etale.PlaneObstruction \
+	  HodgeConjecture.Realization.Etale.SignedChart \
 	  HodgeConjecture.Realization.Betti.QuadricRulingTransport \
 	  HodgeConjecture.Realization.QuadricCommonFixed \
 	  HodgeConjecture.Realization.Betti.QuadricRestricted \

@@ -3,6 +3,9 @@ import HodgeConjecture.MathlibCompat.DeclarationDependencies
 import HodgeConjecture.Realization.Etale.QuadricScalarExtension
 import HodgeConjecture.Realization.Etale.QuadricProjector
 import HodgeConjecture.Realization.Etale.QuadricSmallSite
+import HodgeConjecture.Realization.Etale.QuadricKummerComparison
+import HodgeConjecture.Realization.Etale.PlaneObstruction
+import HodgeConjecture.Realization.Etale.SignedChart
 import HodgeConjecture.Realization.Betti.QuadricRulingTransport
 import HodgeConjecture.Realization.Betti.QuadricResidualTransport
 import HodgeConjecture.Realization.QuadricCommonFixed
@@ -294,6 +297,96 @@ example (c : SmallLineCoordinates ℓ) (h : SmallQuadricBound ℓ) :
       Submodule.span ℚ_[ℓ] {aVanishingCycle ℓ (generator ℓ (lineCoordinatesOfSmall ℓ c))} ∧
     aVanishingCycle ℓ (generator ℓ (lineCoordinatesOfSmall ℓ c)) ≠ 0 :=
   (vanishing_line_of_small ℓ c h).2
+
+-- Kummer exactness, affine descent, and the normalized signed class.
+open EtaleTate in
+example {X : Scheme.{0}} (p : X ⟶ Spec (.of ℂ)) (m : ℕ) (hm : 0 < m) :
+    (kummerSequence X m).ShortExact :=
+  kummerSequence_exact p m hm
+
+open EtaleCohomology EtaleTate in
+example (R : CommRingCat.{0}) [IsDomain R] [IsPrincipalIdealRing R] :
+    Subsingleton (H bigUnits 1 (Spec R)) :=
+  EtaleLine.affine_pid R
+
+open EtaleLine in
+example (n k : ℕ) : k • (integralHyperplane ℓ).val n = 0 ↔ ℓ ^ n ∣ k :=
+  hyperplane_order ℓ n k
+
+example (n : ℕ) : Function.Injective (kummerPair ℓ n) :=
+  kummerPair_injective ℓ n
+
+example : normalizedCycle ℓ ≠ 0 ∧ QuadricEtale.restrict ℓ (normalizedCycle ℓ) = 0 ∧
+    QuadricEtale.swap ℓ (normalizedCycle ℓ) = -normalizedCycle ℓ ∧
+    probe ℓ (normalizedCycle ℓ) = EtaleLine.rationalHyperplane ℓ ∧
+    signedProjector ℓ (normalizedCycle ℓ) = normalizedCycle ℓ :=
+  ⟨normalizedCycle_ne_zero ℓ, normalizedCycle_properties ℓ⟩
+
+example (h : SmallQuadricBound ℓ) :
+    LinearMap.ker (QuadricEtale.restrict ℓ) =
+      Submodule.span ℚ_[ℓ] {normalizedCycle ℓ} :=
+  (normalized_vanishing_line ℓ h).2.1
+
+open QuadricBettiEtale in
+example : Function.Injective (extended ℓ (EtaleLine.rationalHyperplane ℓ)) :=
+  normalized_injective ℓ
+
+open QuadricBettiEtale in
+example (h : PrimeQuadricBound ℓ) :
+    Function.Bijective (extended ℓ (EtaleLine.rationalHyperplane ℓ)) :=
+  normalized_bijective ℓ h
+
+open EtaleTate in
+example {Y : Scheme.{0}} (p : Y ⟶ Spec (.of ℂ)) (i b n : ℕ)
+    (h : Finite (smallH ℓ i Y 1) ∧ Nat.card (smallH ℓ i Y 1) ≤ b) :
+    Finite (smallH ℓ i Y n) ∧ Nat.card (smallH ℓ i Y n) ≤ b ^ n :=
+  smallH_bound p ℓ i b h n
+
+example : PrimeQuadricBound ℓ ↔ Function.Surjective (kummerPair ℓ 1) :=
+  primeBound_iff_kummerPair_surjective ℓ
+
+example (h : PrimeQuadricBound ℓ) :
+    LinearMap.range (QuadricEtale.swap ℓ - 1) = LinearMap.ker (QuadricEtale.restrict ℓ) ∧
+    LinearMap.ker (QuadricEtale.restrict ℓ) = Submodule.span ℚ_[ℓ] {normalizedCycle ℓ} ∧
+    normalizedCycle ℓ ≠ 0 :=
+  normalized_vanishing_line_of_prime ℓ h
+
+section
+
+open EtaleRuling EtaleCohomology EtaleTate
+
+example : Nat.card {x : E ℓ 2 quadric // ChartZero ℓ x} = ℓ ^ 2 :=
+  chartZero_card ℓ
+
+example (x : E ℓ 2 quadric) : ChartZero ℓ x ↔ ∃ ab, chartPair ℓ ab = x :=
+  chartZero_iff ℓ x
+
+example : Nat.card {x : DiagonalKernel ℓ // ChartZero ℓ x.val} = ℓ :=
+  signedChart_card ℓ
+
+example : PrimeQuadricBound ℓ ↔ Nat.card (DiagonalKernel ℓ) = ℓ :=
+  primeBound_iff_diagonal_card ℓ
+
+example (x : E ℓ 2 quadric) : Collision ℓ x ↔ planeObstruction ℓ (residual ℓ x) = 0 :=
+  collision_iff_obstruction ℓ x
+
+example : Function.Surjective (kummerPair ℓ 1) ↔
+    ∀ x : E ℓ 2 quadric, res ℓ 2 Δ x = 0 →
+      res ℓ 2 (Limits.pullback.fst π₀ π₀) (res ℓ 2 j₀ x) =
+        res ℓ 2 (Limits.pullback.snd π₀ π₀) (res ℓ 2 j₀ x) :=
+  kummerPair_surjective_iff_residualCollision ℓ
+
+example : PrimeQuadricBound ℓ ↔
+    ∀ x : E ℓ 2 quadric, res ℓ 2 Δ x = 0 → planeObstruction ℓ x = 0 :=
+  primeBound_iff_planeObstruction ℓ
+
+example (h : ResidualCollision ℓ) :
+    LinearMap.range (QuadricEtale.swap ℓ - 1) = LinearMap.ker (QuadricEtale.restrict ℓ) ∧
+    LinearMap.ker (QuadricEtale.restrict ℓ) = Submodule.span ℚ_[ℓ] {normalizedCycle ℓ} ∧
+    normalizedCycle ℓ ≠ 0 :=
+  normalized_vanishing_line_of_collision ℓ h
+
+end
 
 example (a : QuadricEtale.Line ℓ) :
     QuadricEtale.restrict ℓ (aVanishingCycle ℓ a) = 0 ∧
@@ -1085,6 +1178,305 @@ run_cmd do
       `HodgeConjecture.QuadricEtale.lineCoordinatesOfSmall,
       `HodgeConjecture.QuadricEtale.quadricBound_of_small,
       `HodgeConjecture.QuadricEtale.vanishing_line_of_small,
+      `HodgeConjecture.EtaleAdic.Tower.multiples,
+      `HodgeConjecture.EtaleAdic.Tower.multiples_apply,
+      `HodgeConjecture.EtaleAdic.Tower.multiples_injective,
+      `HodgeConjecture.EtaleAdic.Tower.smul_eq_zero_of_order,
+      `HodgeConjecture.EtaleAdic.Tower.one_tmul_ne_zero,
+      `HodgeConjecture.EtaleAdic.Tower.multiplesEquiv,
+      `HodgeConjecture.EtaleAdic.Tower.coordinatesOfOrder,
+      `HodgeConjecture.EtaleAdic.Tower.coordinatesOfOrder_apply,
+      `HodgeConjecture.EtaleAdic.Tower.Coordinates.rationalEquiv_symm_one,
+      `HodgeConjecture.EtaleCohomology.sigma_sections_bijective,
+      `HodgeConjecture.EtaleCohomology.imageSieve_sigma,
+      `HodgeConjecture.EtaleCohomology.affine_lift,
+      `HodgeConjecture.EtaleCohomology.IsCechOneCocycle,
+      `HodgeConjecture.EtaleCohomology.CechOneTrivial,
+      `HodgeConjecture.EtaleCohomology.lift_of_cech_one,
+      `HodgeConjecture.EtaleCohomology.first_subsingleton_of_lifts,
+      `HodgeConjecture.EtaleTate.UnitDescent.face12,
+      `HodgeConjecture.EtaleTate.UnitDescent.face13,
+      `HodgeConjecture.EtaleTate.UnitDescent.face23,
+      `HodgeConjecture.EtaleTate.UnitDescent.face12_tmul,
+      `HodgeConjecture.EtaleTate.UnitDescent.face13_tmul,
+      `HodgeConjecture.EtaleTate.UnitDescent.face23_apply,
+      `HodgeConjecture.EtaleTate.UnitDescent.IsCocycle,
+      `HodgeConjecture.EtaleTate.UnitDescent.IsCocycle.inv,
+      `HodgeConjecture.EtaleTate.UnitDescent.difference,
+      `HodgeConjecture.EtaleTate.UnitDescent.mem_ker_difference,
+      `HodgeConjecture.EtaleTate.UnitDescent.IsCocycle.span_ker_eq_top,
+      `HodgeConjecture.EtaleTate.UnitDescent.mul_mem_range,
+      `HodgeConjecture.EtaleTate.UnitDescent.IsCocycle.exists_unit,
+      `HodgeConjecture.EtaleTate.UnitDescent.exists_unit_of_cocycle,
+      `HodgeConjecture.EtaleTate.unitsFunctor,
+      `HodgeConjecture.EtaleTate.unitsPresheaf,
+      `HodgeConjecture.EtaleTate.bigUnits,
+      `HodgeConjecture.EtaleTate.smallUnits,
+      `HodgeConjecture.EtaleTate.restrictUnitsIso,
+      `HodgeConjecture.EtaleTate.gamma_isSheaf,
+      `HodgeConjecture.EtaleTate.units_isSheaf,
+      `HodgeConjecture.EtaleTate.bigUnitsIso,
+      `HodgeConjecture.EtaleTate.Kummer.rootRing,
+      `HodgeConjecture.EtaleTate.Kummer.root_pow,
+      `HodgeConjecture.EtaleTate.Kummer.root_unit,
+      `HodgeConjecture.EtaleTate.Kummer.root_etale,
+      `HodgeConjecture.EtaleTate.Kummer.root_faithful,
+      `HodgeConjecture.EtaleTate.Kummer.affinization_comp,
+      `HodgeConjecture.EtaleTate.Kummer.exists_finite_cover,
+      `HodgeConjecture.EtaleTate.exists_root_cover,
+      `HodgeConjecture.EtaleTate.root_sieve_mem,
+      `HodgeConjecture.EtaleTate.rootsInclusion,
+      `HodgeConjecture.EtaleTate.rootsInclusion_mono,
+      `HodgeConjecture.EtaleTate.unitsPower_apply,
+      `HodgeConjecture.EtaleTate.kummerPresheaf,
+      `HodgeConjecture.EtaleTate.kummerPresheaf_exact,
+      `HodgeConjecture.EtaleTate.rootsInclusion_power,
+      `HodgeConjecture.EtaleTate.unitsPower_epi,
+      `HodgeConjecture.EtaleTate.smallSheafify_additive,
+      `HodgeConjecture.EtaleTate.kummerSequence,
+      `HodgeConjecture.EtaleTate.kummerSequence_exact,
+      `HodgeConjecture.EtaleTate.kummerSequence_g,
+      `HodgeConjecture.EtaleTate.kummerStep,
+      `HodgeConjecture.EtaleTate.unitsEquiv,
+      `HodgeConjecture.EtaleTate.boundary,
+      `HodgeConjecture.EtaleTate.boundary_step,
+      `HodgeConjecture.EtaleTate.unitsPower_map,
+      `HodgeConjecture.EtaleTate.boundary_zero_iff,
+      `HodgeConjecture.EtaleTate.kummer,
+      `HodgeConjecture.EtaleTate.stage_kummer,
+      `HodgeConjecture.EtaleTate.kummer_step,
+      `HodgeConjecture.EtaleTate.kummer_zero_iff,
+      `HodgeConjecture.EtaleTate.firstChern,
+      `HodgeConjecture.EtaleTate.firstChern_apply,
+      `HodgeConjecture.EtaleLine.freeSections_pull,
+      `HodgeConjecture.EtaleLine.free_mono,
+      `HodgeConjecture.EtaleLine.free_pushout,
+      `HodgeConjecture.EtaleLine.square,
+      `HodgeConjecture.EtaleLine.charts_cover,
+      `HodgeConjecture.EtaleLine.charts,
+      `HodgeConjecture.EtaleLine.charts_shortExact,
+      `HodgeConjecture.EtaleLine.Overlap,
+      `HodgeConjecture.EtaleLine.Chart,
+      `HodgeConjecture.EtaleLine.freeSectionsAdd,
+      `HodgeConjecture.EtaleLine.boundary,
+      `HodgeConjecture.EtaleLine.boundary_apply,
+      `HodgeConjecture.EtaleLine.boundary_zero,
+      `HodgeConjecture.EtaleLine.divisor_of_boundary,
+      `HodgeConjecture.EtaleLine.affineUnits,
+      `HodgeConjecture.EtaleLine.affineUnits_specMap,
+      `HodgeConjecture.EtaleLine.coordinate,
+      `HodgeConjecture.EtaleLine.hyperplane,
+      `HodgeConjecture.EtaleLine.dvd_of_laurent,
+      `HodgeConjecture.EtaleLine.value,
+      `HodgeConjecture.EtaleLine.value_add,
+      `HodgeConjecture.EtaleLine.value_nsmul,
+      `HodgeConjecture.EtaleLine.value_coordinate,
+      `HodgeConjecture.EtaleLine.value_first,
+      `HodgeConjecture.EtaleLine.value_second,
+      `HodgeConjecture.EtaleLine.value_boundary_zero,
+      `HodgeConjecture.EtaleLine.nsmul_hyperplane_eq_zero_iff,
+      `HodgeConjecture.EtaleLine.hyperplane_ne_zero,
+      `HodgeConjecture.EtaleLine.charts_torsion,
+      `HodgeConjecture.EtaleLine.dvd_of_nsmul_hyperplane,
+      `HodgeConjecture.EtaleLine.cechOneTrivial_of_pid,
+      `HodgeConjecture.EtaleLine.affine_pid,
+      `HodgeConjecture.EtaleLine.chart_subsingleton,
+      `HodgeConjecture.EtaleLine.integralHyperplane,
+      `HodgeConjecture.EtaleLine.rationalHyperplane,
+      `HodgeConjecture.EtaleLine.hyperplane_order,
+      `HodgeConjecture.EtaleLine.rationalHyperplane_ne_zero,
+      `HodgeConjecture.EtaleLine.LineBound,
+      `HodgeConjecture.EtaleLine.coordinates,
+      `HodgeConjecture.EtaleLine.coordinates_apply,
+      `HodgeConjecture.EtaleLine.coordinates_symm_one,
+      `HodgeConjecture.QuadricEtale.normalizedCycle,
+      `HodgeConjecture.QuadricEtale.normalizedCycle_ne_zero,
+      `HodgeConjecture.QuadricEtale.normalizedCycle_properties,
+      `HodgeConjecture.QuadricEtale.kummerPair,
+      `HodgeConjecture.QuadricEtale.kummerPair_injective,
+      `HodgeConjecture.QuadricEtale.kummerPair_bijective,
+      `HodgeConjecture.QuadricEtale.lineBound_of_quadric,
+      `HodgeConjecture.QuadricEtale.normalized_vanishing_line,
+      `HodgeConjecture.QuadricBettiEtale.normalized_injective,
+      `HodgeConjecture.QuadricBettiEtale.normalized_delta,
+      `HodgeConjecture.QuadricBettiEtale.normalized_preimage_kernel,
+      `HodgeConjecture.QuadricBettiEtale.normalized_bijective,
+      `HodgeConjecture.EtaleTate.rootsLevelInclusion,
+      `HodgeConjecture.EtaleTate.rootsLevelInclusion_mono,
+      `HodgeConjecture.EtaleTate.rootsPresheafSequence,
+      `HodgeConjecture.EtaleTate.rootsPresheafSequence_exact,
+      `HodgeConjecture.EtaleTate.smallTransition_epi,
+      `HodgeConjecture.EtaleTate.rootsSequence,
+      `HodgeConjecture.EtaleTate.rootsSequence_exact,
+      `HodgeConjecture.EtaleTate.smallH_bound,
+      `HodgeConjecture.EtaleLine.lineBound_of_prime,
+      `HodgeConjecture.QuadricEtale.PrimeQuadricBound,
+      `HodgeConjecture.QuadricEtale.smallQuadricBound_iff_prime,
+      `HodgeConjecture.QuadricEtale.primeBound_iff_kummerPair_surjective,
+      `HodgeConjecture.QuadricEtale.normalized_vanishing_line_of_prime,
+      `HodgeConjecture.EtaleLine.cechOneTrivial_of_ufd,
+      `HodgeConjecture.EtaleTate.UnitDescent.IsCocycle.ker_mul_ker_inv,
+      `HodgeConjecture.EtaleTate.UnitDescent.IsCocycle.exists_unit_of_subsingleton_pic,
+      `HodgeConjecture.EtaleTate.UnitDescent.exists_unit_of_cocycle_ufd,
+      `HodgeConjecture.EtaleLine.affine_ufd,
+      `HodgeConjecture.EtaleLine.affine_polynomial,
+      `HodgeConjecture.EtaleLine.affine_cylinder,
+      `HodgeConjecture.EtaleTate.unitsEquiv₂,
+      `HodgeConjecture.EtaleTate.kummerObstruction,
+      `HodgeConjecture.EtaleTate.unitsEquiv₂_obstruction,
+      `HodgeConjecture.EtaleTate.kummerObstruction_zero_iff,
+      `HodgeConjecture.EtaleTate.exists_kummerObstruction_iff,
+      `HodgeConjecture.EtaleTate.kummer_surjective_iff,
+      `HodgeConjecture.EtaleTate.unitsEquiv₀,
+      `HodgeConjecture.EtaleTate.unitsBoundary,
+      `HodgeConjecture.EtaleTate.kummerUnits,
+      `HodgeConjecture.EtaleTate.stage_kummerUnits,
+      `HodgeConjecture.EtaleTate.kummerUnits_surjective,
+      `HodgeConjecture.EtaleTate.kummerUnits_zero_iff,
+      `HodgeConjecture.EtaleTate.mu_sections_surjective,
+      `HodgeConjecture.EtalePair.pairKernel,
+      `HodgeConjecture.EtalePair.mem_pairKernel,
+      `HodgeConjecture.EtalePair.sequence,
+      `HodgeConjecture.EtalePair.sequence_shortExact,
+      `HodgeConjecture.EtalePair.boundary,
+      `HodgeConjecture.EtalePair.exists_boundary_iff,
+      `HodgeConjecture.EtalePair.range_boundary,
+      `HodgeConjecture.EtalePair.finite_pairKernel,
+      `HodgeConjecture.EtalePair.card_pairKernel_le,
+      `HodgeConjecture.EtalePair.boundary_injective,
+      `HodgeConjecture.EtalePair.first_eq_zero,
+      `HodgeConjecture.EtaleRuling.Laurent,
+      `HodgeConjecture.EtaleRuling.laurent_unit,
+      `HodgeConjecture.EtaleRuling.laurent_representative,
+      `HodgeConjecture.EtaleRuling.pt,
+      `HodgeConjecture.EtaleRuling.line,
+      `HodgeConjecture.EtaleRuling.pL,
+      `HodgeConjecture.EtaleRuling.pA,
+      `HodgeConjecture.EtaleRuling.pG,
+      `HodgeConjecture.EtaleRuling.overY,
+      `HodgeConjecture.EtaleRuling.baseMap,
+      `HodgeConjecture.EtaleRuling.baseMap_pb,
+      `HodgeConjecture.EtaleRuling.left,
+      `HodgeConjecture.EtaleRuling.right,
+      `HodgeConjecture.EtaleRuling.fromX,
+      `HodgeConjecture.EtaleRuling.fromY,
+      `HodgeConjecture.EtaleRuling.coverSquare,
+      `HodgeConjecture.EtaleRuling.left_mono,
+      `HodgeConjecture.EtaleRuling.right_mono,
+      `HodgeConjecture.EtaleRuling.coverSquare_pb,
+      `HodgeConjecture.EtaleRuling.coverSquare_mem,
+      `HodgeConjecture.EtaleRuling.oneG,
+      `HodgeConjecture.EtaleRuling.pG_eq,
+      `HodgeConjecture.EtaleRuling.oneG_over,
+      `HodgeConjecture.EtaleRuling.atOne,
+      `HodgeConjecture.EtaleRuling.atOneA,
+      `HodgeConjecture.EtaleRuling.atOneA_fst,
+      `HodgeConjecture.EtaleRuling.cylinder,
+      `HodgeConjecture.EtaleRuling.twoTorus,
+      `HodgeConjecture.EtaleRuling.plane,
+      `HodgeConjecture.EtaleRuling.polynomialIso,
+      `HodgeConjecture.EtaleRuling.cylinderIso,
+      `HodgeConjecture.EtaleRuling.planeIso,
+      `HodgeConjecture.EtaleRuling.torusPoint,
+      `HodgeConjecture.EtaleRuling.torusIntegral,
+      `HodgeConjecture.EtaleRuling.polynomial_unit,
+      `HodgeConjecture.EtaleRuling.cylinder_representative,
+      `HodgeConjecture.EtaleRuling.chart_power,
+      `HodgeConjecture.EtaleRuling.Bounded,
+      `HodgeConjecture.EtaleRuling.Bounded.of_injection,
+      `HodgeConjecture.EtaleRuling.Bounded.exhaust,
+      `HodgeConjecture.EtaleRuling.E,
+      `HodgeConjecture.EtaleRuling.res,
+      `HodgeConjecture.EtaleRuling.res_res,
+      `HodgeConjecture.EtaleRuling.res_injective,
+      `HodgeConjecture.EtaleRuling.bound_iso,
+      `HodgeConjecture.EtaleRuling.chart_first,
+      `HodgeConjecture.EtaleRuling.puncturedClass,
+      `HodgeConjecture.EtaleRuling.punctured_injective,
+      `HodgeConjecture.EtaleRuling.cylinder_first,
+      `HodgeConjecture.EtaleRuling.cylinder_generated,
+      `HodgeConjecture.EtaleRuling.punctured_bound,
+      `HodgeConjecture.EtaleRuling.torus_sections,
+      `HodgeConjecture.EtaleRuling.cylinder_detect,
+      `HodgeConjecture.EtaleRuling.punctured_product_bound,
+      `HodgeConjecture.EtaleRuling.affine_overlap_bound,
+      `HodgeConjecture.EtaleRuling.projective_overlap_bound,
+      `HodgeConjecture.EtaleRuling.lineKernel,
+      `HodgeConjecture.EtaleRuling.line_mono_x,
+      `HodgeConjecture.EtaleRuling.line_mono_y,
+      `HodgeConjecture.EtaleRuling.line_kernel_bound,
+      `HodgeConjecture.EtaleRuling.clutch,
+      `HodgeConjecture.EtaleRuling.clutch_injective,
+      `HodgeConjecture.EtaleRuling.lineClass,
+      `HodgeConjecture.EtaleRuling.lineClass_injective,
+      `HodgeConjecture.EtaleRuling.lineKernel_card,
+      `HodgeConjecture.EtaleRuling.relativeKernel,
+      `HodgeConjecture.EtaleRuling.relative_mem,
+      `HodgeConjecture.EtaleRuling.liftLine,
+      `HodgeConjecture.EtaleRuling.liftLine_injective,
+      `HodgeConjecture.EtaleRuling.liftLine_surjective,
+      `HodgeConjecture.EtaleRuling.liftLine_affine,
+      `HodgeConjecture.EtaleRuling.liftLine_projective,
+      `HodgeConjecture.EtaleRuling.quadric,
+      `HodgeConjecture.EtaleRuling.strip,
+      `HodgeConjecture.EtaleRuling.patch,
+      `HodgeConjecture.EtaleRuling.corner,
+      `HodgeConjecture.EtaleRuling.ChartZero,
+      `HodgeConjecture.EtaleRuling.firstClass,
+      `HodgeConjecture.EtaleRuling.secondClass,
+      `HodgeConjecture.EtaleRuling.chartPair,
+      `HodgeConjecture.EtaleRuling.chartPair_injective,
+      `HodgeConjecture.EtaleRuling.chartPair_zero,
+      `HodgeConjecture.EtaleRuling.chartZero_iff,
+      `HodgeConjecture.EtaleRuling.chartZero_card,
+      `HodgeConjecture.EtaleRuling.primeBound_iff_chartZero,
+      `HodgeConjecture.EtaleRuling.kummerPair_surjective_iff_chartZero,
+      `HodgeConjecture.EtaleRuling.chartMap,
+      `HodgeConjecture.EtaleRuling.reverse_transition,
+      `HodgeConjecture.EtaleRuling.exchangeData,
+      `HodgeConjecture.EtaleRuling.chartExchange,
+      `HodgeConjecture.EtaleRuling.chart_exchange,
+      `HodgeConjecture.EtaleRuling.chartExchange_involutive,
+      `HodgeConjecture.EtaleRuling.chartExchange_over,
+      `HodgeConjecture.EtaleRuling.chart_transport,
+      `HodgeConjecture.EtaleRuling.corner_fst,
+      `HodgeConjecture.EtaleRuling.corner_snd,
+      `HodgeConjecture.EtaleRuling.j₀,
+      `HodgeConjecture.EtaleRuling.π₀,
+      `HodgeConjecture.EtaleRuling.δ₀,
+      `HodgeConjecture.EtaleRuling.Δ,
+      `HodgeConjecture.EtaleRuling.diagonal_corner,
+      `HodgeConjecture.EtaleRuling.corner_transport,
+      `HodgeConjecture.EtaleRuling.collision_iff_graph,
+      `HodgeConjecture.EtaleRuling.Collision,
+      `HodgeConjecture.EtaleRuling.collision_iff,
+      `HodgeConjecture.EtaleRuling.collision_iff_zero,
+      `HodgeConjecture.EtaleRuling.ResidualCollision,
+      `HodgeConjecture.EtaleRuling.residual,
+      `HodgeConjecture.EtaleRuling.residual_apply,
+      `HodgeConjecture.EtaleRuling.diagonal_residual,
+      `HodgeConjecture.EtaleRuling.residual_idempotent,
+      `HodgeConjecture.EtaleRuling.collision_iff_residual_zero,
+      `HodgeConjecture.EtaleRuling.residualCollision_iff_all,
+      `HodgeConjecture.EtaleRuling.primeBound_iff_corner,
+      `HodgeConjecture.EtaleRuling.primeBound_iff_residualCollision,
+      `HodgeConjecture.EtaleRuling.kummerPair_surjective_iff_residualCollision,
+      `HodgeConjecture.EtaleRuling.normalized_vanishing_line_of_collision,
+      `HodgeConjecture.EtaleRuling.plane_units_first,
+      `HodgeConjecture.EtaleRuling.planeObstruction,
+      `HodgeConjecture.EtaleRuling.planeObstruction_killed,
+      `HodgeConjecture.EtaleRuling.planeObstruction_zero_iff,
+      `HodgeConjecture.EtaleRuling.collision_iff_obstruction,
+      `HodgeConjecture.EtaleRuling.primeBound_iff_planeObstruction,
+      `HodgeConjecture.EtaleRuling.primeBound_of_plane_torsion_free,
+      `HodgeConjecture.EtaleRuling.DiagonalKernel,
+      `HodgeConjecture.EtaleRuling.diagonal_chartPair,
+      `HodgeConjecture.EtaleRuling.signedChart,
+      `HodgeConjecture.EtaleRuling.signedChart_injective,
+      `HodgeConjecture.EtaleRuling.signedChart_iff,
+      `HodgeConjecture.EtaleRuling.signedChart_card,
+      `HodgeConjecture.EtaleRuling.primeBound_iff_signedChart,
+      `HodgeConjecture.EtaleRuling.primeBound_iff_diagonal_card,
       `HodgeConjecture.EtaleCohomology.freeSections,
       `HodgeConjecture.EtaleCohomology.freeSections_comp,
       `HodgeConjecture.EtaleCohomology.point_cover_id,
@@ -1222,6 +1614,33 @@ run_cmd do
   for d in forbidden do
     unless (env.find? d).isSome do throwError "Unknown dependency exclusion {d}"
   let checks : List (Name × List Name) := [
+    (`HodgeConjecture.QuadricEtale.normalizedCycle_ne_zero,
+      [`HodgeConjecture.EtaleLine.hyperplane_order,
+       `HodgeConjecture.EtaleLine.affine_pid,
+       `HodgeConjecture.EtaleTate.UnitDescent.exists_unit_of_cocycle_ufd,
+       `HodgeConjecture.EtaleTate.kummerSequence_exact,
+       `HodgeConjecture.EtaleAdic.Tower.one_tmul_ne_zero]),
+    (`HodgeConjecture.QuadricEtale.normalized_vanishing_line,
+      [`HodgeConjecture.QuadricEtale.lineBound_of_quadric,
+       `HodgeConjecture.QuadricTorsion.sections_leftInverse,
+       `HodgeConjecture.EtaleLine.coordinates_symm_one]),
+    (`HodgeConjecture.QuadricEtale.normalized_vanishing_line_of_prime,
+      [`HodgeConjecture.EtaleTate.rootsSequence_exact,
+       `HodgeConjecture.EtaleTate.smallH_bound,
+       `HodgeConjecture.QuadricEtale.normalized_vanishing_line]),
+    (`HodgeConjecture.EtaleRuling.normalized_vanishing_line_of_collision,
+      [`HodgeConjecture.EtaleRuling.chartZero_iff,
+       `HodgeConjecture.EtaleRuling.collision_iff_graph,
+       `HodgeConjecture.EtaleRuling.chart_transport,
+       `HodgeConjecture.EtalePair.boundary_injective,
+       `HodgeConjecture.EtaleTate.kummerUnits_surjective,
+       `HodgeConjecture.EtaleLine.affine_ufd,
+       `HodgeConjecture.QuadricEtale.normalized_vanishing_line_of_prime]),
+    (`HodgeConjecture.EtaleRuling.primeBound_of_plane_torsion_free,
+      [`HodgeConjecture.EtaleRuling.primeBound_iff_residualCollision,
+       `HodgeConjecture.EtaleRuling.plane_units_first,
+       `HodgeConjecture.EtaleTate.exists_kummerObstruction_iff,
+       `HodgeConjecture.EtaleTate.kummerObstruction_zero_iff]),
     (`HodgeConjecture.QuadricSpecialization.sp_kernel,
       [`HodgeConjecture.QuadricSpecialization.sp_zero_iff,
        `HodgeConjecture.QuadricRulingHomology.evaluation_vanishingCycle]),
