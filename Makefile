@@ -2,6 +2,7 @@
 .NOTPARALLEL:
 
 .PHONY: build-galois-residual check-galois-residual
+.PHONY: build-plane-injection check-plane-injection
 .PHONY: build-projective-line-transition check-projective-line-transition
 .PHONY: build-quadric-specialization check-quadric-specialization
 .PHONY: build-toric-fixed check-toric-fixed
@@ -73,7 +74,8 @@ help:
 	@echo "build-chow           Finite flat cycle/Chow transfer"
 	@echo "build-graph-chow     Actual graph Chow convolution and absolute-product comparison"
 	@echo "build-positive-degree  Positive-degree forms and ordinary projective-line cycle classes"
-	@echo "build-projective-line-transition  Integral de Rham and étale Chern images on P1"
+	@echo "build-plane-injection  Affine slices and degree-two injectivity"
+	@echo "build-projective-line-transition  Chern images and extension of coefficients on P1"
 	@echo "build-scheme-comparison  Projective-line scheme de Rham comparison and cycle classes"
 	@echo "build-projective-line-betti  Actual P1 complex topology and all-degree singular cochains"
 	@echo "build-projective-line-periods  Actual analytic Laurent and scheme periods"
@@ -124,7 +126,8 @@ help:
 	@echo "check-chow           Chow build, rank and quotient regressions"
 	@echo "check-graph-chow     Graph actions, quotient projectors and axiom audits"
 	@echo "check-positive-degree  Cocycles, trivializations, nonzero H2 and axiom audits"
-	@echo "check-projective-line-transition  Transition quotient, sign, Chow compatibility and axiom audit"
+	@echo "check-plane-injection  Étale separation, injectivity and proof dependencies"
+	@echo "check-projective-line-transition  Chern images, signed chart kernel and Tate obstruction"
 	@echo "check-scheme-comparison  Actual sheaves, derived sections and ordinary cycle compatibility"
 	@echo "check-projective-line-betti  Atlas topology, actual cochains, H0 bridge and axiom audits"
 	@echo "check-projective-line-periods  Analytic integrals, quotient descent and cycle normalization"
@@ -232,8 +235,13 @@ build-positive-degree:
 build-scheme-comparison:
 	$(LAKE) build HodgeConjecture.Realization.DeRham.ProjectiveLineSchemeCycleClass
 
+build-plane-injection:
+	$(LAKE) build HodgeConjecture.Realization.Etale.PlaneInjection \
+	  HodgeConjecture.MathlibCompat.DeclarationDependencies
+
 build-projective-line-transition:
-	$(LAKE) build HodgeConjecture.Realization.ProjectiveLineTransitionComparison \
+	$(LAKE) build HodgeConjecture.Realization.ProjectiveLineSignedExtension \
+	  HodgeConjecture.Realization.Etale.PlaneComparison \
 	  HodgeConjecture.MathlibCompat.DeclarationDependencies
 
 build-projective-line-betti:
@@ -504,6 +512,9 @@ check-positive-degree: check-layers build-positive-degree
 
 check-scheme-comparison: check-layers build-scheme-comparison
 	$(LAKE) env lean research/SchemeComparisonVerification.lean
+
+check-plane-injection: check-layers build-plane-injection
+	$(LAKE) env lean research/PlaneInjectionVerification.lean
 
 check-projective-line-transition: check-layers build-projective-line-transition
 	$(LAKE) env lean research/ProjectiveLineTransitionVerification.lean

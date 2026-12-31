@@ -883,8 +883,10 @@ RULES["HodgeConjecture.Geometry.QuadricFixedDiagonal"] = (
     "HodgeConjecture.Realization",
     "HodgeConjecture.Collision",
 )
-# Étale kernels are proved without a Betti comparison. Only the last
-# three modules are allowed to use the singular cohomology coordinates.
+RULES["HodgeConjecture.Geometry.AffinePlaneContraction"] = (
+    "HodgeConjecture.Realization", "HodgeConjecture.Cycles", "HodgeConjecture.Collision",
+)
+# The étale calculations precede the comparisons with singular cohomology.
 for mod in (
     "AdicLimit", "AdicGenerator", "BigCohomology", "PointVanishing",
     "OverSum", "SmallSite", "OverExtension", "BigSmall", "SmallRoots",
@@ -900,6 +902,9 @@ for mod in (
     "ChartExchange", "QuadricCollision", "PlaneObstruction", "SignedChart",
     "KummerRestriction", "KummerChart", "QuadricObstruction", "KummerChartTower",
     "IntegralChartKernel", "ChartDenominators", "RationalChartKernel",
+    "ChartBaseChange", "CoefficientDescent", "QuadraticSign",
+    "TorsionTower", "KummerLift", "TateObstruction", "DiagonalObstruction",
+    "TwistedDiagonal", "TwistedQuotient", "SignedTower", "PlaneScaling",
     "BigSmallZero", "BigSmallBoundary", "KummerQuotient", "KummerBoundary", "KummerSign",
     "TateTower", "TateCohomology", "QuadricDiagonal", "QuadricTorsion",
     "QuadricReconstruction", "QuadricVanishingLine", "QuadricProjector",
@@ -911,14 +916,23 @@ for mod in (
         "HodgeConjecture.Realization.Etale.QuadricScalarExtension",
         "HodgeConjecture.Realization.Etale.QuadricKummerComparison",
     )
-for mod in ("QuadricBettiComparison", "QuadricScalarExtension", "QuadricKummerComparison"):
+RULES["HodgeConjecture.Realization.Betti.SingularAb"] = (
+    "HodgeConjecture.Realization.Etale", "HodgeConjecture.Realization.DeRham",
+    "HodgeConjecture.Cycles",
+)
+for mod in ("QuadricBettiComparison", "QuadricScalarExtension", "QuadricKummerComparison",
+            "PlaneComparison", "PlaneInjection"):
     RULES[f"HodgeConjecture.Realization.Etale.{mod}"] = (
         "HodgeConjecture.Realization.DeRham",
         "HodgeConjecture.Realization.QuadricHodgeTarget",
     )
+RULES["HodgeConjecture.LinearAlgebra.PadicQuadratic"] = (
+    "HodgeConjecture.Realization", "HodgeConjecture.Geometry", "HodgeConjecture.Cycles",
+)
 # The common transition group uses both realizations, independently of Betti.
 for mod in ("ProjectiveLineTransition", "ProjectiveLineTransitionDegree",
-            "ProjectiveLineTransitionComparison"):
+            "ProjectiveLineTransitionComparison", "ProjectiveLineTransitionScalars",
+            "ProjectiveLineSignedExtension"):
     RULES[f"HodgeConjecture.Realization.{mod}"] = (
         "HodgeConjecture.Realization.Betti",
         "HodgeConjecture.Realization.QuadricHodgeTarget",
