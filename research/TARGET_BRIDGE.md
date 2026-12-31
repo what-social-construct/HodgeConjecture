@@ -1,6 +1,6 @@
 # Intended target and equivalence bridge
 
-Updated 2026-12-23. See [GAP_MAP.md](GAP_MAP.md) for open inputs and
+Updated 2026-12-31. See [GAP_MAP.md](GAP_MAP.md) for open inputs and
 [CLAIM_LEDGER.md](CLAIM_LEDGER.md) for the scope of existing results.
 
 ## The statement to prove
@@ -34,6 +34,23 @@ the conclusion true would change the mathematical question.
   supplies the additional inclusion for the older model via
   `statement_iff_forFamily`. The older `RationalHodgeConjecture` abbreviation
   concerns one model. The new statement fixes the family geometrically.
+
+### Supported maps and filtered comparison
+
+The [geometric criteria](working/0100-geometric-criteria.md) give a
+conditional theorem for `Statement (fromLocalData A)`. No cycle map
+is supplied. Codimension zero uses component indicators. Above the
+dimension, both the source and the Hodge test space vanish. In the
+remaining degrees the family requires supported traces, vanishing on
+lower supports and principal-divisor residues. A separate rank bound
+uses independent rational periods and integral supports of Hodge type.
+
+The actual comparison on every `Variety` is injective, and bijective
+when the rational Betti group in the degree is finite dimensional.
+The classical interpretation still needs the geometric normalization
+of the traces and periods and the positive-degree opposition theorem.
+The [Lean audit](GeometricCriteriaVerification.lean) separates the
+general result from the projective line and the quadric examples.
 
 ### Excluding a counterexample
 
@@ -182,6 +199,16 @@ The countability assumption also yields the bijection of the two
 Kummer coordinates at every level on the quadric. Countability follows
 on paper from [Milne, Theorem 19.1(b)](https://www.jmilne.org/math/CourseNotes/LEC.pdf#page=123)
 and remains open in Lean.
+
+There is a second proof using [two lifts of one slice](working/0098-countability-by-field-descent.md).
+The three-space group is a direct summand of the cokernel of pullback
+from $\overline{\mathbf Q}$ to $\mathbf C$ on affine four-space at the
+same level and in the same degree. Lean checks this splitting.
+[Stacks 0F0B](https://stacks.math.columbia.edu/tag/0F0B) makes the
+cokernel zero on paper. Lean now [identifies the map](working/0099-pullback-on-finite-tate-cohomology.md)
+on extensions, including the pullback of the roots of unity. At degree
+two and level one the remaining input is surjectivity of derived inverse
+image on one Hom group. The field-invariance theorem remains external.
 
 The [common fixed space calculation](working/0079-common-fixed.md) gives
 the converse criterion. The fixed tests equal the common pullbacks iff

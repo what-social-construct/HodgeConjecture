@@ -1,6 +1,7 @@
 -- Load imported proof bodies for the transitive dependency checks.
 import HodgeConjecture.MathlibCompat.DeclarationDependencies
 import HodgeConjecture.Realization.Etale.PlaneInjection
+import HodgeConjecture.Realization.Etale.FieldPullExact
 import Lean.Util.CollectAxioms
 
 /-! Separation by polynomial slices and injectivity on the plane. -/
@@ -59,6 +60,80 @@ example (h : Countable (smallH ℓ 2 space 1)) : PrimeQuadricBound ℓ :=
 example (h : Countable (smallH ℓ 2 space 1)) : Function.Bijective (kummerPair ℓ n) :=
   kummerPair_bijective_of_space_countable ℓ h n
 
+open AlgebraicGeometry CategoryTheory
+
+example : IsSepClosed ComplexParameter.base := ComplexParameter.base_isSepClosed
+
+example : IsPullback (AffineSpaceBaseChange.projection (algebraMap ComplexParameter.base ℂ))
+    (AffineSpaceBaseChange.structureMap ℂ) (AffineSpaceBaseChange.structureMap ComplexParameter.base)
+    (Spec.map (CommRingCat.ofHom (algebraMap ComplexParameter.base ℂ))) :=
+  AffineSpaceBaseChange.isPullback _
+
+example : IsAdditiveRetract (smallH ℓ (d + 1) space n)
+    (smallH ℓ (d + 1) (AffineSpaceBaseChange.affine ℂ) n ⧸ (fieldPull ℓ (d + 1) n).range) :=
+  space_retract_field_quotient ℓ d n
+
+example (h : Countable (smallH ℓ 2 (AffineSpaceBaseChange.affine ℂ) 1 ⧸
+    (fieldPull ℓ 2 1).range)) : Countable (smallH ℓ 2 space 1) :=
+  space_countable_of_field_quotient ℓ 1 1 h
+
+example (h : Function.Surjective (fieldPull ℓ 2 1)) :
+    Subsingleton (smallH ℓ 2 space 1) :=
+  space_subsingleton_of_fieldPull ℓ 1 1 h
+
+example (h : Function.Surjective (fieldPull ℓ 2 1)) : Countable (smallH ℓ 2 space 1) :=
+  space_countable_of_fieldPull ℓ h
+
+example (h : Function.Surjective (fieldPull ℓ 2 1)) : Function.Injective f :=
+  planeComparison_injective_of_countable ℓ f (space_countable_of_fieldPull ℓ h)
+
+example (h : Function.Surjective (fieldPull ℓ 2 1)) : Function.Bijective (kummerPair ℓ n) :=
+  kummerPair_bijective_of_space_countable ℓ (space_countable_of_fieldPull ℓ h) n
+
+open EtaleCohomology DerivedCategory
+open AffineSpaceBaseChange (affine projection)
+open ComplexParameter (base)
+attribute [local instance] HasDerivedCategory.standard
+
+-- At q = −2 the source in the upstream formula single(−q) is in degree 2.
+example (X : Scheme.{0}) : smallH ℓ 2 X 1 ≃
+    ((Plus.singleFunctor (smallSheaf X) (-(-2 : ℤ))).obj (smallZ X) ⟶
+      (Plus.singleFunctor (smallSheaf X) 0).obj (smallMu ℓ 1 X)) :=
+  smallPlusEquiv X ℓ 2 1
+
+-- The earlier general comparison has two additional inputs.
+example (L : Plus (smallSheaf (affine base)) ⥤ Plus (smallSheaf (affine ℂ)))
+    (eZ : derivedZ (affine ℂ) 2 ≅ L.obj (derivedZ (affine base) 2))
+    (eF : L.obj (derivedRoots (affine base) ℓ 1) ≅ derivedRoots (affine ℂ) ℓ 1)
+    (hs : Function.Bijective
+      (fun a : derivedZ (affine base) 2 ⟶ derivedRoots (affine base) ℓ 1 ↦ eZ.hom ≫ L.map a))
+    (comm : ∀ a, smallPlusEquiv (affine ℂ) ℓ 2 1 (fieldPull ℓ 2 1 a) =
+      eZ.hom ≫ L.map (smallPlusEquiv (affine base) ℓ 2 1 a) ≫ eF.hom) :
+    Countable (smallH ℓ 2 space 1) :=
+  space_countable_of_fieldPull ℓ (smallPull_surjective_of_derived
+    (projection (algebraMap base ℂ)) ℓ 2 1 L eZ eF hs.surjective comm)
+
+-- This input only asks about the exact inverse image on a single Hom group.
+example (h : Function.Surjective
+    (fun a : derivedZ (affine base) 2 ⟶ derivedRoots (affine base) ℓ 1 ↦
+      (exactPlus (inverseImage fieldProjection)).map a)) :
+    Countable (smallH ℓ 2 space 1) :=
+  space_countable_of_exactPlus ℓ h
+
+example (h : Function.Surjective
+    (fun a : derivedZ (affine base) 2 ⟶ derivedRoots (affine base) ℓ 1 ↦
+      (exactPlus (inverseImage fieldProjection)).map a)) : Function.Injective f :=
+  planeComparison_injective_of_countable ℓ f (space_countable_of_exactPlus ℓ h)
+
+example (L : Plus (smallSheaf (affine base)) ⥤ Plus (smallSheaf (affine ℂ)))
+    (e : L ≅ exactPlus (inverseImage fieldProjection))
+    (u : derivedZ (affine ℂ) 2 ≅ L.obj (derivedZ (affine base) 2))
+    (hs : Function.Bijective
+      (fun a : derivedZ (affine base) 2 ⟶ derivedRoots (affine base) ℓ 1 ↦ u.hom ≫ L.map a)) :
+    Function.Bijective (kummerPair ℓ n) :=
+  kummerPair_bijective_of_space_countable ℓ
+    (space_countable_of_derived_invariance ℓ L e u hs) n
+
 end
 
 open Lean Elab Command in
@@ -66,6 +141,104 @@ run_cmd do
   let env ← Lean.getEnv
   let permitted := [`propext, `Classical.choice, `Quot.sound]
   for decl in [
+      `HodgeConjecture.EtaleCohomology.smallGenerator,
+      `HodgeConjecture.EtaleCohomology.bigSmall_apply_smallGenerator,
+      `HodgeConjecture.EtaleCohomology.smallGenerator_bijective,
+      `HodgeConjecture.EtaleCohomology.freeSections_pull,
+      `HodgeConjecture.EtaleCohomology.changeSite,
+      `HodgeConjecture.EtaleCohomology.changeSite_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.changeSite_flat,
+      `HodgeConjecture.EtaleCohomology.changeProjection,
+      `HodgeConjecture.EtaleCohomology.changeSite_continuous,
+      `HodgeConjecture.EtaleCohomology.inverseImage,
+      `HodgeConjecture.EtaleCohomology.inverseImageAdj,
+      `HodgeConjecture.EtaleCohomology.inverseImage_preservesFiniteColimits,
+      `HodgeConjecture.EtaleCohomology.inverseImage_additive,
+      `HodgeConjecture.EtaleCohomology.inverseImage_preservesFiniteLimits,
+      `HodgeConjecture.EtaleCohomology.pullSections,
+      `HodgeConjecture.EtaleCohomology.pullSections_app,
+      `HodgeConjecture.EtaleCohomology.pullSections_naturality,
+      `HodgeConjecture.EtaleCohomology.restrictionPull,
+      `HodgeConjecture.EtaleCohomology.restrictionPull_adj,
+      `HodgeConjecture.EtaleCohomology.terminalChart,
+      `HodgeConjecture.EtaleCohomology.constAb,
+      `HodgeConjecture.EtaleCohomology.constantSections,
+      `HodgeConjecture.EtaleCohomology.constantSections_comp,
+      `HodgeConjecture.EtaleCohomology.terminalChange,
+      `HodgeConjecture.EtaleCohomology.terminalChange_projection,
+      `HodgeConjecture.EtaleCohomology.changePush,
+      `HodgeConjecture.EtaleCohomology.constantPullEquiv,
+      `HodgeConjecture.EtaleCohomology.constantPullEquiv_apply,
+      `HodgeConjecture.EtaleCohomology.constantPullEquiv_comp,
+      `HodgeConjecture.EtaleCohomology.constantPull,
+      `HodgeConjecture.EtaleCohomology.constantPull_comp,
+      `HodgeConjecture.EtaleCohomology.extPull_square,
+      `HodgeConjecture.EtaleCohomology.extPull_surjective,
+      `HodgeConjecture.EtaleCohomology.constantSections_pull,
+      `HodgeConjecture.EtaleCohomology.constantZPull,
+      `HodgeConjecture.EtaleCohomology.generator_pull,
+      `HodgeConjecture.EtaleCohomology.bigSmall_pull,
+      `HodgeConjecture.EtaleCohomology.bigPull_surjective,
+      `HodgeConjecture.EtaleCohomology.root_local,
+      `HodgeConjecture.EtaleCohomology.root_neighborhood,
+      `HodgeConjecture.EtaleCohomology.root_injective,
+      `HodgeConjecture.EtaleCohomology.rootConstants,
+      `HodgeConjecture.EtaleCohomology.rootConstants_isIso,
+      `HodgeConjecture.EtaleCohomology.sheafifySections,
+      `HodgeConjecture.EtaleCohomology.rootGroup,
+      `HodgeConjecture.EtaleCohomology.rootComparison,
+      `HodgeConjecture.EtaleCohomology.rootComparison_section,
+      `HodgeConjecture.EtaleCohomology.rootComparison_pull,
+      `HodgeConjecture.EtaleCohomology.rootComparison_isIso,
+      `HodgeConjecture.EtaleCohomology.restrictionPull_mu,
+      `HodgeConjecture.EtaleRuling.exactPlus,
+      `HodgeConjecture.EtaleRuling.exactPlusCompιIso,
+      `HodgeConjecture.EtaleRuling.mapExactFunctor_surjective_of_derived,
+      `HodgeConjecture.EtaleRuling.mapExactFunctor_surjective_of_plus,
+      `HodgeConjecture.EtaleRuling.muPull,
+      `HodgeConjecture.EtaleRuling.smallPull_eq,
+      `HodgeConjecture.EtaleRuling.muPull_isIso,
+      `HodgeConjecture.EtaleRuling.smallPull_surjective_of_exactPlus,
+      `HodgeConjecture.EtaleRuling.surjective_map_of_iso,
+      `HodgeConjecture.EtaleRuling.fieldProjection,
+      `HodgeConjecture.EtaleRuling.fieldPull_surjective_of_exactPlus,
+      `HodgeConjecture.EtaleRuling.space_countable_of_exactPlus,
+      `HodgeConjecture.EtaleRuling.space_countable_of_derived_invariance,
+      `HodgeConjecture.EtaleRuling.extPlusEquiv,
+      `HodgeConjecture.EtaleRuling.derivedRoots,
+      `HodgeConjecture.EtaleRuling.derivedZ,
+      `HodgeConjecture.EtaleRuling.smallPlusEquiv,
+      `HodgeConjecture.EtaleRuling.rootsHomology,
+      `HodgeConjecture.EtaleRuling.rootsHomology_killed,
+      `HodgeConjecture.EtaleRuling.rootsHomology_local,
+      `HodgeConjecture.EtaleRuling.smallPull_surjective_of_derived,
+      `HodgeConjecture.ComplexParameter.base,
+      `HodgeConjecture.ComplexParameter.base_countable,
+      `HodgeConjecture.ComplexParameter.base_isAlgClosed,
+      `HodgeConjecture.ComplexParameter.base_isSepClosed,
+      `HodgeConjecture.ComplexParameter.exists_move,
+      `HodgeConjecture.AffineSpaceBaseChange.affine,
+      `HodgeConjecture.AffineSpaceBaseChange.structureMap,
+      `HodgeConjecture.AffineSpaceBaseChange.projection,
+      `HodgeConjecture.AffineSpaceBaseChange.isPullback,
+      `HodgeConjecture.ConjugateSlices.contract,
+      `HodgeConjecture.ConjugateSlices.lift,
+      `HodgeConjecture.ConjugateSlices.point,
+      `HodgeConjecture.ConjugateSlices.origin,
+      `HodgeConjecture.ConjugateSlices.lift_contract_left,
+      `HodgeConjecture.ConjugateSlices.lift_contract_right,
+      `HodgeConjecture.ConjugateSlices.lift_projection,
+      `HodgeConjecture.EtaleRuling.fieldPull,
+      `HodgeConjecture.EtaleRuling.sliceDifference,
+      `HodgeConjecture.EtaleRuling.fieldPull_le_ker,
+      `HodgeConjecture.EtaleRuling.sliceDifference_contract,
+      `HodgeConjecture.EtaleRuling.contract_mem_range_iff,
+      `HodgeConjecture.EtaleRuling.IsAdditiveRetract,
+      `HodgeConjecture.EtaleRuling.space_retract_field_quotient,
+      `HodgeConjecture.EtaleRuling.space_countable_of_field_quotient,
+      `HodgeConjecture.EtaleRuling.space_subsingleton_of_fieldPull,
+      `HodgeConjecture.EtaleRuling.space_countable_of_fieldPull,
+      `HodgeConjecture.EtaleRuling.fieldPull_surjective_of_invariance,
       `HodgeConjecture.AffinePlaneContraction.plane,
       `HodgeConjecture.AffinePlaneContraction.space,
       `HodgeConjecture.AffinePlaneContraction.point,
@@ -122,7 +295,56 @@ run_cmd do
     `HodgeConjecture.EtaleRuling.scaleRange_countable_iff]
   let singular := `HodgeConjecture.SingularAb.planeH2_subsingleton
   let inj := `HodgeConjecture.EtaleRuling.planeComparison_injective_of_countable
+  let descent := [`HodgeConjecture.ComplexParameter.exists_move,
+    `HodgeConjecture.ConjugateSlices.lift_contract_left,
+    `HodgeConjecture.ConjugateSlices.lift_contract_right,
+    `HodgeConjecture.ConjugateSlices.lift_projection,
+    `HodgeConjecture.EtaleRuling.fieldPull_le_ker,
+    `HodgeConjecture.EtaleRuling.sliceDifference_contract,
+    `HodgeConjecture.EtaleCohomology.point_subsingleton]
+  let excluded := inj :: singular :: `HodgeConjecture.EtaleRuling.plane_subsingleton_of_countable ::
+    `HodgeConjecture.EtaleRuling.scaleRange_countable_iff :: bounds
   let checks : List (Name × List Name × List Name) := [
+    (`HodgeConjecture.EtaleRuling.smallPull_eq,
+      [`HodgeConjecture.EtaleCohomology.bigSmall_pull,
+       `HodgeConjecture.EtaleCohomology.generator_pull,
+       `HodgeConjecture.EtaleCohomology.terminalChange_projection,
+       `HodgeConjecture.EtaleCohomology.extPull_square,
+       `HodgeConjecture.EtaleTate.stageEquiv], excluded),
+    (`HodgeConjecture.EtaleRuling.muPull_isIso,
+      [`HodgeConjecture.EtaleCohomology.rootComparison_pull,
+       `HodgeConjecture.EtaleCohomology.sheafifySections,
+       `HodgeConjecture.EtaleCohomology.rootConstants_isIso,
+       `HodgeConjecture.EtaleCohomology.root_neighborhood,
+       `HodgeConjecture.EtaleCohomology.root_injective,
+       `HodgeConjecture.EtaleCohomology.root_local], excluded),
+    (`HodgeConjecture.EtaleRuling.space_countable_of_derived_invariance,
+      [`HodgeConjecture.EtaleRuling.surjective_map_of_iso,
+       `HodgeConjecture.EtaleRuling.space_countable_of_fieldPull,
+       `HodgeConjecture.EtaleRuling.fieldPull_surjective_of_exactPlus,
+       `HodgeConjecture.EtaleRuling.smallPull_eq,
+       `HodgeConjecture.EtaleRuling.muPull_isIso,
+       `HodgeConjecture.EtaleRuling.mapExactFunctor_surjective_of_plus,
+       `CategoryTheory.Abelian.Ext.mapExactFunctor_hom,
+       `HodgeConjecture.EtaleCohomology.inverseImage_preservesFiniteLimits] ++ descent,
+      `HodgeConjecture.EtaleRuling.smallPull_surjective_of_derived ::
+        `HodgeConjecture.EtaleRuling.fieldPull_surjective_of_invariance :: excluded),
+    (`HodgeConjecture.EtaleRuling.space_countable_of_fieldPull,
+      `HodgeConjecture.EtaleRuling.contract_mem_range_iff :: descent, excluded),
+    (`HodgeConjecture.EtaleRuling.space_countable_of_field_quotient,
+      `HodgeConjecture.EtaleRuling.space_retract_field_quotient :: descent, excluded),
+    (`HodgeConjecture.EtaleRuling.fieldPull_surjective_of_invariance,
+      [`HodgeConjecture.AffineSpaceBaseChange.isPullback,
+       `HodgeConjecture.AffineSpaceBaseChange.structureMap,
+       `HodgeConjecture.ComplexParameter.base_isSepClosed], excluded),
+    (`HodgeConjecture.EtaleRuling.smallPull_surjective_of_derived,
+      [`HodgeConjecture.EtaleRuling.smallPlusEquiv,
+       `HodgeConjecture.EtaleRuling.extPlusEquiv,
+       `CategoryTheory.Abelian.Ext.homEquiv,
+       `DerivedCategory.Plus.singleFunctor], excluded),
+    (`HodgeConjecture.EtaleRuling.rootsHomology_local,
+      [`HodgeConjecture.EtaleRuling.rootsHomology_killed,
+       `HodgeConjecture.EtaleTate.smallMu_killed], excluded),
     (inj, separation ++ [`HodgeConjecture.EtaleRuling.plane_subsingleton_of_countable],
       singular :: bounds),
     (`HodgeConjecture.EtaleRuling.plane_all_levels_of_countable,

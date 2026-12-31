@@ -2,6 +2,24 @@
 
 Status: OBJECT ROLES AND NOTATION UPDATED; HISTORICAL CHECKPOINTS RETAINED; HUMAN RELEASE GATES OPEN.
 
+### Geometric criteria, 2026-12-31
+
+The [criterion and exact hypotheses](0100-geometric-criteria.md) and
+[Lean audit](../GeometricCriteriaVerification.lean) extend the research
+checkout. The separate conditional submission keeps its previous scope.
+
+| Object | Lean result | Scope |
+| --- | --- | --- |
+| Component indicators | `componentCycleZero`, `at_zero_iff_componentPaths` | Normalized and injective. Surjectivity is equivalent to the path condition. |
+| Extreme degrees | `at_zeroDimensional`, `at_of_dim_lt` | Every codimension in dimension zero and every codimension above the dimension on a variety. |
+| Analytic comparison | `Variety.comparison_injective`, `Variety.comparison_bijective`, `comparison_filtration` | Injectivity in all degrees. Finite Betti dimension gives bijectivity and the equality on filtered steps. |
+| Pure structure | `pureZero`, `pureOfTests` | Finite Betti dimension. Positive degrees require the stated opposition tests. |
+| Supported classes | `ofTraces`, `ker_away`, `lift_away` | Trace normalization, lower vanishing and component residues remain general geometric inputs. |
+| Rational periods | `statement_of_traces_and_periods` | Sufficient criterion. The independent families are to be constructed. |
+| Concrete checks | `ProjectiveLineOrientationTests.target`, `QuadricGeometricTests.target` | Independent detection and lifting in codimension one on the specified examples. |
+
+### Earlier checkpoints
+
 The 2026-12-30 [toric and étale table](#toric-vertices-graph-degrees-and-the-étale-diagonal)
 follows Sections 5.4, 5.5 and 6.2, including the status of the two
 finite-level cohomology calculations.
@@ -6983,6 +7001,8 @@ statement of the Hodge conjecture.
 | Comparison on the affine plane | $H^2((\mathbf A^2_{\mathbf C})_{\rm ét},\mu_\ell)\hookrightarrow H^2_{\rm sing}(\mathbf C^2,\mathbf Z/\ell)=0$ | `SingularAb.planeH2_subsingleton`, `EtaleRuling.plane_torsion_zero_of_comparison`, `rationalCorner_of_plane_comparison`, `twisted_line_of_plane_comparison` | FORMAL topological vanishing and implication given injective comparison. PAPER comparison by [Milne, Theorem 21.1](https://www.jmilne.org/math/CourseNotes/LEC.pdf#page=130) and a primitive root. | ROUTE |
 | Separation on the affine plane | $F_t(x,y,z)=((z-t)x,(z-t)y)$, $F_s^*a=F_t^*b$ iff $a=b=0$ for $s\ne t$ | `AffinePlaneContraction.slice_scale_left`, `slice_scale_right`, `EtaleRuling.scalePull_eq_iff`, `scaleRange_countable_iff` | FORMAL in every positive degree with $\mu_{\ell^n}$ coefficients. A nonzero class separates all complex parameters. | ROUTE |
 | Injectivity from countability | $H^2((\mathbf A^3_{\mathbf C})_{\rm ét},\mu_\ell)$ countable implies $H^2((\mathbf A^2_{\mathbf C})_{\rm ét},\mu_{\ell^n})=0$ for every $n$ | `EtaleRuling.plane_all_levels_of_countable`, `planeComparison_injective_of_countable`, `twisted_line_of_space_countable` | FORMAL implication. OPEN countability in Lean. PAPER finiteness by [Milne, Theorem 19.1(b)](https://www.jmilne.org/math/CourseNotes/LEC.pdf#page=123). | ROUTE |
+| Countability via field extension | For $p:\mathbf A^4_{\mathbf C}\to\mathbf A^4_{\overline{\mathbf Q}}$, $B_1(\mathbf A^3_{\mathbf C})$ is a direct summand of $\operatorname{coker}p^*$ | `ComplexParameter.exists_move`, `AffineSpaceBaseChange.isPullback`, `EtaleRuling.space_retract_field_quotient`, `space_countable_of_fieldPull` | FORMAL splitting and conditional vanishing. PAPER surjectivity by [Stacks 0F0B](https://stacks.math.columbia.edu/tag/0F0B). OPEN surjectivity in Lean. | ROUTE |
+| Derived pullback | $B_1(Y)\simeq\operatorname{Hom}_{D^+}(\mathbf Z[-2],\mu_\ell)$ | `EtaleRuling.smallPlusEquiv`, `rootsHomology_local`, `smallPull_surjective_of_derived` | FORMAL equivalence, torsion and transport given a commutative square. The comparison for the actual pullback remains OPEN. | ROUTE |
 | Surface estimate over $\mathbf C$ | $\#B_1(X)=\ell^2$ | `EtaleRuling.primeBound_of_space_countable`, `kummerPair_bijective_of_space_countable` prove the bound and all-level coordinates conditional on the preceding input. Unconditional Lean proof OPEN. | PAPER via [Milne, Theorem 1.4 and Section 21](https://www.jmilne.org/math/CourseNotes/LEC.pdf), a primitive $\ell$th root and cellular cohomology. | ROUTE |
 | Ruling comparison | $C_u(\delta)=v$, $C_u^{-1}(\ker d^*)=\ker(\mathrm{sp}\circ R)$ | `QuadricBettiEtale.normalized_delta`, `normalized_preimage_kernel`, `normalized_injective`, `normalized_bijective` | FORMAL on the ruling basis. Injective after scalar extension. Bijectivity uses `PrimeQuadricBound ℓ`. No étale specialization to the cone is claimed. | ROUTE |
 | Projected cycles | $\ker s=\operatorname{im}Q=c(\operatorname{im}P)$ | `ResidualTransport.map_range`, `ResidualTransport.vanishing_iff` | FORMAL criterion given $cP=Qc$ and $Q^2=Q$. Requires $sQ=0$, injectivity on $\ker Q$ and algebraic coverage of $\operatorname{im}Q$. | ROUTE |
@@ -7029,6 +7049,12 @@ The coefficient, quotient and slice declarations are at
 `8f905bf729337a3e8a557133d259c67141f48c46`.
 The two rows of the exact sequence and the two squares in Lemma 5.14
 appear in [§5.5](../../paper/main.pdf#page=71).
+The [field descent argument](0098-countability-by-field-descent.md)
+gives a separate route to countability. The [pullback calculation](0099-pullback-on-finite-tate-cohomology.md)
+proves `EtaleRuling.smallPull_eq` and `EtaleRuling.muPull_isIso`.
+`EtaleRuling.space_countable_of_exactPlus` reduces the remaining Lean
+input to derived surjectivity on affine four-space in degree two.
+The optional Stacks comparison takes field invariance as a hypothesis.
 The [quadric audit](../QuadricSpecializationVerification.lean) checks
 obstruction naturality, torsion detection, compatible coefficients
 and denominator clearing. It excludes the four line and surface

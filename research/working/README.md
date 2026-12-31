@@ -14,6 +14,15 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0100-geometric-criteria.md](0100-geometric-criteria.md) records the
+  component cycle map, comparison on every projective variety, the
+  remaining opposition and period tests, and the two geometric checks.
+- [0099-pullback-on-finite-tate-cohomology.md](0099-pullback-on-finite-tate-cohomology.md)
+  identifies pullback on extensions and proves the coefficient comparison.
+  One derived surjectivity input suffices for countability.
+- [0098-countability-by-field-descent.md](0098-countability-by-field-descent.md)
+  recovers three-space cohomology from two lifts of a slice. It proves
+  countability on paper and isolates the field-extension map in Lean.
 - [0097-plane-injectivity.md](0097-plane-injectivity.md) proves
   injectivity on the plane from countability on affine three-space.
   The finiteness theorem supplying that input remains external to Lean.

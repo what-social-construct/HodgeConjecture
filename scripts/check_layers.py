@@ -466,6 +466,12 @@ RULES["HodgeConjecture.Realization.Chow.FilteredTateGraphProjector"] = (
 # The target can use the rational Chow quotient. Keep the independent
 # filtration and statement free of proof strategies and modeled targets.
 RULES["HodgeConjecture.Realization.GeometricHodgeStatement"] = (
+    "HodgeConjecture.Realization.GeometricCycle",
+    "HodgeConjecture.Realization.GeometricPeriodTests",
+    "HodgeConjecture.Realization.GeometricHodgeCriteria",
+    "HodgeConjecture.Realization.GeometricFilteredComparison",
+    "HodgeConjecture.Realization.OrientedCycleClass",
+    "HodgeConjecture.LinearAlgebra.PeriodDetection",
     "HodgeConjecture.Realization.GeometricHodgeBridge",
     "HodgeConjecture.Realization.CommonFixedTarget",
     "HodgeConjecture.Realization.RestrictedHodgeVariations",
@@ -886,6 +892,8 @@ RULES["HodgeConjecture.Geometry.QuadricFixedDiagonal"] = (
 RULES["HodgeConjecture.Geometry.AffinePlaneContraction"] = (
     "HodgeConjecture.Realization", "HodgeConjecture.Cycles", "HodgeConjecture.Collision",
 )
+for mod in ("AffineSpaceBaseChange", "ComplexParameter", "ConjugateSlices"):
+    RULES[f"HodgeConjecture.Geometry.{mod}"] = RULES["HodgeConjecture.Geometry.AffinePlaneContraction"]
 # The étale calculations precede the comparisons with singular cohomology.
 for mod in (
     "AdicLimit", "AdicGenerator", "BigCohomology", "PointVanishing",
@@ -904,7 +912,11 @@ for mod in (
     "IntegralChartKernel", "ChartDenominators", "RationalChartKernel",
     "ChartBaseChange", "CoefficientDescent", "QuadraticSign",
     "TorsionTower", "KummerLift", "TateObstruction", "DiagonalObstruction",
-    "TwistedDiagonal", "TwistedQuotient", "SignedTower", "PlaneScaling",
+    "TwistedDiagonal", "TwistedQuotient", "SignedTower", "PlaneScaling", "SpaceDescent", "DerivedFieldPull",
+    "BigSmallGenerator", "EtaleInverseImage", "SmallPullComparison", "ConstantPull",
+    "ExtPullSquare", "BigSmallPull", "LocalRoot", "RootGerm",
+    "RootCover", "SheafifySections", "RootPull", "DerivedExtPull",
+    "SmallPullExact", "FieldPullExact",
     "BigSmallZero", "BigSmallBoundary", "KummerQuotient", "KummerBoundary", "KummerSign",
     "TateTower", "TateCohomology", "QuadricDiagonal", "QuadricTorsion",
     "QuadricReconstruction", "QuadricVanishingLine", "QuadricProjector",
@@ -926,6 +938,24 @@ for mod in ("QuadricBettiComparison", "QuadricScalarExtension", "QuadricKummerCo
         "HodgeConjecture.Realization.DeRham",
         "HodgeConjecture.Realization.QuadricHodgeTarget",
     )
+# Detection, local lifting and the general comparison have separate inputs.
+RULES["HodgeConjecture.LinearAlgebra.PeriodDetection"] = ("HodgeConjecture.",)
+RULES["HodgeConjecture.Realization.OrientedCycleClass"] = (
+    "HodgeConjecture.Realization.GeometricHodge",
+    "HodgeConjecture.Realization.GeometricPeriodTests",
+    "HodgeConjecture.LinearAlgebra.PeriodDetection",
+)
+RULES["HodgeConjecture.Realization.DeRham.AnalyticCoefficientProjection"] = (
+    "HodgeConjecture.Realization.GeometricHodge",
+    "HodgeConjecture.Realization.OrientedCycleClass",
+    "HodgeConjecture.Realization.GeometricCycle",
+)
+RULES["HodgeConjecture.Realization.GeometricHodgeCriteria"] = (
+    "HodgeConjecture.Realization.ProjectiveLineOrientationTests",
+    "HodgeConjecture.Realization.Betti.GeometricTests",
+    "HodgeConjecture.Realization.QuadricHodgeTarget",
+    "HodgeConjecture.Realization.Etale",
+)
 RULES["HodgeConjecture.LinearAlgebra.PadicQuadratic"] = (
     "HodgeConjecture.Realization", "HodgeConjecture.Geometry", "HodgeConjecture.Cycles",
 )
