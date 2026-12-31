@@ -14,6 +14,16 @@ manuscript. Do not combine old checkpoint descriptions into a proof plan.
 
 - `0005-semantic-parity-cleanup.md` is the canonical pruning and notation
   registry; deferred compatibility and human review gates remain explicit.
+- [0097-plane-injectivity.md](0097-plane-injectivity.md) proves
+  injectivity on the plane from countability on affine three-space.
+  The finiteness theorem supplying that input remains external to Lean.
+- [0096-twisted-quotient.md](0096-twisted-quotient.md) identifies the
+  quotient by the signed line with a kernel on Tate modules. Failure
+  requires exact order $\ell^n$ on one fixed affine plane at every level.
+- [0095-coefficient-extensions.md](0095-coefficient-extensions.md)
+  extends the signed ruling to arbitrary coefficient fields over
+  $\mathbf Q_\ell$ and tests the remaining chart condition on the
+  fixed locus of conjugation combined with ruling exchange.
 - [0094-transition-chern.md](0094-transition-chern.md) identifies the
   two-chart transition quotient with étale unit cohomology and matches
   the scheme de Rham and integral étale Chern images on the same class.

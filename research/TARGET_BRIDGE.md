@@ -128,9 +128,9 @@ For every fixed prime, `QuadricEtale.normalized_vanishing_line_of_prime`
 identifies the entire diagonal kernel with $\mathbf Q_\ell v$ assuming
 only that $H^2(X_{\mathrm{ét}},\mu_\ell)$ is finite of order at most
 $\ell^2$. Equivalently it suffices to show surjectivity of
-`QuadricEtale.kummerPair ℓ 1`. The finite-coefficient argument after
-Corollary 5.13 in the [manuscript](../paper/main.tex) proves this
-estimate on paper. Its Lean proof remains open.
+`QuadricEtale.kummerPair ℓ 1`. Lemma 5.14 and the finiteness theorem cited in the
+[manuscript](../paper/main.pdf#page=72) give the estimate on paper.
+The Lean proof still requires the countability input below.
 
 [The collision criterion](working/0091-quadric-collision.md) isolates the
 remaining Lean goal. The four chart restrictions have joint kernel of
@@ -156,9 +156,32 @@ the integral Chern images on the projective line. The scheme de Rham
 class of $dt/t$ corresponds to the positive Kummer family. The
 degree-one Chow class of infinity recovers the signed cycle by the
 same two pullbacks.
+The [field extension calculation](working/0095-coefficient-extensions.md)
+preserves this signed chart line over every extension of $\mathbf Q_\ell$.
+Over $\mathbf Q_\ell(\sqrt{\ell})$, conjugation and ruling exchange
+each negate $\sqrt{\ell}\otimes v$. Their composition fixes this vector
+even though it fails ordinary coefficient descent. Testing the first
+chart on the combined fixed locus of the full diagonal kernel is
+equivalent to the original rational test.
 For the rational line alone, `EtaleRuling.kernel_iff_rationalCorner`
 reduces the remaining equality to $j^*x=0$ for every $x\in E(X)$
 with $d^*x=0$. The rational criterion is still open in Lean.
+
+The [residual quotient](working/0096-twisted-quotient.md) identifies
+the combined fixed locus modulo the signed line with the kernel of
+diagonal pullback on rational Tate modules of $H^2(\mathbf G_m)$.
+Any failure is visible on one affine chart in a compatible sequence of
+exact orders $\ell^n$, with one exchange sign on the surface. The
+finite-coefficient comparison on the plane excludes this on paper.
+Lean proves the topological vanishing. The
+[slice argument](working/0097-plane-injectivity.md) proves injectivity
+from countability of ordinary
+$H^2((\mathbf A^3_{\mathbf C})_{\rm ét},\mu_\ell)$. Every nonzero
+plane class would give distinct pullbacks for all complex parameters.
+The countability assumption also yields the bijection of the two
+Kummer coordinates at every level on the quadric. Countability follows
+on paper from [Milne, Theorem 19.1(b)](https://www.jmilne.org/math/CourseNotes/LEC.pdf#page=123)
+and remains open in Lean.
 
 The [common fixed space calculation](working/0079-common-fixed.md) gives
 the converse criterion. The fixed tests equal the common pullbacks iff

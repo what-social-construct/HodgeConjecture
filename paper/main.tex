@@ -5613,7 +5613,11 @@ Chow class \(z\) of zero-cycles on \(L\), both degree-normalized maps
 factor through \([t^{\deg z}]\). In particular \([\infty]\) gives
 residue one and the positive Kummer family. This comparison concerns
 the integral images inside \(H^2_{\mathrm{dR}}(L/\mathbf C)\) and
-\(\varprojlim_n B_n(L)\).
+\(\varprojlim_n B_n(L)\). Extending \(\mathcal P\) over \(\mathbf Z\)
+to \(\mathbf C\) gives all of \(H^2_{\mathrm{dR}}(L/\mathbf C)\) by
+the residue calculation. Extending it to \(\Q_\ell\) gives
+\(\Q_\ell u\subseteq E(L)\). Both maps use the exponent of the
+same Laurent transition.
 
 \begin{corollary}[A criterion for the full vanishing line]
 \label{cor:etale-line}
@@ -5764,15 +5768,116 @@ apply the test to \(A(a)\) and pull back along \(v\mapsto(v,1)\)
 to get \(i^*a=0\). Then apply it to \(x-p_2^*d^*x\)
 for arbitrary \(x\) and exchange charts as before.
 
+\paragraph{Exchange and the residual quotient.}
+Put \(k=\Q_\ell\), \(v=A(u)\) and \(M=\ker(d^*:E(X)\to E(L))\).
+The joint kernel calculation persists over every field extension
+of \(k\), by flatness applied to the map recording the five restrictions.
+Take \(N=k(\omega)\) with \(\omega^2=\ell\). The valuation of \(\ell\)
+is odd, so \(N/k\) is quadratic even for \(\ell=2\). Its conjugation
+\(\sigma\) acts on coefficients. The schemes remain over \(\mathbf C\).
+
+Exchange and conjugation each negate \(q=\omega\otimes v\). Their
+composition fixes it. In fact, writing \(z^\pm=(z\pm\tau^*z)/2\),
+we have a \(k\)-linear isomorphism
+\[
+ M\xrightarrow{\ \sim\ }F=(N\otimes_k M)^{\sigma\tau^*},
+ \qquad z\longmapsto 1\otimes z^++\omega\otimes z^- .
+\]
+Indeed a fixed vector \(1\otimes a+\omega\otimes b\) has
+\(\tau^*a=a\) and \(\tau^*b=-b\), so the inverse sends it to \(a+b\).
+In these coordinates \(v\) goes to \(q\).
+
+To see what can remain beyond this line, set
+\(G(Y)=H^2(Y_{\mathrm{\acute et}},\mathbf G_m)\) and
+\(V_\ell G(Y)=k\otimes_{\mathbf Z_\ell}\varprojlim_n G(Y)[\ell^n]\),
+with transitions multiplication by \(\ell\). The maps \(b_n\) give
+a surjection \(b:E(Y)\to V_\ell G(Y)\). Indeed, for the coefficient
+transition \(r_n\) one has \(b_nr_n=\ell b_{n+1}\). Given a lift
+\(x_n\) of the \(n\)th entry of a compatible family, take any lift
+\(y\) of the next entry. Write \(r_n y-x_n=\partial_{\ell^n}c\).
+Then \(y-\partial_{\ell^{n+1}}c\) is a compatible next lift.
+
+Write \(R_\ell=\ker(d^*:V_\ell G(X)\to V_\ell G(L))\) and put
+\(\widetilde b(1\otimes a+\omega\otimes b')=b(a+b')\).
+The rows in
+\[
+\begin{CD}
+ 0 @>>> kv @>>> M @>{b}>> R_\ell @>>> 0\\
+ @. @V{v\mapsto q}V{\sim}V @V{\sim}VV @| @.\\
+ 0 @>>> kq @>>> F @>{\widetilde b}>> R_\ell @>>> 0
+\end{CD}
+\]
+are exact. For surjectivity on \(M\), replace a lift \(x\) by
+\(x-p_2^*d^*x\). The kernel on \(M\) is \(kv\) by \(J_n=\ker b_n\)
+and the joint kernel calculation. Thus \(F/kq\simeq R_\ell\).
+
+If \(R_\ell\ne0\), clearing denominators gives a nonzero compatible
+sequence \((z_n)\) in \(G(X)\) killed by \(d^*\). Indeed the integral
+Tate module is torsion free, since \(\ell^r z_{n+r}=z_n\) for all
+\(r,n\). At least one of \(z+\tau^*z\) and \(z-\tau^*z\) is nonzero.
+Choose one and shift the sequence so that its first nonzero term is
+\(z_1\). Thus a single exchange sign works at every level, including
+at \(\ell=2\). One chart detects \(z_1\), and on that same chart
+\(j_{ab}^*z_n\) has exact order \(\ell^n\) for every \(n\ge1\).
+
+\begin{lemma}[Separation by an affine slice]
+\label{lem:affine-slice}
+Put \(P=\mathbf A^2_{\mathbf C}\) and \(W=\mathbf A^3_{\mathbf C}\).
+For \(i>0\), if \(H^i(W_{\mathrm{\acute et}},\mu_\ell)\) is countable,
+then \(H^i(P_{\mathrm{\acute et}},\mu_{\ell^n})=0\) for every \(n\ge0\).
+\end{lemma}
+\begin{proof}
+For \(t\in\mathbf C\) put \(F_t(x,y,z)=((z-t)x,(z-t)y)\).
+Given \(s\ne t\), use the slice
+\(I_{s,t}(a,b)=(a/(t-s),b/(t-s),t)\).
+The same slice gives the two commutative squares
+\[
+\begin{CD}
+ P @>{I_{s,t}}>> W\\
+ @V{\mathrm{id}}VV @VV{F_s}V\\
+ P @= P
+\end{CD}
+\qquad\qquad
+\begin{CD}
+ P @>{I_{s,t}}>> W\\
+ @VVV @VV{F_t}V\\
+ \Spec\mathbf C @>{0}>> P .
+\end{CD}
+\]
+The left composite recovers the input. The right composite acts by
+zero in positive degree since the base field is algebraically closed.
+Thus for \(\alpha,\beta\in H^i(P_{\mathrm{\acute et}},\mu_\ell)\),
+\[
+ F_s^*\alpha=F_t^*\beta\quad\Longrightarrow\quad
+ \alpha=0=\beta
+\]
+by pulling back along \(I_{s,t}\) and \(I_{t,s}\), respectively.
+A single nonzero \(\alpha\) would therefore give an injection
+\(t\mapsto F_t^*\alpha\) from \(\mathbf C\) into a countable group.
+This proves vanishing at level one. The successive roots of unity
+sequences in Corollary~\ref{cor:etale-line} give the remaining levels.
+\end{proof}
+
 \paragraph{The surface bound over \(\mathbf C\).}
-The comparison theorem for finite coefficients
-\cite[Theorem~1.4 and \S\,21]{MilneLEC} gives the order on \(X\).
-Choose a primitive \(\ell\)th root of unity to identify
-\(\mu_\ell\) with the constant sheaf \(\mathbf Z/\ell\). The sphere
-has one cell in each of dimensions zero and two. Its square has two
-cells in dimension two and no odd cells. Cellular cohomology gives
-\(\#B_1(X)=\ell^2\). Equivalently, the two classes \(p_j^*\eta_1\)
-span \(B_1(X)\), since the sections already detect their independence.
+The needed countability in degree two follows from the finiteness
+theorem for ordinary \'{e}tale cohomology
+\cite[Theorem~19.1(b)]{MilneLEC}. Indeed \(W\) is of finite type over
+a separably closed field of characteristic zero and \(\mu_\ell\) is
+finite locally constant. Lemma~\ref{lem:affine-slice} now gives
+\(B_n(P)=0\). In particular the comparison into
+\(H^2_{\mathrm{sing}}(\mathbf C^2,\mathbf Z/\ell)=0\) is injective
+at level one. Kummer exactness excludes the chart obstruction above.
+More directly, all four product charts have zero \(B_n\), so
+\(B_n(X)=J_n\). Thus
+\[
+ (\mathbf Z/\ell^n)^2\xrightarrow{\ \sim\ } B_n(X),
+ \qquad (a,b)\longmapsto a\,p_1^*\eta_n+b\,p_2^*\eta_n .
+\]
+In particular \(\#B_1(X)=\ell^2\), \(M=kv\) and \(F=kq\).
+This also agrees with finite-coefficient comparison
+\cite[Theorem~1.4 and \S\,21]{MilneLEC}. A primitive \(\ell\)th root
+of unity identifies the coefficients with \(\mathbf Z/\ell\), and the
+product of two spheres has two cells in degree two and no odd cells.
 
 \paragraph{Comparison on the rulings.}
 For any \(a\ne0\) in \(E(L)\) send \(u_j\) to \(p_j^*a\), defining
@@ -9491,6 +9596,38 @@ Integral and rational signed line &
 \leanpath{Realization/Etale/IntegralChartKernel.lean};
 \leanpath{Realization/Etale/ChartDenominators.lean};
 \leanpath{Realization/Etale/RationalChartKernel.lean}\\
+Coefficient extension and exchange &
+\leanpath{EtaleRuling.kernel_baseChange_iff_rationalCorner};
+\leanpath{ProjectiveLineTransition.quadraticCycle_fixed_not_descended};
+\leanpath{EtaleRuling.twistedDiagonalEquiv}\newline
+\leanpath{LinearAlgebra/PadicQuadratic.lean};
+\leanpath{Realization/Etale/ChartBaseChange.lean};
+\leanpath{Realization/Etale/CoefficientDescent.lean};
+\leanpath{Realization/Etale/QuadraticSign.lean};
+\leanpath{Realization/Etale/TwistedDiagonal.lean};
+\leanpath{Realization/ProjectiveLineTransitionScalars.lean};
+\leanpath{Realization/ProjectiveLineSignedExtension.lean}\\
+Residual quotient and chart orders &
+\leanpath{EtaleTate.integralObstruction_surjective};
+\leanpath{EtaleRuling.twistedQuotientEquiv};
+\leanpath{EtaleRuling.not_rationalCorner_iff_chart_orders}\newline
+\leanpath{Realization/Etale/TorsionTower.lean};
+\leanpath{Realization/Etale/KummerLift.lean};
+\leanpath{Realization/Etale/TateObstruction.lean};
+\leanpath{Realization/Etale/DiagonalObstruction.lean};
+\leanpath{Realization/Etale/TwistedQuotient.lean};
+\leanpath{Realization/Etale/SignedTower.lean}\\
+Affine slices and consequences of countability &
+\leanpath{EtaleRuling.scalePull_eq_iff};
+\leanpath{EtaleRuling.plane_all_levels_of_countable};
+\leanpath{EtaleRuling.planeComparison_injective_of_countable};
+\leanpath{EtaleRuling.twisted_line_of_space_countable};
+\leanpath{EtaleRuling.kummerPair_bijective_of_space_countable}\newline
+\leanpath{Geometry/AffinePlaneContraction.lean};
+\leanpath{Realization/Betti/SingularAb.lean};
+\leanpath{Realization/Etale/PlaneComparison.lean};
+\leanpath{Realization/Etale/PlaneScaling.lean};
+\leanpath{Realization/Etale/PlaneInjection.lean}\\
 Comparison on a chosen ruling basis &
 \leanpath{QuadricBettiEtale.preimage_kernel};
 \leanpath{QuadricBettiEtale.extended_injective};

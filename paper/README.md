@@ -50,9 +50,14 @@ and matches the class of infinity.
 The [Kummer coordinates](../research/working/0092-kummer-charts.md)
 identify the signed line inside the chart kernel at every finite level,
 on the inverse limit and after scalar extension. The
+[coefficient calculation](../research/working/0095-coefficient-extensions.md)
+gives the combined fixed locus, whose [quotient by the signed line](../research/working/0096-twisted-quotient.md)
+records the residual Kummer obstruction. The [two slice diagrams](../research/working/0097-plane-injectivity.md)
+show why a nonzero plane class would separate all complex parameters. The
 [parity table](../research/working/0005-semantic-parity-cleanup.md#toric-vertices-graph-degrees-and-the-étale-diagonal)
-separates the checked small-site criterion from the classical calculation
-of the remaining surface bound by finite-coefficient comparison. Section 6 links common
+records the countability hypothesis in Lean. The manuscript obtains it
+from finiteness of ordinary étale cohomology on affine three-space.
+Section 6 links common
 fixed functionals to [corrected variations](../research/working/0080-restricted-variations.md).
 
 The target section includes finite harmonic class certificates and their
